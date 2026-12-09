@@ -217,11 +217,17 @@ export function BankCardWidget() {
               onClick={() => setIndex(itemIndex)}
               aria-label={`Show ${item.name}`}
               aria-pressed={index === itemIndex}
-              className={cn(
-                "h-1.5 rounded-full transition-all",
-                index === itemIndex ? "w-4 bg-[#F2F6EA]/80" : "w-1.5 bg-[#F2F6EA]/30 hover:bg-[#F2F6EA]/50",
-              )}
-            />
+              className="flex h-6 w-6 items-center justify-center"
+            >
+              <span
+                className={cn(
+                  "block h-1.5 rounded-full transition-all",
+                  index === itemIndex
+                    ? "w-4 bg-[#F2F6EA]/80"
+                    : "w-1.5 bg-[#F2F6EA]/30 hover:bg-[#F2F6EA]/50",
+                )}
+              />
+            </button>
           ))}
         </div>
       ) : null}

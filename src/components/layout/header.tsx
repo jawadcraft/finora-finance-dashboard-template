@@ -9,6 +9,7 @@ import { ALL_NAV, isNavActive } from "@/lib/navigation";
 import { useFinanceStore } from "@/store/finance-store";
 import { useUIStore } from "@/store/ui-store";
 import { useIsDark } from "@/hooks/use-is-dark";
+import { initials } from "@/lib/format";
 import { Avatar } from "@/components/ui/avatar";
 import { Logo } from "./logo";
 import { REPO_URL } from "@/lib/site";
@@ -117,7 +118,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSheet("profile")}
-              aria-label="Account menu"
+              aria-label={`${initials(profile.name)} account menu`}
               className="rounded-full ring-2 ring-surface"
             >
               <Avatar name={profile.name} color={profile.avatarColor} size="md" />
