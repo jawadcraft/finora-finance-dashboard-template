@@ -55,15 +55,15 @@ export function BalanceWidget() {
 
   return (
     <SectionCard
-      className="fin-h-full tone-lime"
+      className="widget-fill tone-lime"
       title="Balance Statistics"
       subtitle="Across all connected accounts"
       action={
         <Dropdown
           label="Balance options"
-          trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
-          triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-          contentClassName="fin-w-44"
+          trigger={<MoreHorizontal className="icon-md" />}
+          triggerClassName="widget-menu-trigger"
+          contentClassName="dropdown-panel-narrow"
         >
           <DropdownItem icon={TrendingUp} onSelect={() => setMetric("income")}>
             Show income
@@ -81,23 +81,23 @@ export function BalanceWidget() {
         </Dropdown>
       }
     >
-      <div className="fin-flex fin-items-start fin-justify-between fin-gap-2">
+      <div className="widget-balance-head">
         <div>
-          <p className="fin-text-34px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
+          <p className="widget-balance-value">
             <Balance value={balance} />
           </p>
-          <p className="fin-mt-1-5 fin-text-10px fin-font-medium fin-text-muted">Total amount</p>
+          <p className="widget-balance-caption">Total amount</p>
         </div>
-        <Badge variant={positive ? "positive" : "negative"} className="fin-mt-1">
-          {positive ? <TrendingUp className="fin-h-3 fin-w-3" /> : <TrendingDown className="fin-h-3 fin-w-3" />}
+        <Badge variant={positive ? "positive" : "negative"} className="widget-change-badge">
+          {positive ? <TrendingUp className="icon-xs" /> : <TrendingDown className="icon-xs" />}
           {positive ? "+" : ""}
           {change.toFixed(1)}%
         </Badge>
       </div>
 
-      <div className="fin-mt-4 fin-flex fin-items-end fin-justify-between fin-gap-3">
-        <div className="fin-min-w-0">
-          <p className="fin-text-10px fin-font-medium fin-leading-4 fin-text-muted">
+      <div className="widget-spark-row">
+        <div className="widget-spark-copy">
+          <p className="widget-spark-text">
             Always see
             <br />
             your earning updates
@@ -144,73 +144,63 @@ export function BankCardWidget() {
   if (!account) return null;
 
   return (
-    <div className="fin-relative fin-h-full fin-min-h-232px">
+    <div className="bank-widget">
       <Link
         href={`/accounts/detail?id=${account.id}`}
-        className="fin-group fin-relative fin-flex fin-h-full fin-min-h-232px fin-flex-col fin-justify-between fin-overflow-hidden fin-rounded-card fin-bg-gradient-to-br fin-from-1d3b2a fin-via-152a1f fin-to-0d1a13 fin-p-5 fin-text-f2f6ea fin-shadow-card fin-transition-shadow fin-hover-shadow-float"
+        className="group bank-card"
         aria-label={`Open ${account.name}`}
       >
-        <div className="fin-pointer-events-none fin-absolute fin-neg-right-12 fin-neg-top-16 fin-h-48 fin-w-48 fin-rounded-full fin-bg-accent-15 fin-blur-2xl" />
-        <div className="fin-pointer-events-none fin-absolute fin-neg-bottom-20 fin-neg-left-10 fin-h-52 fin-w-52 fin-rounded-full fin-bg-4e7a5d-30 fin-blur-2xl" />
-        <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-grain fin-opacity-20" />
+        <div className="bank-card-glow bank-card-glow-top" />
+        <div className="bank-card-glow bank-card-glow-bottom" />
+        <div className="bank-card-grain" />
 
-        <div className="fin-relative fin-flex fin-items-start fin-justify-between fin-gap-3">
+        <div className="bank-card-head">
           <div>
-            <p className="fin-text-8px fin-font-extrabold fin-uppercase fin-tracking-0-24em fin-text-f2f6ea-50">
-              Finora Bank
-            </p>
-            <p className="fin-mt-1 fin-text-13px fin-font-extrabold">{account.name}</p>
+            <p className="bank-card-kicker">Finora Bank</p>
+            <p className="bank-card-name">{account.name}</p>
           </div>
-          <span className="fin-rounded-full fin-bg-white-10 fin-px-2 fin-py-1 fin-text-8px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-f2f6ea">
-            {ACCOUNT_TYPE_LABEL[account.type]}
-          </span>
+          <span className="bank-card-type">{ACCOUNT_TYPE_LABEL[account.type]}</span>
         </div>
 
-        <div className="fin-relative fin-flex fin-items-center fin-gap-3">
-          <span className="fin-flex fin-h-8 fin-w-11 fin-items-center fin-justify-center fin-rounded-md fin-bg-gradient-to-br fin-from-ecf3c8 fin-to-c8d98a fin-shadow-inner">
-            <span className="fin-h-4 fin-w-6 fin-rounded-3px fin-border fin-border-6b7a3a-60" />
+        <div className="bank-card-chip-row">
+          <span className="bank-card-chip">
+            <span className="bank-card-chip-inner" />
           </span>
-          <svg viewBox="0 0 24 24" className="fin-h-4 fin-w-4 fin-text-f2f6ea fin-opacity-60" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <svg viewBox="0 0 24 24" className="bank-card-contactless" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path d="M6 9a9 9 0 0 1 0 6M10 7a13 13 0 0 1 0 10M14 5a17 17 0 0 1 0 14" strokeLinecap="round" />
           </svg>
         </div>
 
-        <div className="fin-relative">
-          <div className="fin-flex fin-items-center fin-gap-1-5">
+        <div className="bank-card-relative">
+          <div className="bank-card-number-row">
             {[0, 1, 2, 3].map((dot) => (
-              <span key={dot} className="fin-flex fin-gap-1">
+              <span key={dot} className="bank-card-number-group">
                 {[0, 1, 2, 3].map((inner) => (
-                  <span key={inner} className="fin-h-1 fin-w-1 fin-rounded-full fin-bg-f2f6ea-70" />
+                  <span key={inner} className="bank-card-number-dot" />
                 ))}
               </span>
             ))}
-            <span className="fin-ml-2 fin-text-11px fin-font-extrabold fin-tracking-0-18em">
-              {account.last4}
-            </span>
+            <span className="bank-card-last4">{account.last4}</span>
           </div>
-          <div className="fin-mt-3 fin-flex fin-items-end fin-justify-between fin-gap-3">
+          <div className="bank-card-meta">
             <div>
-              <p className="fin-text-7px fin-font-bold fin-uppercase fin-tracking-0-18em fin-text-f2f6ea-45">
-                Card holder
-              </p>
-              <p className="fin-text-11px fin-font-extrabold fin-uppercase fin-tracking-wide">{profile.name}</p>
+              <p className="bank-card-meta-label">Card holder</p>
+              <p className="bank-card-holder">{profile.name}</p>
             </div>
-            <div className="fin-text-right">
-              <p className="fin-text-7px fin-font-bold fin-uppercase fin-tracking-0-18em fin-text-f2f6ea-45">
-                Expires
-              </p>
-              <p className="fin-text-10px fin-font-bold">{expiry}</p>
+            <div className="bank-card-expiry">
+              <p className="bank-card-meta-label">Expires</p>
+              <p className="bank-card-expiry-value">{expiry}</p>
             </div>
-            <div className="fin-relative fin-flex fin-items-center" aria-hidden>
-              <span className="fin-h-6 fin-w-6 fin-rounded-full fin-bg-c0523f-90" />
-              <span className="fin-neg-ml-2-5 fin-h-6 fin-w-6 fin-rounded-full fin-bg-f0b67f-90" />
+            <div className="bank-card-brand" aria-hidden>
+              <span className="bank-card-brand-mark" />
+              <span className="bank-card-brand-mark-alt" />
             </div>
           </div>
         </div>
       </Link>
 
       {accounts.length > 1 ? (
-        <div className="fin-absolute fin-bottom-3 fin-left-1-2 fin-z-10 fin-flex fin-neg-translate-x-1-2 fin-items-center fin-gap-1-5">
+        <div className="bank-card-dots">
           {accounts.slice(0, 6).map((item, itemIndex) => (
             <button
               key={item.id}
@@ -218,22 +208,15 @@ export function BankCardWidget() {
               onClick={() => setIndex(itemIndex)}
               aria-label={`Show ${item.name}`}
               aria-pressed={index === itemIndex}
-              className="fin-flex fin-h-6 fin-w-6 fin-items-center fin-justify-center"
+              className="bank-card-dot-button"
             >
-              <span
-                className={cn(
-                  "fin-block fin-h-1-5 fin-rounded-full fin-transition-all",
-                  index === itemIndex
-                    ? "fin-w-4 fin-bg-f2f6ea-80"
-                    : "fin-w-1-5 fin-bg-f2f6ea-30 fin-hover-bg-f2f6ea-50",
-                )}
-              />
+              <span className={cn("bank-card-dot", index === itemIndex && "is-active")} />
             </button>
           ))}
         </div>
       ) : null}
 
-      <span className="fin-sr-only">
+      <span className="sr-only">
         {account.name} balance <Money value={accountBalance(account, transactions)} />
       </span>
     </div>
@@ -267,15 +250,15 @@ export function GaugeWidget() {
 
   return (
     <SectionCard
-      className="fin-h-full tone-ink"
+      className="widget-fill tone-ink"
       title="Analytics"
       subtitle={period === "current" ? "This month's budget health" : "Last month's budget health"}
       action={
         <Dropdown
           label="Analytics period"
-          trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
-          triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-          contentClassName="fin-w-40"
+          trigger={<MoreHorizontal className="icon-md" />}
+          triggerClassName="widget-menu-trigger"
+          contentClassName="dropdown-panel-compact"
         >
           <DropdownItem onSelect={() => setPeriod("current")}>This month</DropdownItem>
           <DropdownItem onSelect={() => setPeriod("previous")}>Last month</DropdownItem>
@@ -292,12 +275,12 @@ export function GaugeWidget() {
         caption={`${money(totalSpent, { decimals: false })} of ${money(totalLimit, { decimals: false })}`}
         size={196}
       />
-      <div className="fin-mt-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-x-3 fin-gap-y-2 fin-rounded-xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
+      <div className="widget-legend">
         {legend.map((item) => (
-          <div key={item.label} className="fin-flex fin-items-center fin-gap-1-5">
-            <span className="fin-h-1-5 fin-w-1-5 fin-rounded-full" style={{ backgroundColor: item.color }} />
-            <span className="fin-text-9px fin-font-semibold fin-text-muted">{item.label}</span>
-            <span className="fin-text-11px fin-font-extrabold fin-text-ink">{item.value}</span>
+          <div key={item.label} className="widget-legend-item">
+            <span className="widget-legend-dot" style={{ backgroundColor: item.color }} />
+            <span className="widget-legend-label">{item.label}</span>
+            <span className="widget-legend-value">{item.value}</span>
           </div>
         ))}
       </div>

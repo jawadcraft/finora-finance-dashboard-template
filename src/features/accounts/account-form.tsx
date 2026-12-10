@@ -83,10 +83,10 @@ export function AccountForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
-      <div className="fin-rounded-2xl fin-bg-accent-10 fin-p-3 fin-text-10px fin-leading-5 fin-text-muted">
-        <span className="fin-flex fin-items-center fin-gap-1-5 fin-font-bold fin-text-ink">
-          <Landmark className="fin-h-3-5 fin-w-3-5" /> How balances work
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack">
+      <div className="form-note form-note-accent">
+        <span className="form-note-title">
+          <Landmark className="icon-sm" /> How balances work
         </span>
         Current balance = opening balance + every transaction on this account. Editing the opening
         balance shifts the account immediately.
@@ -99,7 +99,7 @@ export function AccountForm({
         <Input placeholder="e.g. Finora Bank" {...form.register("institution")} />
       </Field>
 
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Account type" error={form.formState.errors.type?.message}>
           <Select {...form.register("type")}>
             {(["checking", "savings", "cash", "credit", "investment"] as AccountType[]).map(
@@ -125,7 +125,7 @@ export function AccountForm({
       </Field>
 
       <Field label="Account color">
-        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
+        <div className="color-swatches">
           {COLORS.map((swatch) => (
             <button
               key={swatch}
@@ -133,22 +133,19 @@ export function AccountForm({
               onClick={() => form.setValue("color", swatch)}
               aria-label={`Use color ${swatch}`}
               aria-pressed={color === swatch}
-              className={cn(
-                "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
-                color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
-              )}
+              className={cn("color-swatch", color === swatch && "is-selected")}
               style={{ backgroundColor: swatch }}
             />
           ))}
         </div>
       </Field>
 
-      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
+      <div className="form-actions">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="fin-h-3-5 fin-w-3-5" /> {account ? "Save changes" : "Add account"}
+          <Save className="icon-sm" /> {account ? "Save changes" : "Add account"}
         </Button>
       </div>
     </form>

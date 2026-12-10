@@ -16,23 +16,15 @@ export function EmptyState({
   compact?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "fin-flex fin-flex-col fin-items-center fin-justify-center fin-rounded-3xl fin-border fin-border-dashed fin-border-ink-10 fin-bg-surface-2-50 fin-px-6 fin-text-center",
-        compact ? "fin-py-8" : "fin-py-14",
-        className,
-      )}
-    >
+    <div className={cn("empty-state", compact && "empty-state-compact", className)}>
       {Icon ? (
-        <span className="fin-mb-4 fin-flex fin-h-12 fin-w-12 fin-items-center fin-justify-center fin-rounded-2xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
-          <Icon className="fin-h-5 fin-w-5" />
+        <span className="empty-state-icon">
+          <Icon />
         </span>
       ) : null}
-      <p className="fin-text-sm fin-font-extrabold fin-text-ink">{title}</p>
-      {description ? (
-        <p className="fin-mt-1-5 fin-max-w-sm fin-text-xs fin-leading-5 fin-text-muted">{description}</p>
-      ) : null}
-      {action ? <div className="fin-mt-4">{action}</div> : null}
+      <p className="empty-state-title">{title}</p>
+      {description ? <p className="empty-state-text">{description}</p> : null}
+      {action ? <div className="empty-state-action">{action}</div> : null}
     </div>
   );
 }

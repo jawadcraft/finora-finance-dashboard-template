@@ -160,28 +160,28 @@ export function AnalyticsPage() {
       id: "month",
       header: "Month",
       sortValue: (row) => row.key,
-      cell: (row) => <span className="fin-text-11px fin-font-bold fin-text-ink">{row.label}</span>,
+      cell: (row) => <span className="table-month">{row.label}</span>,
     },
     {
       id: "income",
       header: "Income",
       align: "right",
       sortValue: (row) => row.income,
-      cell: (row) => <Money value={row.income} className="fin-text-10px fin-font-semibold fin-text-ink" />,
+      cell: (row) => <Money value={row.income} className="table-figure" />,
     },
     {
       id: "expenses",
       header: "Expenses",
       align: "right",
       sortValue: (row) => row.expenses,
-      cell: (row) => <Money value={row.expenses} className="fin-text-10px fin-font-semibold fin-text-ink" />,
+      cell: (row) => <Money value={row.expenses} className="table-figure" />,
     },
     {
       id: "net",
       header: "Net",
       align: "right",
       sortValue: (row) => row.net,
-      cell: (row) => <Money value={row.net} signed colored className="fin-text-10px fin-font-extrabold" />,
+      cell: (row) => <Money value={row.net} signed colored className="table-net" />,
     },
     {
       id: "savings",
@@ -239,11 +239,11 @@ export function AnalyticsPage() {
             label="Download report"
             trigger={
               <>
-                <Download className="fin-h-3-5 fin-w-3-5" /> Export report
+                <Download className="icon-sm" /> Export report
               </>
             }
-            triggerClassName="fin-h-11 fin-gap-1-5 fin-rounded-full fin-border fin-border-ink-15 fin-px-4 fin-text-sm fin-font-bold fin-text-ink fin-transition fin-hover-bg-ink-0-03"
-            contentClassName="fin-w-52"
+            triggerClassName="export-trigger"
+            contentClassName="dropdown-panel-wide"
           >
             <DropdownItem icon={FileText} onSelect={exportCsv}>
               Monthly summary CSV
@@ -259,14 +259,12 @@ export function AnalyticsPage() {
         }
       />
 
-      <div className="fin-mb-4 fin-flex fin-flex-wrap fin-items-center fin-gap-2 fin-rounded-2xl fin-bg-surface fin-p-2-5 fin-shadow-card">
-        <span className="fin-pl-1 fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-muted">
-          Date range
-        </span>
+      <div className="analytics-range-bar">
+        <span className="analytics-range-label">Date range</span>
         <Select
           value={preset}
           onChange={(event) => setPreset(event.target.value as Preset)}
-          className="fin-h-8 fin-w-40 fin-rounded-full fin-py-0 fin-text-10px"
+          className="analytics-range-select"
         >
           {PRESETS.map((item) => (
             <option key={item.value} value={item.value}>
@@ -275,28 +273,28 @@ export function AnalyticsPage() {
           ))}
         </Select>
         {preset === "custom" ? (
-          <div className="fin-flex fin-items-center fin-gap-1-5">
+          <div className="analytics-custom-range">
             <Input
               type="date"
               value={customStart}
               onChange={(event) => setCustomStart(event.target.value)}
-              className="fin-h-8 fin-w-36 fin-rounded-full fin-py-0 fin-text-10px"
+              className="analytics-date-input"
             />
-            <span className="fin-text-10px fin-text-muted">to</span>
+            <span className="analytics-range-sep">to</span>
             <Input
               type="date"
               value={customEnd}
               onChange={(event) => setCustomEnd(event.target.value)}
-              className="fin-h-8 fin-w-36 fin-rounded-full fin-py-0 fin-text-10px"
+              className="analytics-date-input"
             />
           </div>
         ) : null}
-        <span className="fin-ml-auto fin-pr-1 fin-text-10px fin-font-medium fin-text-muted">
+        <span className="analytics-range-value">
           {format(range.start, "MMM d, yyyy")} – {format(range.end, "MMM d, yyyy")}
         </span>
       </div>
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard
           label="Income"
           value={<Money value={income} />}
@@ -328,9 +326,9 @@ export function AnalyticsPage() {
         />
       </div>
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-7" title="Income vs expenses" subtitle="Monthly comparison for the selected range">
-          <div className="fin-h-260px">
+      <div className="content-grid">
+        <SectionCard className="analytics-card-wide" title="Income vs expenses" subtitle="Monthly comparison for the selected range">
+          <div className="analytics-chart">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart accessibilityLayer data={flow} margin={{ top: 8, right: 4, left: 0, bottom: 0 }} barGap={3}>
                 <CartesianGrid vertical={false} stroke="rgb(var(--ink) / 0.06)" strokeDasharray="3 4" />
@@ -344,13 +342,13 @@ export function AnalyticsPage() {
           </div>
         </SectionCard>
 
-        <SectionCard className="fin-xl-col-span-5" title="Category breakdown" subtitle="Where spending went in this range">
+        <SectionCard className="analytics-card-side" title="Category breakdown" subtitle="Where spending went in this range">
           {chartCategories.length === 0 ? (
-            <p className="fin-py-12 fin-text-center fin-text-xs fin-text-muted">No spending in this range.</p>
+            <p className="analytics-empty">No spending in this range.</p>
           ) : (
-            <div className="fin-flex fin-flex-col fin-items-center fin-gap-5 fin-sm-flex-row fin-xl-flex-col">
-              <div className="fin-relative fin-h-190px fin-w-190px fin-shrink-0">
-                <div aria-hidden className="fin-h-full fin-w-full">
+            <div className="analytics-split">
+              <div className="analytics-donut">
+                <div aria-hidden className="analytics-donut-chart">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Tooltip content={<ChartTooltip hideLabel />} />
@@ -362,17 +360,17 @@ export function AnalyticsPage() {
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-flex fin-flex-col fin-items-center fin-justify-center">
-                  <span className="fin-text-9px fin-text-muted">Spent</span>
-                  <Money value={totalSpent} compact className="fin-text-sm fin-font-extrabold fin-text-ink" />
+                <div className="analytics-donut-center">
+                  <span className="analytics-donut-label">Spent</span>
+                  <Money value={totalSpent} compact className="analytics-donut-value" />
                 </div>
               </div>
-              <div className="fin-w-full fin-min-w-0 fin-flex-1 fin-space-y-2">
+              <div className="analytics-legend">
                 {chartCategories.slice(0, 5).map((entry) => (
-                  <div key={entry.category} className="fin-flex fin-items-center fin-gap-2">
-                    <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
-                    <span className="fin-min-w-0 fin-flex-1 fin-truncate fin-text-9px fin-font-medium fin-text-muted">{entry.category}</span>
-                    <Money value={entry.value} compact className="fin-text-9px fin-font-bold fin-text-ink" />
+                  <div key={entry.category} className="analytics-legend-item">
+                    <span className="analytics-legend-dot" style={{ backgroundColor: entry.fill }} />
+                    <span className="analytics-legend-label">{entry.category}</span>
+                    <Money value={entry.value} compact className="analytics-legend-value" />
                   </div>
                 ))}
               </div>
@@ -381,18 +379,18 @@ export function AnalyticsPage() {
         </SectionCard>
       </div>
 
-      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-7" title="Net worth" subtitle="Cash accounts plus current portfolio value">
-          <div className="fin-mb-3 fin-flex fin-items-end fin-justify-between fin-gap-2">
+      <div className="content-grid content-grid-spaced">
+        <SectionCard className="analytics-card-wide" title="Net worth" subtitle="Cash accounts plus current portfolio value">
+          <div className="net-worth-summary">
             <div>
-              <p className="fin-text-26px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
+              <p className="net-worth-value">
                 <Money value={currentNetWorth} />
               </p>
-              <p className="fin-mt-1 fin-text-9px fin-text-muted">Assets minus liabilities, including sample holdings</p>
+              <p className="net-worth-hint">Assets minus liabilities, including sample holdings</p>
             </div>
             <Badge variant="positive">6-month view</Badge>
           </div>
-          <div className="fin-h-220px">
+          <div className="net-worth-chart">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={netSeries} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -411,8 +409,8 @@ export function AnalyticsPage() {
           </div>
         </SectionCard>
 
-        <SectionCard className="fin-xl-col-span-5" title="Cash flow" subtitle="Net movement month by month">
-          <div className="fin-h-220px">
+        <SectionCard className="analytics-card-side" title="Cash flow" subtitle="Net movement month by month">
+          <div className="analytics-chart-short">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={flow} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
                 <defs>
@@ -429,14 +427,14 @@ export function AnalyticsPage() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-            <span className="fin-text-9px fin-font-semibold fin-text-muted">Net for range</span>
-            <Money value={net} signed colored className="fin-text-11px fin-font-extrabold" />
+          <div className="analytics-net-row">
+            <span className="analytics-net-label">Net for range</span>
+            <Money value={net} signed colored className="analytics-net-value" />
           </div>
         </SectionCard>
       </div>
 
-      <SectionCard className="fin-mt-4" title="Monthly comparison" subtitle="Every month in the selected range">
+      <SectionCard className="section-card-spaced" title="Monthly comparison" subtitle="Every month in the selected range">
         <DataTable
           data={monthRows}
           columns={columns}
@@ -445,25 +443,25 @@ export function AnalyticsPage() {
           pageSize={12}
           emptyTitle="No months in range"
           emptyDescription="Choose a wider date range."
-          className="fin-border-0"
+          className="data-table-borderless"
         />
       </SectionCard>
 
-      <div className="fin-mt-4 fin-grid fin-gap-4 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="analytics-facts">
         {[
           { icon: Landmark, label: "Accounts", value: accounts.length, hint: "Connected in this workspace" },
           { icon: Wallet, label: "Portfolio value", value: money(portfolioValue(holdings), { compact: true }), hint: "Sample holdings, no live feed" },
           { icon: TrendingUp, label: "Savings rate", value: `${rate.toFixed(0)}%`, hint: "For the selected range" },
           { icon: PieIcon, label: "Categories tracked", value: categories.length, hint: "With spending in range" },
         ].map((item) => (
-          <div key={item.label} className="fin-flex fin-items-center fin-gap-3 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-4 fin-shadow-card">
-            <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
-              <item.icon className="fin-h-4 fin-w-4" />
+          <div key={item.label} className="analytics-fact">
+            <span className="analytics-fact-icon">
+              <item.icon className="icon-md" />
             </span>
-            <div className="fin-min-w-0">
-              <p className="fin-text-9px fin-font-medium fin-text-muted">{item.label}</p>
-              <p className="fin-text-sm fin-font-extrabold fin-text-ink">{item.value}</p>
-              <p className="fin-truncate fin-text-8px fin-text-muted">{item.hint}</p>
+            <div className="analytics-fact-copy">
+              <p className="analytics-fact-label">{item.label}</p>
+              <p className="analytics-fact-value">{item.value}</p>
+              <p className="analytics-fact-hint">{item.hint}</p>
             </div>
           </div>
         ))}

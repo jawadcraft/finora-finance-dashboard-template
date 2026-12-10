@@ -101,22 +101,22 @@ export function NotificationSettingsPage() {
         description="Choose which updates reach you and through which channels."
         breadcrumbs={[{ label: "Settings", href: "/preferences" }, { label: "Notifications" }]}
         actions={
-          <Button variant="soft" size="md" onClick={() => { setPrefs(DEFAULTS); toast.success("Defaults restored"); }} className="fin-gap-1-5">
-            <RotateCcw className="fin-h-4 fin-w-4" /> Restore defaults
+          <Button variant="soft" size="md" onClick={() => { setPrefs(DEFAULTS); toast.success("Defaults restored"); }} className="btn-tight">
+            <RotateCcw className="icon-md" /> Restore defaults
           </Button>
         }
       />
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <div className="fin-space-y-4 fin-xl-col-span-7">
+      <div className="settings-grid">
+        <div className="settings-main">
           <SectionCard title="Alerts" subtitle="What you want to hear about">
-            <div className="fin-space-y-3-5">
+            <div className="settings-list">
               {ALERTS.map((item) => (
-                <div key={item.key} className="fin-flex fin-items-start fin-gap-3">
-                  <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-04 fin-text-muted">
-                    <item.icon className="fin-h-3-5 fin-w-3-5" />
+                <div key={item.key} className="settings-row">
+                  <span className="settings-row-icon">
+                    <item.icon />
                   </span>
-                  <div className="fin-min-w-0 fin-flex-1">
+                  <div className="settings-row-control">
                     <Switch
                       checked={prefs[item.key]}
                       onCheckedChange={(checked) => update(item.key, checked)}
@@ -130,13 +130,13 @@ export function NotificationSettingsPage() {
           </SectionCard>
 
           <SectionCard title="Channels" subtitle="Where notifications can be delivered">
-            <div className="fin-space-y-3-5">
+            <div className="settings-list">
               {CHANNELS.map((item) => (
-                <div key={item.key} className="fin-flex fin-items-start fin-gap-3">
-                  <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-04 fin-text-muted">
-                    <item.icon className="fin-h-3-5 fin-w-3-5" />
+                <div key={item.key} className="settings-row">
+                  <span className="settings-row-icon">
+                    <item.icon />
                   </span>
-                  <div className="fin-min-w-0 fin-flex-1">
+                  <div className="settings-row-control">
                     <Switch
                       checked={prefs[item.key]}
                       onCheckedChange={(checked) => update(item.key, checked)}
@@ -147,8 +147,8 @@ export function NotificationSettingsPage() {
                 </div>
               ))}
             </div>
-            <div className="fin-mt-4">
-              <label className="fin-field-label" htmlFor="digest-frequency">Digest frequency</label>
+            <div className="settings-field">
+              <label className="field-label" htmlFor="digest-frequency">Digest frequency</label>
               <Select id="digest-frequency" value={prefs.digest} onChange={(event) => update("digest", event.target.value)}>
                 <option value="daily">Daily summary</option>
                 <option value="weekly">Weekly summary</option>
@@ -166,13 +166,13 @@ export function NotificationSettingsPage() {
               description="Security alerts still come through."
             />
             {prefs.quietHours ? (
-              <div className="fin-mt-3 fin-grid fin-grid-cols-2 fin-gap-3">
+              <div className="quiet-hours-grid">
                 <div>
-                  <label className="fin-field-label" htmlFor="quiet-start">From</label>
+                  <label className="field-label" htmlFor="quiet-start">From</label>
                   <Input id="quiet-start" type="time" value={prefs.quietStart} onChange={(event) => update("quietStart", event.target.value)} />
                 </div>
                 <div>
-                  <label className="fin-field-label" htmlFor="quiet-end">To</label>
+                  <label className="field-label" htmlFor="quiet-end">To</label>
                   <Input id="quiet-end" type="time" value={prefs.quietEnd} onChange={(event) => update("quietEnd", event.target.value)} />
                 </div>
               </div>
@@ -180,35 +180,35 @@ export function NotificationSettingsPage() {
           </SectionCard>
         </div>
 
-        <div className="fin-space-y-4 fin-xl-col-span-5">
+        <div className="settings-side">
           <SectionCard title="Preview" subtitle="What a notification looks like">
-            <div className="fin-rounded-2xl fin-border fin-border-ink-0-07 fin-bg-surface-2-60 fin-p-3">
-              <div className="fin-flex fin-items-start fin-gap-2-5">
-                <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-25 fin-text-accent-strong fin-dark-text-accent">
-                  <BellRing className="fin-h-3-5 fin-w-3-5" />
+            <div className="notification-preview">
+              <div className="notification-preview-row">
+                <span className="notification-preview-icon">
+                  <BellRing className="icon-sm" />
                 </span>
                 <div>
-                  <p className="fin-text-11px fin-font-bold fin-text-ink">Electricity bill due soon</p>
-                  <p className="fin-mt-0-5 fin-text-9px fin-leading-4 fin-text-muted">
+                  <p className="notification-preview-title">Electricity bill due soon</p>
+                  <p className="notification-preview-text">
                     City Power · $142.00 is due in a few days.
                   </p>
-                  <p className="fin-mt-1 fin-text-8px fin-text-muted">Just now · Bill</p>
+                  <p className="notification-preview-meta">Just now · Bill</p>
                 </div>
               </div>
             </div>
-            <div className="fin-mt-3 fin-flex fin-flex-wrap fin-gap-1-5">
-              {prefs.inApp ? <Badge variant="positive"><Check className="fin-h-3 fin-w-3" /> In-app</Badge> : null}
+            <div className="preview-channels">
+              {prefs.inApp ? <Badge variant="positive"><Check className="icon-xs" /> In-app</Badge> : null}
               {prefs.email ? <Badge variant="accent">Email</Badge> : null}
               {prefs.push ? <Badge variant="neutral">Push</Badge> : null}
             </div>
-            <Button size="sm" onClick={sendTest} className="fin-mt-4 fin-w-full fin-gap-1-5">
-              <Send className="fin-h-3-5 fin-w-3-5" /> Send test notification
+            <Button size="sm" onClick={sendTest} className="preview-test-button">
+              <Send className="icon-sm" /> Send test notification
             </Button>
             <Link
               href="/notifications"
-              className="fin-mt-2 fin-flex fin-items-center fin-justify-center fin-gap-1 fin-rounded-2xl fin-bg-ink-0-03 fin-py-2 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
+              className="preview-center-link"
             >
-              Open notification center <ArrowUpRight className="fin-h-3 fin-w-3" />
+              Open notification center <ArrowUpRight className="icon-xs" />
             </Link>
           </SectionCard>
 
@@ -219,19 +219,19 @@ export function NotificationSettingsPage() {
               { label: "Push channel", value: prefs.push, icon: Smartphone },
               { label: "Quiet hours", value: prefs.quietHours, icon: CalendarClock },
             ].map((row) => (
-              <div key={row.label} className="fin-flex fin-items-center fin-justify-between fin-border-b fin-border-ink-0-05 fin-py-2 fin-last-border-0">
-                <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-10px fin-font-medium fin-text-muted">
-                  <row.icon className="fin-h-3 fin-w-3" /> {row.label}
+              <div key={row.label} className="delivery-row">
+                <span className="delivery-label">
+                  <row.icon className="icon-xs" /> {row.label}
                 </span>
                 <Badge variant={row.value ? "positive" : "neutral"}>{row.value ? "On" : "Off"}</Badge>
               </div>
             ))}
           </SectionCard>
 
-          <div className="fin-rounded-card fin-bg-dark fin-p-5 fin-text-white fin-shadow-card">
-            <Sparkles className="fin-h-5 fin-w-5 fin-text-accent" />
-            <p className="fin-mt-3 fin-text-sm fin-font-extrabold">Kept on this device</p>
-            <p className="fin-mt-1 fin-text-10px fin-leading-5 fin-text-white-55">
+          <div className="dark-panel">
+            <Sparkles className="dark-panel-icon" />
+            <p className="dark-panel-title">Kept on this device</p>
+            <p className="dark-panel-text">
               Notification preferences are stored in localStorage. No email or push message is
               actually sent by this demo.
             </p>

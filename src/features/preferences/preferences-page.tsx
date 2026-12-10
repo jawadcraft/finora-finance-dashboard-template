@@ -75,9 +75,9 @@ export function PreferencesPage() {
         breadcrumbs={[{ label: "Preferences" }]}
       />
 
-      <div className="fin-space-y-4">
+      <div className="page-stack">
         <SectionCard title="Appearance" subtitle="Theme, motion and navigation density">
-          <div className="fin-grid fin-gap-2 fin-sm-grid-cols-2">
+          <div className="theme-grid">
             {THEMES.map((theme) => {
               const active = preferences.theme === theme.value;
               return (
@@ -86,45 +86,40 @@ export function PreferencesPage() {
                   type="button"
                   onClick={() => setPreferences({ theme: theme.value })}
                   aria-pressed={active}
-                  className={cn(
-                    "fin-rounded-2xl fin-border fin-p-3 fin-text-left fin-transition",
-                    active
-                      ? "fin-border-accent-strong-60 fin-bg-accent-10"
-                      : "fin-border-ink-10 fin-hover-bg-ink-0-03",
-                  )}
+                  className={cn("theme-option", active && "is-active")}
                 >
                   <span
                     className={cn(
-                      "fin-flex fin-h-20 fin-w-full fin-flex-col fin-justify-between fin-overflow-hidden fin-rounded-xl fin-border fin-border-ink-5 fin-p-2",
-                      theme.value === "dark" ? "fin-bg-0f1913" : "fin-bg-eef1e9",
+                      "theme-preview",
+                      theme.value === "dark" ? "theme-preview-dark" : "theme-preview-light",
                     )}
                   >
-                    <span className="fin-flex fin-gap-1">
-                      <span className={cn("fin-h-14 fin-w-3 fin-rounded-full", theme.value === "light" ? "fin-bg-14201a" : "fin-bg-0a120d")} />
-                      <span className="fin-flex fin-flex-1 fin-flex-col fin-gap-1">
-                        <span className={cn("fin-h-3 fin-w-8 fin-rounded-full", theme.value === "dark" ? "fin-bg-white-20" : "fin-bg-14201a-10")} />
-                        <span className="fin-flex fin-gap-1">
-                          <span className={cn("fin-h-8 fin-flex-1 fin-rounded-md", theme.value === "dark" ? "fin-bg-white-10" : "fin-bg-white")} />
-                          <span className={cn("fin-h-8 fin-flex-1 fin-rounded-md", theme.value === "dark" ? "fin-bg-white-10" : "fin-bg-white")} />
+                    <span className="theme-preview-columns">
+                      <span className={cn("theme-preview-rail", theme.value === "light" ? "theme-preview-rail-light" : "theme-preview-rail-dark")} />
+                      <span className="theme-preview-content">
+                        <span className={cn("theme-preview-bar", theme.value === "dark" ? "theme-preview-bar-dark" : "theme-preview-bar-light")} />
+                        <span className="theme-preview-tiles">
+                          <span className={cn("theme-preview-tile", theme.value === "dark" ? "theme-preview-tile-dark" : "theme-preview-tile-light")} />
+                          <span className={cn("theme-preview-tile", theme.value === "dark" ? "theme-preview-tile-dark" : "theme-preview-tile-light")} />
                         </span>
                       </span>
                     </span>
                   </span>
-                  <span className="fin-mt-2 fin-flex fin-items-center fin-justify-between">
+                  <span className="theme-option-foot">
                     <span>
-                      <span className="fin-flex fin-items-center fin-gap-1 fin-text-11px fin-font-bold fin-text-ink">
-                        <theme.icon className="fin-h-3 fin-w-3" /> {theme.label}
+                      <span className="theme-option-name">
+                        <theme.icon className="icon-xs" /> {theme.label}
                       </span>
-                      <span className="fin-mt-0-5 fin-block fin-text-8px fin-text-muted">{theme.hint}</span>
+                      <span className="theme-option-hint">{theme.hint}</span>
                     </span>
-                    {active ? <Check className="fin-h-3-5 fin-w-3-5 fin-text-accent-strong fin-dark-text-accent" /> : null}
+                    {active ? <Check className="theme-option-check" /> : null}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="fin-mt-4 fin-space-y-3 fin-border-t fin-border-ink-0-06 fin-pt-4">
+          <div className="prefs-divider-list">
             <Switch
               checked={preferences.theme === "system"}
               onCheckedChange={(checked) =>
@@ -148,11 +143,11 @@ export function PreferencesPage() {
           </div>
         </SectionCard>
 
-        <div className="fin-grid fin-gap-4 fin-xl-grid-cols-2">
+        <div className="prefs-grid-2">
           <SectionCard title="Regional" subtitle="Currency, dates and week start">
-            <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
+            <div className="form-grid-2-responsive">
               <div>
-                <label className="fin-field-label" htmlFor="pref-currency">Currency</label>
+                <label className="field-label" htmlFor="pref-currency">Currency</label>
                 <Select
                   id="pref-currency"
                   value={preferences.currency}
@@ -168,7 +163,7 @@ export function PreferencesPage() {
                 </Select>
               </div>
               <div>
-                <label className="fin-field-label" htmlFor="pref-date">Date format</label>
+                <label className="field-label" htmlFor="pref-date">Date format</label>
                 <Select
                   id="pref-date"
                   value={preferences.dateFormat}
@@ -182,7 +177,7 @@ export function PreferencesPage() {
                 </Select>
               </div>
               <div>
-                <label className="fin-field-label" htmlFor="pref-week">Week starts on</label>
+                <label className="field-label" htmlFor="pref-week">Week starts on</label>
                 <Select
                   id="pref-week"
                   value={String(preferences.weekStartsOn)}
@@ -194,13 +189,13 @@ export function PreferencesPage() {
                   <option value="1">Monday</option>
                 </Select>
               </div>
-              <div className="fin-flex fin-flex-col fin-justify-end">
-                <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-                  <p className="fin-text-8px fin-font-semibold fin-uppercase fin-tracking-0-1em fin-text-muted">Preview</p>
-                  <p className="fin-mt-1 fin-text-sm fin-font-extrabold fin-text-ink">
+              <div className="prefs-preview-wrap">
+                <div className="prefs-preview">
+                  <p className="prefs-preview-label">Preview</p>
+                  <p className="prefs-preview-value">
                     <Money value={12480.55} />
                   </p>
-                  <p className="fin-text-9px fin-text-muted">
+                  <p className="prefs-preview-date">
                     {formatDateValue(new Date(), preferences.dateFormat)}
                   </p>
                 </div>
@@ -208,23 +203,23 @@ export function PreferencesPage() {
             </div>
           </SectionCard>
 
-          <SectionCard title="Privacy & fin-display" subtitle="What the app shows at a glance">
-            <div className="fin-space-y-3">
+          <SectionCard title="Privacy & display" subtitle="What the app shows at a glance">
+            <div className="prefs-switch-list">
               <Switch
                 checked={preferences.hideBalances}
                 onCheckedChange={(checked) => setPreferences({ hideBalances: checked })}
                 label="Hide balances"
                 description="Mask account totals and net worth in public spaces."
               />
-              <div className="fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-                <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-10px fin-font-semibold fin-text-muted">
-                  <EyeOff className="fin-h-3 fin-w-3" /> Total balance preview
+              <div className="prefs-inline-row">
+                <span className="prefs-inline-label">
+                  <EyeOff className="icon-xs" /> Total balance preview
                 </span>
-                <Balance value={38250.3} className="fin-text-11px fin-font-extrabold fin-text-ink" />
+                <Balance value={38250.3} className="prefs-balance" />
               </div>
-              <div className="fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-                <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-10px fin-font-semibold fin-text-muted">
-                  <Zap className="fin-h-3 fin-w-3" /> Motion
+              <div className="prefs-inline-row">
+                <span className="prefs-inline-label">
+                  <Zap className="icon-xs" /> Motion
                 </span>
                 <Badge variant={preferences.reduceMotion ? "neutral" : "positive"}>
                   {preferences.reduceMotion ? "Reduced" : "Full"}
@@ -235,12 +230,12 @@ export function PreferencesPage() {
         </div>
 
         <SectionCard title="Dashboard layout" subtitle="Widgets on your overview">
-          <div className="fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-3">
+          <div className="prefs-layout-row">
             <div>
-              <p className="fin-text-11px fin-font-bold fin-text-ink">
+              <p className="prefs-layout-title">
                 {preferences.dashboardWidgets.length} widgets visible
               </p>
-              <p className="fin-mt-0-5 fin-text-9px fin-text-muted">
+              <p className="prefs-layout-note">
                 Reorder and hide widgets from the dashboard's Customize mode.
               </p>
             </div>
@@ -251,9 +246,9 @@ export function PreferencesPage() {
                 setPreferences({ dashboardWidgets: DEFAULT_DASHBOARD_WIDGETS });
                 toast.success("Dashboard layout restored");
               }}
-              className="fin-gap-1-5"
+              className="btn-tight"
             >
-              <LayoutDashboard className="fin-h-3-5 fin-w-3-5" /> Restore default layout
+              <LayoutDashboard className="icon-sm" /> Restore default layout
             </Button>
           </div>
         </SectionCard>
@@ -263,34 +258,34 @@ export function PreferencesPage() {
           subtitle="Your demo data lives in this browser"
           action={<Badge variant="neutral">Local only</Badge>}
         >
-          <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
-            <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-4">
-              <div className="fin-flex fin-items-center fin-gap-2">
-                <Database className="fin-h-4 fin-w-4 fin-text-accent-strong fin-dark-text-accent" />
-                <p className="fin-text-11px fin-font-bold fin-text-ink">Export workspace</p>
+          <div className="prefs-data-grid">
+            <div className="prefs-data-card">
+              <div className="prefs-data-head">
+                <Database className="prefs-export-icon" />
+                <p className="prefs-data-title">Export workspace</p>
               </div>
-              <p className="fin-mt-1 fin-text-9px fin-leading-4 fin-text-muted">
+              <p className="prefs-data-text">
                 Download a JSON backup of accounts, transactions, goals, settings and more.
               </p>
-              <Button variant="soft" size="sm" onClick={exportWorkspace} className="fin-mt-3 fin-gap-1-5">
-                <Download className="fin-h-3-5 fin-w-3-5" /> Export JSON
+              <Button variant="soft" size="sm" onClick={exportWorkspace} className="prefs-data-action">
+                <Download className="icon-sm" /> Export JSON
               </Button>
             </div>
-            <div className="fin-rounded-2xl fin-bg-negative-0-05 fin-p-4">
-              <div className="fin-flex fin-items-center fin-gap-2">
-                <RotateCcw className="fin-h-4 fin-w-4 fin-text-negative" />
-                <p className="fin-text-11px fin-font-bold fin-text-ink">Reset demo workspace</p>
+            <div className="prefs-data-card-danger">
+              <div className="prefs-data-head">
+                <RotateCcw className="prefs-reset-icon" />
+                <p className="prefs-data-title">Reset demo workspace</p>
               </div>
-              <p className="fin-mt-1 fin-text-9px fin-leading-4 fin-text-muted">
+              <p className="prefs-data-text">
                 Restore the original sample data and preferences. Your local changes are discarded.
               </p>
-              <Button variant="danger" size="sm" onClick={() => setResetOpen(true)} className="fin-mt-3 fin-gap-1-5">
-                <RotateCcw className="fin-h-3-5 fin-w-3-5" /> Reset everything
+              <Button variant="danger" size="sm" onClick={() => setResetOpen(true)} className="prefs-data-action">
+                <RotateCcw className="icon-sm" /> Reset everything
               </Button>
             </div>
           </div>
-          <div className="fin-mt-3 fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-text-muted">
-            <SlidersHorizontal className="fin-h-3 fin-w-3" /> Preferences save automatically to localStorage.
+          <div className="prefs-footer-note">
+            <SlidersHorizontal className="icon-xs" /> Preferences save automatically to localStorage.
           </div>
         </SectionCard>
       </div>

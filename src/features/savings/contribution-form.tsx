@@ -56,18 +56,18 @@ export function ContributionForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
-      <div className="fin-flex fin-items-center fin-gap-3 fin-rounded-2xl fin-bg-accent-15 fin-p-3">
-        <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl" style={{ backgroundColor: goal.color }}>
-          <PiggyBank className="fin-h-4 fin-w-4 fin-text-14201a" />
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack">
+      <div className="contribution-preview">
+        <span className="contribution-preview-icon" style={{ backgroundColor: goal.color }}>
+          <PiggyBank />
         </span>
         <div>
-          <p className="fin-text-11px fin-font-bold fin-text-ink">{goal.name}</p>
-          <p className="fin-text-9px fin-text-muted">Add to your progress</p>
+          <p className="contribution-preview-name">{goal.name}</p>
+          <p className="contribution-preview-hint">Add to your progress</p>
         </div>
       </div>
 
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Amount" error={form.formState.errors.amount?.message}>
           <Input type="number" min="0" step="0.01" placeholder="0.00" {...form.register("amount")} />
         </Field>
@@ -91,17 +91,17 @@ export function ContributionForm({
         <Textarea rows={2} placeholder="e.g. Monthly savings" {...form.register("note")} />
       </Field>
 
-      <p className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3 fin-text-9px fin-leading-4 fin-text-muted">
+      <p className="form-note form-note-caption">
         Contributions update goal progress only. To actually move the money, use the transfer tool
         on the Accounts page.
       </p>
 
-      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
+      <div className="form-actions">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="fin-h-3-5 fin-w-3-5" /> Add contribution
+          <Save className="icon-sm" /> Add contribution
         </Button>
       </div>
     </form>

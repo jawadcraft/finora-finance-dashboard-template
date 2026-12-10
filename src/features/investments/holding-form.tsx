@@ -91,8 +91,8 @@ export function HoldingForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack">
+      <div className="form-grid-2">
         <Field label="Ticker" error={form.formState.errors.symbol?.message}>
           <Input placeholder="VTI" maxLength={10} {...form.register("symbol")} />
         </Field>
@@ -112,7 +112,7 @@ export function HoldingForm({
       <Field label="Sector / category" error={form.formState.errors.sector?.message}>
         <Input placeholder="e.g. Technology" {...form.register("sector")} />
       </Field>
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Shares" error={form.formState.errors.shares?.message}>
           <Input type="number" step="any" min="0" placeholder="0" {...form.register("shares")} />
         </Field>
@@ -124,20 +124,20 @@ export function HoldingForm({
         <Input type="number" step="0.01" min="0" placeholder="0.00" {...form.register("price")} />
       </Field>
 
-      <div className="fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-        <span className="fin-text-10px fin-font-semibold fin-text-muted">Position value</span>
-        <span className="fin-money fin-text-sm fin-font-extrabold fin-text-ink">{money(value)}</span>
+      <div className="position-value">
+        <span className="position-value-label">Position value</span>
+        <span className="position-value-amount">{money(value)}</span>
       </div>
-      <p className="fin-text-9px fin-leading-4 fin-text-muted">
+      <p className="form-fine-print">
         Prices are sample values you enter yourself. Finora does not connect to a live market feed.
       </p>
 
-      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
+      <div className="form-actions">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="fin-h-3-5 fin-w-3-5" /> {holding ? "Save changes" : "Add holding"}
+          <Save className="icon-sm" /> {holding ? "Save changes" : "Add holding"}
         </Button>
       </div>
     </form>

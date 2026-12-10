@@ -47,17 +47,14 @@ export function Dropdown({
   const close = () => setOpen(false);
 
   return (
-    <div ref={ref} className="fin-relative">
+    <div ref={ref} className="dropdown">
       <button
         type="button"
         aria-expanded={open}
         aria-label={label}
         disabled={disabled}
         onClick={() => setOpen((value) => !value)}
-        className={cn(
-          "fin-inline-flex fin-items-center fin-justify-center fin-rounded-full fin-transition fin-disabled-pointer-events-none fin-disabled-opacity-50",
-          triggerClassName,
-        )}
+        className={cn("dropdown-trigger", triggerClassName)}
       >
         {trigger}
       </button>
@@ -69,8 +66,8 @@ export function Dropdown({
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={cn(
-              "fin-absolute fin-z-50 fin-mt-2 fin-min-w-48 fin-overflow-hidden fin-rounded-2xl fin-border fin-border-ink-0-08 fin-bg-surface fin-p-1-5 fin-shadow-pop",
-              align === "end" ? "fin-right-0" : "fin-left-0",
+              "dropdown-panel",
+              align === "end" ? "dropdown-panel-end" : "dropdown-panel-start",
               contentClassName,
             )}
           >
@@ -108,27 +105,18 @@ export function DropdownItem({
         onSelect?.();
         if (closeOnSelect) close();
       }}
-      className={cn(
-        "fin-flex fin-w-full fin-items-center fin-gap-2-5 fin-rounded-xl fin-px-3 fin-py-2 fin-text-left fin-text-xs fin-font-semibold fin-transition fin-disabled-opacity-40",
-        destructive
-          ? "fin-text-negative fin-hover-bg-negative-10"
-          : "fin-text-ink-80 fin-hover-bg-ink-0-05 fin-hover-text-ink",
-      )}
+      className={cn("dropdown-item", destructive && "dropdown-item-danger")}
     >
-      {Icon ? <Icon className="fin-h-3-5 fin-w-3-5 fin-shrink-0" /> : null}
-      <span className="fin-min-w-0 fin-flex-1 fin-truncate">{children}</span>
+      {Icon ? <Icon className="dropdown-item-icon" /> : null}
+      <span className="dropdown-item-label">{children}</span>
     </button>
   );
 }
 
 export function DropdownLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="fin-px-3 fin-pb-1 fin-pt-2 fin-text-10px fin-font-bold fin-uppercase fin-tracking-0-14em fin-text-muted">
-      {children}
-    </p>
-  );
+  return <p className="dropdown-label">{children}</p>;
 }
 
 export function DropdownSeparator() {
-  return <div className="fin-my-1 fin-h-px fin-bg-ink-0-07" />;
+  return <div className="dropdown-separator" />;
 }

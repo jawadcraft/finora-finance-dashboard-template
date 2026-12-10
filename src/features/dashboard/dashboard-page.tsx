@@ -49,18 +49,18 @@ interface WidgetDef {
 }
 
 const WIDGETS: WidgetDef[] = [
-  { id: "balance", title: "Balance statistics", span: "fin-md-col-span-1 fin-xl-col-span-6", component: BalanceWidget },
-  { id: "card", title: "Bank card", span: "fin-md-col-span-1 fin-xl-col-span-6", component: BankCardWidget },
-  { id: "gauge", title: "Analytics gauge", span: "fin-md-col-span-1 fin-xl-col-span-6", component: GaugeWidget },
-  { id: "transactions", title: "Last transactions", span: "fin-md-col-span-1 fin-xl-col-span-6", component: TransactionsWidget },
-  { id: "split", title: "Expenses & income", span: "fin-md-col-span-1 fin-xl-col-span-6", component: SplitWidget },
-  { id: "cashflow", title: "Cash flow", span: "fin-md-col-span-1 fin-xl-col-span-6", component: CashflowWidget },
-  { id: "premium", title: "Premium promo", span: "fin-md-col-span-1 fin-xl-col-span-6", component: PremiumWidget },
-  { id: "goals", title: "Financial goals", span: "fin-md-col-span-1 fin-xl-col-span-6", component: GoalsWidget },
-  { id: "spending", title: "Spending breakdown", span: "fin-md-col-span-1 fin-xl-col-span-6", component: SpendingWidget },
-  { id: "accounts", title: "Accounts", span: "fin-md-col-span-1 fin-xl-col-span-6", component: AccountsWidget },
-  { id: "quick", title: "Quick actions", span: "fin-md-col-span-1 fin-xl-col-span-6", component: QuickWidget },
-  { id: "performance", title: "Monthly performance", span: "fin-md-col-span-1 fin-xl-col-span-6", component: PerformanceWidget },
+  { id: "balance", title: "Balance statistics", span: "dash-widget-span", component: BalanceWidget },
+  { id: "card", title: "Bank card", span: "dash-widget-span", component: BankCardWidget },
+  { id: "gauge", title: "Analytics gauge", span: "dash-widget-span", component: GaugeWidget },
+  { id: "transactions", title: "Last transactions", span: "dash-widget-span", component: TransactionsWidget },
+  { id: "split", title: "Expenses & income", span: "dash-widget-span", component: SplitWidget },
+  { id: "cashflow", title: "Cash flow", span: "dash-widget-span", component: CashflowWidget },
+  { id: "premium", title: "Premium promo", span: "dash-widget-span", component: PremiumWidget },
+  { id: "goals", title: "Financial goals", span: "dash-widget-span", component: GoalsWidget },
+  { id: "spending", title: "Spending breakdown", span: "dash-widget-span", component: SpendingWidget },
+  { id: "accounts", title: "Accounts", span: "dash-widget-span", component: AccountsWidget },
+  { id: "quick", title: "Quick actions", span: "dash-widget-span", component: QuickWidget },
+  { id: "performance", title: "Monthly performance", span: "dash-widget-span", component: PerformanceWidget },
 ];
 
 const WIDGET_MAP = Object.fromEntries(WIDGETS.map((widget) => [widget.id, widget]));
@@ -112,16 +112,13 @@ export function DashboardPage() {
 
   return (
     <div>
-      <section className="fin-mb-7 fin-flex fin-flex-col fin-gap-5 fin-xl-flex-row fin-xl-items-end fin-xl-justify-between">
-        <div className="fin-min-w-0">
-          <p className="fin-eyebrow fin-mb-2">Your money, in focus</p>
-          <h1 className="fin-font-display fin-text-36px fin-font-semibold fin-leading-1-03 fin-tracking-0-03em fin-text-ink fin-sm-text-46px">
-            Hello,{" "}
-            <span className="fin-text-accent-strong fin-dark-text-accent">{firstName}</span>
+      <section className="dash-hero">
+        <div className="dash-hero-copy">
+          <p className="eyebrow dash-hero-eyebrow">Your money, in focus</p>
+          <h1 className="dash-hero-title">
+            Hello, <span className="dash-hero-name">{firstName}</span>
           </h1>
-          <p className="fin-mt-2 fin-text-xs fin-font-medium fin-text-muted fin-sm-text-sm">
-            A calm, complete view of everything you&apos;ve built.
-          </p>
+          <p className="dash-hero-lede">A calm, complete view of everything you&apos;ve built.</p>
         </div>
 
         <div className="dashboard-actions">
@@ -142,49 +139,41 @@ export function DashboardPage() {
               <span className="household-meta">5 profiles · shared workspace</span>
             </span>
             <span className="household-chevron">
-              <ChevronRight className="fin-h-3 fin-w-3" />
+              <ChevronRight className="icon-xs" />
             </span>
           </Link>
           <div className="dashboard-action-buttons">
-            <Button
-              variant="outline"
-              onClick={() => router.push("/accounts/transfers")}
-              className="dashboard-secondary-action"
-            >
-              <ArrowLeftRight className="fin-h-4 fin-w-4" /> Transfer
+            <Button variant="outline" onClick={() => router.push("/accounts/transfers")}>
+              <ArrowLeftRight className="icon-md" /> Transfer
             </Button>
-            <Button onClick={() => router.push("/transactions?new=1")} className="dashboard-primary-action">
-              <Plus className="fin-h-4 fin-w-4" /> Add transaction
+            <Button onClick={() => router.push("/transactions?new=1")}>
+              <Plus className="icon-md" /> Add transaction
             </Button>
           </div>
         </div>
       </section>
 
-      <div className="fin-mb-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-2">
-        <div className="fin-flex fin-items-center fin-gap-2">
-          <h2 className="fin-text-sm fin-font-extrabold fin-tracking-tight fin-text-ink">Your overview</h2>
-          {editMode ? (
-            <span className="fin-rounded-full fin-bg-accent-25 fin-px-2 fin-py-0-5 fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-08em fin-text-accent-strong fin-dark-text-accent">
-              Editing layout
-            </span>
-          ) : null}
+      <div className="dash-overview-bar">
+        <div className="dash-overview-heading">
+          <h2 className="dash-overview-title">Your overview</h2>
+          {editMode ? <span className="dash-edit-badge">Editing layout</span> : null}
         </div>
-        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-1-5">
+        <div className="dash-overview-tools">
           {editMode ? (
             <>
               <Dropdown
                 label="Add widget"
                 trigger={
                   <>
-                    <Plus className="fin-h-3-5 fin-w-3-5" /> Add widget
+                    <Plus className="icon-sm" /> Add widget
                   </>
                 }
-                triggerClassName="fin-h-8 fin-gap-1-5 fin-rounded-full fin-border fin-border-ink-15 fin-px-3 fin-text-11px fin-font-bold fin-text-ink fin-hover-bg-ink-0-03"
-                contentClassName="fin-w-52"
+                triggerClassName="dash-add-widget"
+                contentClassName="dash-add-widget-menu"
               >
                 <DropdownLabel>Hidden widgets</DropdownLabel>
                 {hidden.length === 0 ? (
-                  <p className="fin-px-3 fin-py-2 fin-text-10px fin-text-muted">All widgets are visible.</p>
+                  <p className="dash-hidden-note">All widgets are visible.</p>
                 ) : (
                   hidden.map((widget) => (
                     <DropdownItem
@@ -203,9 +192,9 @@ export function DashboardPage() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setPreferences({ dashboardWidgets: DEFAULT_WIDGETS })}
-                className="fin-gap-1-5"
+                className="btn-tight"
               >
-                <RotateCcw className="fin-h-3-5 fin-w-3-5" /> Reset
+                <RotateCcw className="icon-sm" /> Reset
               </Button>
             </>
           ) : null}
@@ -213,15 +202,15 @@ export function DashboardPage() {
             variant={editMode ? "accent" : "soft"}
             size="sm"
             onClick={() => setEditMode((value) => !value)}
-            className="fin-gap-1-5"
+            className="btn-tight"
           >
             {editMode ? (
               <>
-                <Check className="fin-h-3-5 fin-w-3-5" /> Done
+                <Check className="icon-sm" /> Done
               </>
             ) : (
               <>
-                <Settings2 className="fin-h-3-5 fin-w-3-5" /> Customize
+                <Settings2 className="icon-sm" /> Customize
               </>
             )}
           </Button>
@@ -229,9 +218,7 @@ export function DashboardPage() {
       </div>
 
       {editMode ? (
-        <p className="fin-mb-3 fin-text-10px fin-font-medium fin-text-muted">
-          Drag cards to reorder, or use the arrows. Hide anything you don&apos;t need.
-        </p>
+        <p className="dash-hint">Drag cards to reorder, or use the arrows. Hide anything you don&apos;t need.</p>
       ) : null}
 
       {order.length === 0 ? (
@@ -244,10 +231,10 @@ export function DashboardPage() {
               Restore default layout
             </Button>
           }
-          className="fin-bg-surface"
+          className="empty-state-card"
         />
       ) : (
-        <div className="fin-grid fin-grid-cols-1 fin-gap-4 fin-md-grid-cols-2 fin-xl-grid-cols-12">
+        <div className="dash-widget-grid">
           {order.map((id, index) => {
             const definition = WIDGET_MAP[id];
             if (!definition) return null;
@@ -271,38 +258,35 @@ export function DashboardPage() {
                 onDragEnd={() => setDragging(null)}
                 className={cn(
                   definition.span,
-                  "fin-min-w-0 fin-transition-opacity",
-                  dragging === id && "fin-opacity-40",
+                  "dash-widget",
+                  dragging === id && "is-dragging",
                 )}
               >
-                <div className="fin-relative fin-h-full">
+                <div className="dash-widget-frame">
                   {editMode ? (
                     <>
-                      <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-z-10 fin-rounded-card fin-ring-2 ring-dashed fin-ring-accent-70" />
-                      <div className="fin-absolute fin-right-3 fin-top-3 fin-z-20 fin-flex fin-items-center fin-gap-0-5 fin-rounded-full fin-bg-surface-95 fin-p-1 fin-shadow-pop">
-                        <span
-                          className="fin-flex fin-h-7 fin-w-7 fin-cursor-grab fin-items-center fin-justify-center fin-text-muted fin-active-cursor-grabbing"
-                          title="Drag to reorder"
-                        >
-                          <GripVertical className="fin-h-3-5 fin-w-3-5" />
+                      <div className="dash-widget-outline ring-dashed" />
+                      <div className="dash-widget-toolbar">
+                        <span className="dash-widget-grip" title="Drag to reorder">
+                          <GripVertical className="icon-sm" />
                         </span>
                         <button
                           type="button"
                           onClick={() => move(id, -1)}
                           disabled={index === 0}
                           aria-label={`Move ${definition.title} earlier`}
-                          className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink fin-disabled-opacity-30"
+                          className="dash-widget-tool"
                         >
-                          <ChevronLeft className="fin-h-3-5 fin-w-3-5" />
+                          <ChevronLeft className="icon-sm" />
                         </button>
                         <button
                           type="button"
                           onClick={() => move(id, 1)}
                           disabled={index === order.length - 1}
                           aria-label={`Move ${definition.title} later`}
-                          className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink fin-disabled-opacity-30"
+                          className="dash-widget-tool"
                         >
-                          <ChevronRight className="fin-h-3-5 fin-w-3-5" />
+                          <ChevronRight className="icon-sm" />
                         </button>
                         <button
                           type="button"
@@ -312,14 +296,14 @@ export function DashboardPage() {
                             })
                           }
                           aria-label={`Hide ${definition.title}`}
-                          className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-negative-10 fin-hover-text-negative"
+                          className="dash-widget-tool dash-widget-tool-danger"
                         >
-                          <X className="fin-h-3-5 fin-w-3-5" />
+                          <X className="icon-sm" />
                         </button>
                       </div>
                     </>
                   ) : null}
-                  <div className={cn("fin-h-full", editMode && "fin-pointer-events-none fin-select-none")}>
+                  <div className={cn("dash-widget-body", editMode && "dash-widget-body-editing")}>
                     <Widget />
                   </div>
                 </div>

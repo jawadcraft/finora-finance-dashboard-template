@@ -36,7 +36,7 @@ export function Sparkline({
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-      className={cn("fin-overflow-visible", className)}
+      className={cn("sparkline", className)}
       aria-hidden
     >
       {fill ? <path d={area} fill={color} opacity={0.12} /> : null}

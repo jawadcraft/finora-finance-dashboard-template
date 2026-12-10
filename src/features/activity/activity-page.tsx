@@ -102,15 +102,15 @@ export function ActivityPage() {
         description="Every change, payment and contribution recorded in this workspace."
         breadcrumbs={[{ label: "Activity" }]}
         actions={
-          <Button variant="soft" size="md" onClick={exportActivity} className="fin-gap-1-5">
-            <Download className="fin-h-4 fin-w-4" /> Export CSV
+          <Button variant="soft" size="md" onClick={exportActivity} className="btn-tight">
+            <Download className="icon-md" /> Export CSV
           </Button>
         }
       />
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <div className="fin-space-y-3 fin-xl-col-span-8">
-          <div className="fin-flex fin-flex-col fin-gap-2 fin-sm-flex-row fin-sm-items-center fin-sm-justify-between">
+      <div className="content-grid">
+        <div className="activity-main">
+          <div className="activity-filter-row">
             <Tabs
               items={[
                 { value: "all", label: "All", count: activity.length },
@@ -123,21 +123,21 @@ export function ActivityPage() {
               onValueChange={setTab}
               size="sm"
             />
-            <div className="fin-relative fin-w-full fin-sm-w-52">
-              <Search className="fin-pointer-events-none fin-absolute fin-left-3 fin-top-1-2 fin-h-3-5 fin-w-3-5 fin-neg-translate-y-1-2 fin-text-muted" />
+            <div className="activity-search">
+              <Search className="activity-search-icon" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search activity…"
-                className="fin-h-8 fin-rounded-full fin-pl-8 fin-text-10px"
+                className="activity-search-input"
                 aria-label="Search activity"
               />
             </div>
           </div>
 
-          <Card className="fin-overflow-hidden fin-p-0">
+          <Card className="activity-card">
             {filtered.length === 0 ? (
-              <div className="fin-p-4">
+              <div className="activity-empty">
                 <EmptyState
                   icon={History}
                   title="No activity matches"
@@ -153,33 +153,33 @@ export function ActivityPage() {
             ) : (
               Object.entries(grouped).map(([day, entries]) => (
                 <div key={day}>
-                  <div className="fin-sticky fin-top-0 fin-z-1 fin-border-b fin-border-ink-0-05 fin-bg-surface-2-95 fin-px-4 fin-py-2 fin-backdrop-blur">
-                    <p className="fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-muted">{day}</p>
+                  <div className="activity-day-header">
+                    <p className="activity-day-label">{day}</p>
                   </div>
-                  <div className="fin-divide-y fin-divide-ink-0-05">
+                  <div className="divided-list">
                     {entries.map((entry) => {
                       const meta = ACTION_META[entry.action];
                       const Icon = meta.icon;
                       return (
-                        <div key={entry.id} className="fin-flex fin-items-start fin-gap-3 fin-px-4 fin-py-3">
+                        <div key={entry.id} className="activity-entry">
                           <span
-                            className="fin-mt-0-5 fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
+                            className="activity-icon"
                             style={{ backgroundColor: meta.color }}
                           >
-                            <Icon className="fin-h-3-5 fin-w-3-5" />
+                            <Icon className="icon-sm" />
                           </span>
-                          <div className="fin-min-w-0 fin-flex-1">
-                            <p className="fin-text-11px fin-font-semibold fin-leading-5 fin-text-ink">{entry.detail}</p>
-                            <p className="fin-mt-0-5 fin-flex fin-flex-wrap fin-items-center fin-gap-1-5 fin-text-8px fin-font-medium fin-text-muted">
-                              <span className="fin-rounded-full fin-bg-ink-0-05 fin-px-1-5 fin-py-0-5 fin-font-bold fin-uppercase fin-tracking-0-06em">
+                          <div className="activity-copy">
+                            <p className="activity-detail">{entry.detail}</p>
+                            <p className="activity-meta">
+                              <span className="activity-entity">
                                 {entry.entity}
                               </span>
                               <span>{meta.label}</span>
-                              <span className="fin-h-0-5 fin-w-0-5 fin-rounded-full fin-bg-current" />
+                              <span className="activity-meta-dot" />
                               <span>{relativeTime(entry.createdAt)}</span>
                             </p>
                           </div>
-                          <span className="fin-shrink-0 fin-text-8px fin-font-medium fin-text-muted">
+                          <span className="activity-time">
                             {format(parseISO(entry.createdAt), "h:mm a")}
                           </span>
                         </div>
@@ -192,52 +192,52 @@ export function ActivityPage() {
           </Card>
         </div>
 
-        <div className="fin-space-y-4 fin-xl-col-span-4">
+        <div className="activity-side">
           <SectionCard title="Workspace activity" subtitle="A quick summary">
-            <div className="fin-grid fin-grid-cols-2 fin-gap-2">
+            <div className="activity-counts">
               {[
                 { label: "Created", value: counts.created, color: "#8FB94E" },
                 { label: "Updated", value: counts.updated, color: "#D9C56A" },
                 { label: "Deleted", value: counts.deleted, color: "#D98E7A" },
                 { label: "Other actions", value: counts.other, color: "#5F8A76" },
               ].map((item) => (
-                <div key={item.label} className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-                  <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-font-semibold fin-text-muted">
-                    <span className="fin-h-1-5 fin-w-1-5 fin-rounded-full" style={{ backgroundColor: item.color }} />
+                <div key={item.label} className="activity-count-card">
+                  <span className="activity-count-label">
+                    <span className="activity-count-dot" style={{ backgroundColor: item.color }} />
                     {item.label}
                   </span>
-                  <p className="fin-mt-1 fin-text-xl fin-font-extrabold fin-text-ink">{item.value}</p>
+                  <p className="activity-count-value">{item.value}</p>
                 </div>
               ))}
             </div>
-            <p className="fin-mt-3 fin-text-9px fin-leading-4 fin-text-muted">
+            <p className="activity-note">
               Activity is stored locally in your browser with your finance data.
             </p>
           </SectionCard>
 
           <SectionCard title="Your data" subtitle="Private by default">
-            <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-              <div className="fin-flex fin-items-center fin-gap-2">
-                <ShieldCheck className="fin-h-4 fin-w-4 fin-text-positive" />
-                <p className="fin-text-10px fin-font-bold fin-text-ink">Local workspace</p>
+            <div className="sidebar-data-card">
+              <div className="sidebar-data-head">
+                <ShieldCheck className="icon-md icon-positive" />
+                <p className="sidebar-data-title">Local workspace</p>
               </div>
-              <p className="fin-mt-1 fin-text-9px fin-leading-4 fin-text-muted">
+              <p className="sidebar-data-text">
                 Accounts, transactions and settings live in your browser's local storage. No bank
                 connection or remote server is involved in this demo.
               </p>
             </div>
-            <div className="fin-mt-2 fin-flex fin-flex-wrap fin-gap-1-5">
+            <div className="sidebar-links">
               <Link
                 href="/preferences"
-                className="fin-flex fin-items-center fin-gap-1 fin-rounded-full fin-bg-ink-0-04 fin-px-2-5 fin-py-1-5 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
+                className="sidebar-pill-link"
               >
-                Preferences <ArrowUpRight className="fin-h-3 fin-w-3" />
+                Preferences <ArrowUpRight className="icon-xs" />
               </Link>
               <Link
                 href="/help"
-                className="fin-flex fin-items-center fin-gap-1 fin-rounded-full fin-bg-ink-0-04 fin-px-2-5 fin-py-1-5 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
+                className="sidebar-pill-link"
               >
-                Help center <ArrowUpRight className="fin-h-3 fin-w-3" />
+                Help center <ArrowUpRight className="icon-xs" />
               </Link>
             </div>
           </SectionCard>

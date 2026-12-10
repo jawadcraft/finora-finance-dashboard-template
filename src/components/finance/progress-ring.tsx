@@ -25,8 +25,8 @@ export function ProgressRing({
       role="img"
       aria-label={`${Math.round(clamped)}% complete`}
     >
-      <span className="fin-relative fin-block" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="fin-neg-rotate-90">
+      <span className="progress-ring" style={{ width: size, height: size }}>
+        <svg width={size} height={size} className="progress-ring-svg">
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -44,12 +44,10 @@ export function ProgressRing({
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={`${dash} ${circumference}`}
-            className="fin-transition-all fin-duration-700 fin-ease-out"
+            className="progress-ring-arc"
           />
         </svg>
-        <span className="fin-absolute fin-inset-0 fin-flex fin-items-center fin-justify-center fin-text-11px fin-font-extrabold fin-text-ink">
-          {label ?? `${Math.round(clamped)}%`}
-        </span>
+        <span className="progress-ring-label">{label ?? `${Math.round(clamped)}%`}</span>
       </span>
     </span>
   );

@@ -23,8 +23,8 @@ export function Gauge({
   const dash = (clamped / 100) * circumference;
 
   return (
-    <div className={cn("fin-relative fin-mx-auto", className)} style={{ width: size }}>
-      <svg viewBox="0 0 180 104" className="fin-w-full" aria-hidden>
+    <div className={cn("gauge", className)} style={{ width: size }}>
+      <svg viewBox="0 0 180 104" className="gauge-svg" aria-hidden>
         <defs>
           <linearGradient id={`gauge-${id}`} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#2F6047" />
@@ -46,18 +46,14 @@ export function Gauge({
           strokeWidth="13"
           strokeLinecap="round"
           strokeDasharray={`${dash} ${circumference}`}
-          className="fin-transition-all fin-duration-700 fin-ease-out"
+          className="gauge-arc"
         />
       </svg>
-      <div className="fin-pointer-events-none fin-absolute fin-inset-x-0 fin-bottom-0 fin-flex fin-flex-col fin-items-center">
-        <span className="fin-text-26px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
-          {Math.round(clamped)}%
-        </span>
-        {label ? <span className="fin-mt-1 fin-text-10px fin-font-semibold fin-text-muted">{label}</span> : null}
+      <div className="gauge-readout">
+        <span className="gauge-value">{Math.round(clamped)}%</span>
+        {label ? <span className="gauge-label">{label}</span> : null}
       </div>
-      {caption ? (
-        <p className="fin-mt-2 fin-text-center fin-text-10px fin-font-medium fin-text-muted">{caption}</p>
-      ) : null}
+      {caption ? <p className="gauge-caption">{caption}</p> : null}
     </div>
   );
 }

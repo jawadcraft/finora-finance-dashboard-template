@@ -100,11 +100,11 @@ export function BillForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack">
       <Field label="Name" error={form.formState.errors.name?.message}>
         <Input placeholder="e.g. Internet" {...form.register("name")} />
       </Field>
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Amount" error={form.formState.errors.amount?.message}>
           <Input type="number" min="0" step="0.01" placeholder="0.00" {...form.register("amount")} />
         </Field>
@@ -112,7 +112,7 @@ export function BillForm({
           <Input type="date" {...form.register("dueDate")} />
         </Field>
       </div>
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Type">
           <Select {...form.register("kind")}>
             <option value="bill">Bill</option>
@@ -128,7 +128,7 @@ export function BillForm({
           </Select>
         </Field>
       </div>
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Category">
           <Select {...form.register("category")}>
             {EXPENSE_CATEGORIES.map((category) => (
@@ -150,7 +150,7 @@ export function BillForm({
       </div>
 
       <Field label="Color">
-        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
+        <div className="color-swatches">
           {COLORS.map((swatch) => (
             <button
               key={swatch}
@@ -158,17 +158,14 @@ export function BillForm({
               onClick={() => form.setValue("color", swatch)}
               aria-label={`Use color ${swatch}`}
               aria-pressed={color === swatch}
-              className={cn(
-                "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
-                color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
-              )}
+              className={cn("color-swatch", color === swatch && "is-selected")}
               style={{ backgroundColor: swatch }}
             />
           ))}
         </div>
       </Field>
 
-      <div className="fin-space-y-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
+      <div className="form-toggle-stack">
         <Switch
           checked={form.watch("autopay")}
           onCheckedChange={(checked) => form.setValue("autopay", checked)}
@@ -183,12 +180,12 @@ export function BillForm({
         />
       </div>
 
-      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
+      <div className="form-actions">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="fin-h-3-5 fin-w-3-5" /> {bill ? "Save changes" : "Add bill"}
+          <Save className="icon-sm" /> {bill ? "Save changes" : "Add bill"}
         </Button>
       </div>
     </form>

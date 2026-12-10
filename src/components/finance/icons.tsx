@@ -65,10 +65,10 @@ const ACCOUNT_ICONS: Record<AccountType, LucideIcon> = {
 };
 
 const SIZES = {
-  sm: "fin-h-8 fin-w-8 fin-rounded-xl fin-svg-h-3-5 fin-svg-w-3-5",
-  md: "fin-h-10 fin-w-10 fin-rounded-2xl fin-svg-h-4 fin-svg-w-4",
-  lg: "fin-h-12 fin-w-12 fin-rounded-2xl fin-svg-h-5 fin-svg-w-5",
-  xl: "fin-h-14 fin-w-14 fin-rounded-18px fin-svg-h-6 fin-svg-w-6",
+  sm: "icon-bubble-sm",
+  md: "icon-bubble-md",
+  lg: "icon-bubble-lg",
+  xl: "icon-bubble-xl",
 };
 
 export function IconBubble({
@@ -85,11 +85,7 @@ export function IconBubble({
   const Icon = ICONS[icon] ?? MoreHorizontal;
   return (
     <span
-      className={cn(
-        "fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-text-14201a",
-        SIZES[size],
-        className,
-      )}
+      className={cn("icon-bubble", SIZES[size], className)}
       style={{ backgroundColor: color }}
       aria-hidden
     >
@@ -125,11 +121,7 @@ export function AccountIcon({
   const Icon = ACCOUNT_ICONS[type] ?? Wallet;
   return (
     <span
-      className={cn(
-        "fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-text-14201a",
-        SIZES[size],
-        className,
-      )}
+      className={cn("icon-bubble", SIZES[size], className)}
       style={{ backgroundColor: color }}
       aria-hidden
     >

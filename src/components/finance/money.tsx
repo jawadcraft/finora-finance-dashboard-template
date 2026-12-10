@@ -35,8 +35,9 @@ export function Money({
   return (
     <span
       className={cn(
-        "fin-money",
-        colored && (value > 0 ? "fin-text-positive" : value < 0 ? "fin-text-negative" : "fin-text-muted"),
+        "money",
+        colored &&
+          (value > 0 ? "money-positive" : value < 0 ? "money-negative" : "money-neutral"),
         className,
       )}
     >
@@ -49,7 +50,7 @@ export function Balance({ value, className }: { value: number; className?: strin
   const hidden = useFinanceStore((state) => state.preferences.hideBalances);
   if (hidden) {
     return (
-      <span className={cn("fin-money fin-tracking-widest", className)} aria-label="Balance hidden">
+      <span className={cn("money money-hidden", className)} aria-label="Balance hidden">
         ••••••
       </span>
     );

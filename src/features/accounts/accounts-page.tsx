@@ -72,23 +72,23 @@ export function AccountsPage() {
         breadcrumbs={[{ label: "Accounts" }]}
         actions={
           <>
-            <Button variant="soft" size="md" onClick={() => router.push("/accounts/transfers")} className="fin-gap-1-5">
-              <ArrowLeftRight className="fin-h-4 fin-w-4" /> Transfer
+            <Button variant="soft" size="md" onClick={() => router.push("/accounts/transfers")} className="btn-tight">
+              <ArrowLeftRight className="icon-md" /> Transfer
             </Button>
             <Button
               onClick={() => {
                 setEditing(null);
                 setFormOpen(true);
               }}
-              className="fin-gap-1-5"
+              className="btn-tight"
             >
-              <Plus className="fin-h-4 fin-w-4" /> Add account
+              <Plus className="icon-md" /> Add account
             </Button>
           </>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard
           label="Net cash"
           value={<Balance value={total} />}
@@ -118,7 +118,7 @@ export function AccountsPage() {
         />
       </div>
 
-      <div className="fin-mb-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-2">
+      <div className="filter-bar">
         <Tabs
           items={[
             { value: "all", label: "All", count: accounts.length },
@@ -132,9 +132,7 @@ export function AccountsPage() {
           onValueChange={setTab}
           size="sm"
         />
-        <p className="fin-text-10px fin-font-medium fin-text-muted">
-          {filtered.length} accounts shown
-        </p>
+        <p className="filter-count">{filtered.length} accounts shown</p>
       </div>
 
       {filtered.length === 0 ? (
@@ -144,21 +142,21 @@ export function AccountsPage() {
           description="Add an account or switch to another category."
           action={
             <Button size="sm" onClick={() => setFormOpen(true)}>
-              <Plus className="fin-h-3-5 fin-w-3-5" /> Add account
+              <Plus className="icon-sm" /> Add account
             </Button>
           }
-          className="fin-bg-surface"
+          className="empty-state-card"
         />
       ) : (
-        <div className="fin-grid fin-grid-cols-1 fin-gap-3 fin-md-grid-cols-2 fin-xl-grid-cols-3">
+        <div className="accounts-grid">
           {filtered.map((account) => (
-            <Card key={account.id} className="fin-relative fin-p-5 fin-transition-shadow fin-hover-shadow-float">
-              <div className="fin-absolute fin-right-4 fin-top-4 fin-z-10">
+            <Card key={account.id} className="account-card">
+              <div className="account-card-menu">
                 <Dropdown
                   label={`Actions for ${account.name}`}
-                  trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
-                  triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-                  contentClassName="fin-w-44"
+                  trigger={<MoreHorizontal className="icon-md" />}
+                  triggerClassName="widget-menu-trigger"
+                  contentClassName="dropdown-panel-narrow"
                 >
                   <DropdownItem
                     icon={Pencil}
@@ -186,21 +184,21 @@ export function AccountsPage() {
                 </Dropdown>
               </div>
 
-              <Link href={`/accounts/detail?id=${account.id}`} className="fin-group fin-block">
+              <Link href={`/accounts/detail?id=${account.id}`} className="group account-card-link">
                 <AccountIcon type={account.type} color={account.color} size="lg" />
-                <div className="fin-mt-4 fin-pr-8">
-                  <p className="fin-text-10px fin-font-semibold fin-text-muted">
+                <div className="account-card-copy">
+                  <p className="account-card-institution">
                     {account.institution} · ••{account.last4}
                   </p>
-                  <p className="fin-mt-0-5 fin-truncate fin-text-sm fin-font-extrabold fin-text-ink">{account.name}</p>
+                  <p className="account-card-name">{account.name}</p>
                 </div>
-                <p className="fin-mt-3 fin-text-26px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
+                <p className="account-card-balance">
                   <Balance value={accountBalance(account, transactions)} />
                 </p>
-                <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-gap-2">
+                <div className="account-card-foot">
                   <Badge variant="neutral">{ACCOUNT_TYPE_LABEL[account.type]}</Badge>
-                  <span className="fin-flex fin-items-center fin-gap-1 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-group-hover-text-ink">
-                    View account <ArrowUpRight className="fin-h-3 fin-w-3" />
+                  <span className="account-card-view">
+                    View account <ArrowUpRight className="icon-xs" />
                   </span>
                 </div>
               </Link>
@@ -213,27 +211,24 @@ export function AccountsPage() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="fin-flex fin-min-h-196px fin-flex-col fin-items-center fin-justify-center fin-gap-2 fin-rounded-card fin-border fin-border-dashed fin-border-ink-15 fin-bg-surface-50 fin-text-muted fin-transition fin-hover-border-accent-strong-50 fin-hover-bg-accent-0-04 fin-hover-text-ink"
+            className="account-add-card"
           >
-            <span className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink-0-04">
-              <Plus className="fin-h-4 fin-w-4" />
+            <span className="account-add-icon">
+              <Plus className="icon-md" />
             </span>
-            <span className="fin-text-11px fin-font-bold">Add another account</span>
-            <span className="fin-text-9px">Bank, card, cash or investment</span>
+            <span className="account-add-title">Add another account</span>
+            <span className="account-add-hint">Bank, card, cash or investment</span>
           </button>
         </div>
       )}
 
       <SectionCard
-        className="fin-mt-4"
+        className="section-card-spaced"
         title="Recent transfers"
         subtitle="Money moved between your own accounts"
         action={
-          <Link
-            href="/accounts/transfers"
-            className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
-          >
-            New transfer <ArrowUpRight className="fin-h-3 fin-w-3" />
+          <Link href="/accounts/transfers" className="section-link">
+            New transfer <ArrowUpRight className="icon-xs" />
           </Link>
         }
       >
@@ -245,22 +240,22 @@ export function AccountsPage() {
             compact
           />
         ) : (
-          <div className="fin-divide-y fin-divide-ink-0-05">
+          <div className="divided-list">
             {transfers.map((transfer) => {
               const from = accounts.find((account) => account.id === transfer.accountId);
               const to = accounts.find((account) => account.id === transfer.toAccountId);
               return (
-                <div key={transfer.id} className="fin-flex fin-flex-wrap fin-items-center fin-gap-3 fin-py-3">
-                  <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
-                    <ArrowLeftRight className="fin-h-3-5 fin-w-3-5" />
+                <div key={transfer.id} className="transfer-row">
+                  <span className="transfer-row-icon">
+                    <ArrowLeftRight />
                   </span>
-                  <div className="fin-min-w-0 fin-flex-1">
-                    <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">
+                  <div className="transfer-row-copy">
+                    <p className="transfer-row-title">
                       {from?.name ?? "Account"} → {to?.name ?? "Account"}
                     </p>
-                    <p className="fin-text-9px fin-text-muted">{formatDate(transfer.date)} · {transfer.status}</p>
+                    <p className="transfer-row-meta">{formatDate(transfer.date)} · {transfer.status}</p>
                   </div>
-                  <Money value={transfer.amount} className="fin-text-11px fin-font-extrabold fin-text-ink" />
+                  <Money value={transfer.amount} className="transfer-row-money" />
                 </div>
               );
             })}

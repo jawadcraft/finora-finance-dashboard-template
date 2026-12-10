@@ -87,66 +87,66 @@ export function NotificationsPage() {
                 toast.success("All notifications marked as read");
               }}
               disabled={unread.length === 0}
-              className="fin-gap-1-5"
+              className="btn-tight"
             >
-              <CheckCheck className="fin-h-4 fin-w-4" /> Mark all read
+              <CheckCheck className="icon-md" /> Mark all read
             </Button>
             <Button
               variant="outline"
               size="md"
               onClick={() => router.push("/settings/notifications")}
-              className="fin-gap-1-5"
+              className="btn-tight"
             >
-              <Settings className="fin-h-4 fin-w-4" /> Settings
+              <Settings className="icon-md" /> Settings
             </Button>
           </>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-25 fin-text-accent-strong fin-dark-text-accent">
-            <Bell className="fin-h-4 fin-w-4" />
+      <div className="stat-grid">
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-accent">
+            <Bell className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Unread</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{unread.length}</p>
+            <p className="summary-label">Unread</p>
+            <p className="summary-value">{unread.length}</p>
           </div>
         </Card>
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-sand-50 fin-text-7a5e1e fin-dark-text-sand">
-            <Receipt className="fin-h-4 fin-w-4" />
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-sand">
+            <Receipt className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Bills & subscriptions</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">
+            <p className="summary-label">Bills & subscriptions</p>
+            <p className="summary-value">
               {notifications.filter((notification) => notification.type === "bill").length}
             </p>
           </div>
         </Card>
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-negative-10 fin-text-negative">
-            <ShieldCheck className="fin-h-4 fin-w-4" />
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-negative">
+            <ShieldCheck className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Security alerts</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">
+            <p className="summary-label">Security alerts</p>
+            <p className="summary-value">
               {notifications.filter((notification) => notification.type === "security").length}
             </p>
           </div>
         </Card>
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-muted">
-            <Inbox className="fin-h-4 fin-w-4" />
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-muted">
+            <Inbox className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">All notifications</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{notifications.length}</p>
+            <p className="summary-label">All notifications</p>
+            <p className="summary-value">{notifications.length}</p>
           </div>
         </Card>
       </div>
 
-      <div className="fin-mb-3 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-2">
+      <div className="filter-bar filter-bar-tight">
         <Tabs
           items={[
             { value: "all", label: "All", count: notifications.length },
@@ -159,12 +159,12 @@ export function NotificationsPage() {
           onValueChange={setTab}
           size="sm"
         />
-        <p className="fin-text-10px fin-font-medium fin-text-muted">{filtered.length} shown</p>
+        <p className="filter-count">{filtered.length} shown</p>
       </div>
 
-      <Card className="fin-overflow-hidden">
+      <Card className="notifications-card">
         {filtered.length === 0 ? (
-          <div className="fin-p-4">
+          <div className="notifications-empty">
             <EmptyState
               icon={Bell}
               title={tab === "unread" ? "You're all caught up" : "No notifications here"}
@@ -173,7 +173,7 @@ export function NotificationsPage() {
             />
           </div>
         ) : (
-          <div className="fin-divide-y fin-divide-ink-0-05">
+          <div className="divided-list">
             {filtered.map((notification) => {
               const meta = TYPE_META[notification.type];
               const Icon = meta.icon;
@@ -181,46 +181,46 @@ export function NotificationsPage() {
                 <div
                   key={notification.id}
                   className={cn(
-                    "fin-group fin-flex fin-items-start fin-gap-3 fin-p-3-5 fin-transition fin-hover-bg-ink-0-025 fin-sm-p-4",
-                    !notification.read && "fin-bg-accent-0-04",
+                    "group notification-row",
+                    !notification.read && "is-unread",
                   )}
                 >
                   <span
-                    className="fin-mt-0-5 fin-flex fin-h-9 fin-w-9 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
+                    className="notification-row-icon"
                     style={{ backgroundColor: meta.color }}
                   >
-                    <Icon className="fin-h-3-5 fin-w-3-5" />
+                    <Icon className="icon-sm" />
                   </span>
                   <button
                     type="button"
                     onClick={() => open(notification)}
-                    className="fin-min-w-0 fin-flex-1 fin-text-left"
+                    className="notification-row-main"
                   >
-                    <span className="fin-flex fin-items-center fin-gap-2">
-                      <span className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">
+                    <span className="notification-row-title-line">
+                      <span className="notification-row-title">
                         {notification.title}
                       </span>
                       {!notification.read ? (
-                        <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full fin-bg-accent-strong" />
+                        <span className="notification-row-dot" />
                       ) : null}
                     </span>
-                    <span className="fin-mt-0-5 fin-block fin-text-10px fin-leading-5 fin-text-muted">
+                    <span className="notification-row-message">
                       {notification.message}
                     </span>
-                    <span className="fin-mt-1 fin-flex fin-items-center fin-gap-2 fin-text-8px fin-font-medium fin-text-muted">
+                    <span className="notification-row-meta">
                       {relativeTime(notification.createdAt)}
-                      <span className="fin-h-0-5 fin-w-0-5 fin-rounded-full fin-bg-current" />
+                      <span className="notification-row-meta-dot" />
                       {meta.label}
                     </span>
                   </button>
-                  <Badge variant={notification.read ? "neutral" : "accent"} className="fin-mt-1 fin-hidden fin-sm-inline-flex">
+                  <Badge variant={notification.read ? "neutral" : "accent"} className="notification-row-badge">
                     {notification.read ? "read" : "new"}
                   </Badge>
                   <Dropdown
                     label={`Actions for ${notification.title}`}
-                    trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
-                    triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-                    contentClassName="fin-w-44"
+                    trigger={<MoreHorizontal className="icon-sm" />}
+                    triggerClassName="widget-menu-trigger widget-menu-trigger-sm"
+                    contentClassName="dropdown-panel-narrow"
                   >
                     <DropdownItem icon={ArrowUpRight} onSelect={() => open(notification)}>
                       Open
@@ -251,14 +251,14 @@ export function NotificationsPage() {
         )}
       </Card>
 
-      <SectionCard className="fin-mt-4" title="Stay in control" subtitle="Choose what reaches you and how">
-        <div className="fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-3">
-          <p className="fin-max-w-lg fin-text-10px fin-leading-5 fin-text-muted">
+      <SectionCard className="section-card-spaced" title="Stay in control" subtitle="Choose what reaches you and how">
+        <div className="stay-row">
+          <p className="stay-text">
             Notification preferences are stored locally with your workspace. You can fine-tune
             bill reminders, budget alerts and security updates at any time.
           </p>
-          <Button size="sm" onClick={() => router.push("/settings/notifications")} className="fin-gap-1-5">
-            <Settings className="fin-h-3-5 fin-w-3-5" /> Open notification settings
+          <Button size="sm" onClick={() => router.push("/settings/notifications")} className="btn-tight">
+            <Settings className="icon-sm" /> Open notification settings
           </Button>
         </div>
       </SectionCard>

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (
-    <input ref={ref} className={cn("fin-field-input fin-h-10", className)} {...props} />
+    <input ref={ref} className={cn("field-control input", className)} {...props} />
   ),
 );
 Input.displayName = "Input";
@@ -13,7 +13,7 @@ export const Textarea = forwardRef<
   HTMLTextAreaElement,
   React.TextareaHTMLAttributes<HTMLTextAreaElement>
 >(({ className, ...props }, ref) => (
-  <textarea ref={ref} className={cn("fin-field-input fin-min-h-24 fin-resize-y", className)} {...props} />
+  <textarea ref={ref} className={cn("field-control textarea", className)} {...props} />
 ));
 Textarea.displayName = "Textarea";
 
@@ -21,15 +21,11 @@ export const Select = forwardRef<
   HTMLSelectElement,
   React.SelectHTMLAttributes<HTMLSelectElement>
 >(({ className, children, ...props }, ref) => (
-  <div className="fin-relative">
-    <select
-      ref={ref}
-      className={cn("fin-field-input fin-h-10 fin-cursor-pointer fin-appearance-none fin-pr-10", className)}
-      {...props}
-    >
+  <div className="select-wrap">
+    <select ref={ref} className={cn("field-control select", className)} {...props}>
       {children}
     </select>
-    <ChevronDown className="fin-pointer-events-none fin-absolute fin-right-3-5 fin-top-1-2 fin-h-4 fin-w-4 fin-neg-translate-y-1-2 fin-text-muted" />
+    <ChevronDown className="select-chevron" />
   </div>
 ));
 Select.displayName = "Select";
@@ -75,20 +71,20 @@ export function Field({ label, error, hint, children, className, htmlFor }: Fiel
     <div className={className}>
       {label ? (
         labelable ? (
-          <label id={labelId} htmlFor={controlId} className="fin-field-label">
+          <label id={labelId} htmlFor={controlId} className="field-label">
             {label}
           </label>
         ) : (
-          <span className="fin-field-label">{label}</span>
+          <span className="field-label">{label}</span>
         )
       ) : null}
       {control}
       {error ? (
-        <p className="fin-field-error" role="alert">
+        <p className="field-error" role="alert">
           {error}
         </p>
       ) : hint ? (
-        <p className="fin-mt-1-5 fin-text-11px fin-text-muted">{hint}</p>
+        <p className="field-hint">{hint}</p>
       ) : null}
     </div>
   );

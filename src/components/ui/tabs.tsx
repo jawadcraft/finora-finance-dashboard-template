@@ -30,11 +30,7 @@ export function Tabs({
     <div
       role="group"
       aria-label={label}
-      className={cn(
-        "fin-inline-flex fin-max-w-full fin-items-center fin-gap-1 fin-overflow-x-auto fin-rounded-14px fin-border fin-border-ink-0-06 fin-bg-ink-0-035 fin-p-1 fin-no-scrollbar",
-        fullWidth && "fin-flex fin-w-full",
-        className,
-      )}
+      className={cn("tabs", fullWidth && "tabs-full", className)}
     >
       {items.map((item) => {
         const active = item.value === value;
@@ -46,25 +42,16 @@ export function Tabs({
             aria-pressed={active}
             onClick={() => onValueChange(item.value)}
             className={cn(
-              "fin-relative fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-gap-1-5 fin-rounded-10px fin-font-bold fin-transition-all fin-duration-200",
-              size === "sm" ? "fin-h-8 fin-px-3 fin-text-11px" : "fin-h-9 fin-px-4 fin-text-xs",
-              active
-                ? "fin-bg-surface fin-text-ink fin-shadow-sm"
-                : "fin-text-muted fin-hover-text-ink",
-              fullWidth && "fin-flex-1",
+              "tab",
+              size === "sm" ? "tab-sm" : "tab-md",
+              active && "is-active",
+              fullWidth && "tab-fill",
             )}
           >
-            {Icon ? <Icon className="fin-h-3-5 fin-w-3-5" /> : null}
+            {Icon ? <Icon className="tab-icon" /> : null}
             {item.label}
             {typeof item.count === "number" ? (
-              <span
-                className={cn(
-                  "fin-rounded fin-px-1-5 fin-py-0-5 fin-text-9px fin-font-extrabold",
-                  active ? "fin-bg-accent-40 fin-text-ink" : "fin-bg-ink-0-06",
-                )}
-              >
-                {item.count}
-              </span>
+              <span className="tab-count">{item.count}</span>
             ) : null}
           </button>
         );

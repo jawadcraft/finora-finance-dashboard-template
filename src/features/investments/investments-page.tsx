@@ -105,13 +105,13 @@ export function InvestmentsPage() {
       header: "Asset",
       sortValue: (holding) => holding.symbol,
       cell: (holding) => (
-        <div className="fin-flex fin-items-center fin-gap-2-5">
-          <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-9px fin-font-extrabold fin-text-ink">
+        <div className="holding-asset">
+          <span className="holding-symbol-bubble">
             {holding.symbol.slice(0, 3)}
           </span>
-          <div className="fin-min-w-0">
-            <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{holding.symbol}</p>
-            <p className="fin-max-w-150px fin-truncate fin-text-9px fin-text-muted">{holding.name}</p>
+          <div className="holding-copy">
+            <p className="holding-symbol">{holding.symbol}</p>
+            <p className="holding-name">{holding.name}</p>
           </div>
         </div>
       ),
@@ -121,26 +121,26 @@ export function InvestmentsPage() {
       header: "Type",
       sortValue: (holding) => holding.assetType,
       cell: (holding) => <Badge variant="neutral">{ASSET_LABELS[holding.assetType] ?? holding.assetType}</Badge>,
-      headerClassName: "fin-hidden fin-sm-table-cell",
-      className: "fin-hidden fin-sm-table-cell",
+      headerClassName: "col-sm-up",
+      className: "col-sm-up",
     },
     {
       id: "shares",
       header: "Shares",
       align: "right",
       sortValue: (holding) => holding.shares,
-      cell: (holding) => <span className="fin-money fin-text-10px fin-font-semibold fin-text-muted">{holding.shares}</span>,
-      headerClassName: "fin-hidden fin-md-table-cell",
-      className: "fin-hidden fin-md-table-cell",
+      cell: (holding) => <span className="table-money">{holding.shares}</span>,
+      headerClassName: "col-md-up",
+      className: "col-md-up",
     },
     {
       id: "price",
       header: "Price",
       align: "right",
       sortValue: (holding) => holding.price,
-      cell: (holding) => <Money value={holding.price} className="fin-text-10px fin-font-semibold fin-text-ink" />,
-      headerClassName: "fin-hidden fin-lg-table-cell",
-      className: "fin-hidden fin-lg-table-cell",
+      cell: (holding) => <Money value={holding.price} className="table-price" />,
+      headerClassName: "col-lg-up",
+      className: "col-lg-up",
     },
     {
       id: "value",
@@ -148,7 +148,7 @@ export function InvestmentsPage() {
       align: "right",
       sortValue: (holding) => holding.shares * holding.price,
       cell: (holding) => (
-        <Money value={holding.shares * holding.price} className="fin-text-10px fin-font-extrabold fin-text-ink" />
+        <Money value={holding.shares * holding.price} className="table-value" />
       ),
     },
     {
@@ -158,7 +158,7 @@ export function InvestmentsPage() {
       sortValue: (holding) => (holding.price - holding.avgCost) * holding.shares,
       cell: (holding) => {
         const pl = (holding.price - holding.avgCost) * holding.shares;
-        return <Money value={pl} signed colored className="fin-text-10px fin-font-extrabold" />;
+        return <Money value={pl} signed colored className="table-pl" />;
       },
     },
     {
@@ -168,9 +168,9 @@ export function InvestmentsPage() {
         <div onClick={(event) => event.stopPropagation()}>
           <Dropdown
             label={`Actions for ${holding.symbol}`}
-            trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
-            triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-            contentClassName="fin-w-44"
+            trigger={<MoreHorizontal className="icon-sm" />}
+            triggerClassName="widget-menu-trigger widget-menu-trigger-sm"
+            contentClassName="dropdown-panel-narrow"
           >
             <DropdownItem icon={Eye} onSelect={() => router.push(`/investments/detail?id=${holding.id}`)}>
               View asset
@@ -206,14 +206,14 @@ export function InvestmentsPage() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="fin-gap-1-5"
+            className="btn-tight"
           >
-            <Plus className="fin-h-4 fin-w-4" /> Add holding
+            <Plus className="icon-md" /> Add holding
           </Button>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard label="Portfolio value" value={<Money value={value} />} hint={`${holdings.length} holdings`} icon={Wallet} />
         <StatCard
           label="Unrealized gain"
@@ -232,9 +232,9 @@ export function InvestmentsPage() {
         />
       </div>
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+      <div className="content-grid">
         <SectionCard
-          className="fin-xl-col-span-8"
+          className="investments-performance-card"
           title="Portfolio performance"
           subtitle="Illustrative path from cost basis to current value"
           action={
@@ -244,7 +244,7 @@ export function InvestmentsPage() {
             </Badge>
           }
         >
-          <div className="fin-h-250px">
+          <div className="portfolio-chart">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={history} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -261,18 +261,18 @@ export function InvestmentsPage() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <p className="fin-mt-2 fin-text-9px fin-text-muted">
+          <p className="chart-note">
             Dashed line marks invested cost. This is an illustrative history, not live market data.
           </p>
         </SectionCard>
 
-        <SectionCard className="fin-xl-col-span-4" title="Asset allocation" subtitle="By market value">
+        <SectionCard className="investments-allocation-card" title="Asset allocation" subtitle="By market value">
           {allocation.length === 0 ? (
             <EmptyState icon={LineChart} title="No holdings" description="Add a holding to see allocation." compact />
           ) : (
             <>
-              <div className="fin-relative fin-h-170px">
-                <div aria-hidden className="fin-h-full fin-w-full">
+              <div className="allocation-donut">
+                <div aria-hidden className="allocation-chart">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Tooltip content={<ChartTooltip hideLabel />} />
@@ -284,17 +284,17 @@ export function InvestmentsPage() {
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-flex fin-flex-col fin-items-center fin-justify-center">
-                  <span className="fin-text-9px fin-text-muted">Portfolio</span>
-                  <Money value={value} compact className="fin-text-xs fin-font-extrabold fin-text-ink" />
+                <div className="allocation-center">
+                  <span className="allocation-center-label">Portfolio</span>
+                  <Money value={value} compact className="allocation-center-value" />
                 </div>
               </div>
-              <div className="fin-mt-2 fin-space-y-1-5">
+              <div className="allocation-legend">
                 {allocation.map((entry) => (
-                  <div key={entry.type} className="fin-flex fin-items-center fin-gap-2">
-                    <span className="fin-h-1-5 fin-w-1-5 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
-                    <span className="fin-min-w-0 fin-flex-1 fin-text-9px fin-font-medium fin-text-muted">{entry.label}</span>
-                    <span className="fin-text-9px fin-font-bold fin-text-ink">
+                  <div key={entry.type} className="allocation-legend-item">
+                    <span className="allocation-legend-dot" style={{ backgroundColor: entry.fill }} />
+                    <span className="allocation-legend-label">{entry.label}</span>
+                    <span className="allocation-legend-value">
                       {((entry.value / Math.max(1, value)) * 100).toFixed(0)}%
                     </span>
                   </div>
@@ -305,9 +305,9 @@ export function InvestmentsPage() {
         </SectionCard>
       </div>
 
-      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
+      <div className="content-grid content-grid-spaced">
         <SectionCard
-          className="fin-xl-col-span-8"
+          className="investments-holdings-card"
           title="Holdings"
           subtitle={`${filtered.length} positions shown`}
           action={
@@ -331,19 +331,19 @@ export function InvestmentsPage() {
             initialSort={{ id: "value", direction: "desc" }}
             pageSize={8}
             onRowClick={(holding) => router.push(`/investments/detail?id=${holding.id}`)}
-            emptyTitle="No holdings in this fin-group"
+            emptyTitle="No holdings in this group"
             emptyDescription="Add a holding or choose another asset type."
             emptyAction={
               <Button size="sm" onClick={() => setFormOpen(true)}>
-                <Plus className="fin-h-3-5 fin-w-3-5" /> Add holding
+                <Plus className="icon-sm" /> Add holding
               </Button>
             }
-            className="fin-border-0"
+            className="data-table-borderless"
           />
         </SectionCard>
 
         <SectionCard
-          className="fin-xl-col-span-4"
+          className="investments-watchlist-card"
           title="Watchlist"
           subtitle="Tickers to keep an eye on"
           action={
@@ -351,28 +351,28 @@ export function InvestmentsPage() {
               type="button"
               onClick={() => setWatchOpen(true)}
               aria-label="Add to watchlist"
-              className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink-0-05 fin-text-muted fin-transition fin-hover-bg-ink-10 fin-hover-text-ink"
+              className="watchlist-add"
             >
-              <Plus className="fin-h-3-5 fin-w-3-5" />
+              <Plus className="icon-sm" />
             </button>
           }
         >
           {watchlist.length === 0 ? (
             <EmptyState icon={Star} title="Watchlist is empty" description="Add a ticker to follow it." compact />
           ) : (
-            <div className="fin-space-y-1">
+            <div className="watchlist-list">
               {watchlist.map((item) => (
-                <div key={item.id} className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03">
-                  <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-8px fin-font-extrabold fin-text-ink">
+                <div key={item.id} className="group list-row">
+                  <span className="watchlist-symbol-bubble">
                     {item.symbol.slice(0, 3)}
                   </span>
-                  <div className="fin-min-w-0 fin-flex-1">
-                    <p className="fin-truncate fin-text-10px fin-font-bold fin-text-ink">{item.symbol}</p>
-                    <p className="fin-truncate fin-text-8px fin-text-muted">{item.name}</p>
+                  <div className="watchlist-copy">
+                    <p className="watchlist-symbol">{item.symbol}</p>
+                    <p className="watchlist-name">{item.name}</p>
                   </div>
-                  <div className="fin-text-right">
-                    <Money value={item.price} className="fin-block fin-text-10px fin-font-extrabold fin-text-ink" />
-                    <span className={`fin-text-8px fin-font-bold ${item.changePct >= 0 ? "text-positive" : "text-negative"}`}>
+                  <div className="watchlist-amount">
+                    <Money value={item.price} className="watchlist-price" />
+                    <span className={`watchlist-change ${item.changePct >= 0 ? "text-positive" : "text-negative"}`}>
                       {item.changePct >= 0 ? "+" : ""}
                       {item.changePct.toFixed(1)}%
                     </span>
@@ -384,15 +384,15 @@ export function InvestmentsPage() {
                       toast.success(`${item.symbol} removed from watchlist`);
                     }}
                     aria-label={`Remove ${item.symbol}`}
-                    className="fin-rounded-full fin-p-1 fin-text-muted fin-opacity-0 fin-transition fin-hover-bg-negative-10 fin-hover-text-negative fin-group-hover-opacity-100"
+                    className="watchlist-remove"
                   >
-                    <X className="fin-h-3 fin-w-3" />
+                    <X className="icon-xs" />
                   </button>
                 </div>
               ))}
             </div>
           )}
-          <p className="fin-mt-3 fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2 fin-text-9px fin-leading-4 fin-text-muted">
+          <p className="watchlist-note">
             Watchlist prices are sample values. No live market feed is connected.
           </p>
         </SectionCard>
@@ -468,13 +468,13 @@ export function InvestmentsPage() {
                 setWatchChange("");
               }}
             >
-              <Star className="fin-h-3-5 fin-w-3-5" /> Add ticker
+              <Star className="icon-sm" /> Add ticker
             </Button>
           </>
         }
       >
-        <div className="fin-grid fin-gap-3">
-          <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+        <div className="form-grid-stack">
+          <div className="form-grid-2">
             <Field label="Ticker">
               <Input value={watchSymbol} onChange={(event) => setWatchSymbol(event.target.value)} placeholder="TSLA" />
             </Field>

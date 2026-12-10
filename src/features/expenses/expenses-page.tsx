@@ -98,9 +98,7 @@ export function ExpensesPage() {
       header: "Date",
       sortValue: (transaction) => new Date(transaction.date).getTime(),
       cell: (transaction) => (
-        <span className="fin-whitespace-nowrap fin-text-10px fin-font-semibold fin-text-muted">
-          {formatDate(transaction.date)}
-        </span>
+        <span className="table-date">{formatDate(transaction.date)}</span>
       ),
     },
     {
@@ -108,11 +106,11 @@ export function ExpensesPage() {
       header: "Expense",
       sortValue: (transaction) => transaction.description.toLowerCase(),
       cell: (transaction) => (
-        <div className="fin-flex fin-min-w-0 fin-items-center fin-gap-2-5">
+        <div className="txn-desc">
           <CategoryIcon category={transaction.category} size="sm" />
-          <div className="fin-min-w-0">
-            <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{transaction.description}</p>
-            <p className="fin-truncate fin-text-9px fin-text-muted">{transaction.category}</p>
+          <div className="txn-desc-copy">
+            <p className="table-title">{transaction.description}</p>
+            <p className="table-meta">{transaction.category}</p>
           </div>
         </div>
       ),
@@ -122,12 +120,10 @@ export function ExpensesPage() {
       header: "Account",
       sortValue: (transaction) => accountName(transaction.accountId),
       cell: (transaction) => (
-        <span className="fin-whitespace-nowrap fin-text-10px fin-font-medium fin-text-muted">
-          {accountName(transaction.accountId)}
-        </span>
+        <span className="table-muted">{accountName(transaction.accountId)}</span>
       ),
-      headerClassName: "fin-hidden fin-md-table-cell",
-      className: "fin-hidden fin-md-table-cell",
+      headerClassName: "col-md-up",
+      className: "col-md-up",
     },
     {
       id: "amount",
@@ -135,7 +131,7 @@ export function ExpensesPage() {
       align: "right",
       sortValue: (transaction) => transaction.amount,
       cell: (transaction) => (
-        <Money value={-transaction.amount} className="fin-text-11px fin-font-extrabold fin-text-ink" />
+        <Money value={-transaction.amount} className="table-amount money-ink" />
       ),
     },
   ];
@@ -148,17 +144,17 @@ export function ExpensesPage() {
         breadcrumbs={[{ label: "Expenses" }]}
         actions={
           <>
-            <Button variant="soft" size="md" onClick={() => router.push("/bills")} className="fin-gap-1-5">
-              <Receipt className="fin-h-4 fin-w-4" /> Bills & subscriptions
+            <Button variant="soft" size="md" onClick={() => router.push("/bills")} className="btn-tight">
+              <Receipt className="icon-md" /> Bills & subscriptions
             </Button>
-            <Button onClick={() => router.push("/transactions?new=1")} className="fin-gap-1-5">
-              <ArrowUpRight className="fin-h-4 fin-w-4" /> Add expense
+            <Button onClick={() => router.push("/transactions?new=1")} className="btn-tight">
+              <ArrowUpRight className="icon-md" /> Add expense
             </Button>
           </>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard
           label="Expenses this month"
           value={<Money value={expenses} />}
@@ -178,14 +174,14 @@ export function ExpensesPage() {
         />
       </div>
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-7" title="Spending by category" subtitle="This month, live from your transactions">
+      <div className="content-grid">
+        <SectionCard className="expenses-main-card" title="Spending by category" subtitle="This month, live from your transactions">
           {categories.length === 0 ? (
             <EmptyState icon={ShoppingBag} title="No spending yet" description="Add an expense to see the breakdown." compact />
           ) : (
-            <div className="fin-flex fin-flex-col fin-items-center fin-gap-5 fin-sm-flex-row">
-              <div className="fin-relative fin-h-190px fin-w-190px fin-shrink-0">
-                <div aria-hidden className="fin-h-full fin-w-full">
+            <div className="category-split">
+              <div className="category-donut">
+                <div aria-hidden className="category-donut-chart">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Tooltip content={<ChartTooltip hideLabel />} />
@@ -197,18 +193,18 @@ export function ExpensesPage() {
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-flex fin-flex-col fin-items-center fin-justify-center">
-                  <span className="fin-text-9px fin-text-muted">Spent</span>
-                  <Money value={totalCategories} compact className="fin-text-sm fin-font-extrabold fin-text-ink" />
+                <div className="category-donut-center">
+                  <span className="category-donut-label">Spent</span>
+                  <Money value={totalCategories} compact className="category-donut-value" />
                 </div>
               </div>
-              <div className="fin-min-w-0 fin-flex-1 fin-space-y-2-5">
+              <div className="category-legend">
                 {chartCategories.slice(0, 5).map((entry) => (
-                  <div key={entry.category} className="fin-flex fin-items-center fin-gap-2">
-                    <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
-                    <span className="fin-min-w-0 fin-flex-1 fin-truncate fin-text-10px fin-font-medium fin-text-muted">{entry.category}</span>
-                    <Money value={entry.value} className="fin-text-10px fin-font-bold fin-text-ink" />
-                    <span className="fin-w-8 fin-text-right fin-text-9px fin-text-muted">
+                  <div key={entry.category} className="category-legend-item">
+                    <span className="category-legend-dot" style={{ backgroundColor: entry.fill }} />
+                    <span className="category-legend-label">{entry.category}</span>
+                    <Money value={entry.value} className="category-legend-value" />
+                    <span className="category-legend-percent">
                       {((entry.value / Math.max(1, totalCategories)) * 100).toFixed(0)}%
                     </span>
                   </div>
@@ -219,11 +215,11 @@ export function ExpensesPage() {
         </SectionCard>
 
         <SectionCard
-          className="fin-xl-col-span-5"
+          className="expenses-side-card"
           title="Bills & subscriptions"
           subtitle="Upcoming commitments"
           action={
-            <Link href="/bills" className="fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink">
+            <Link href="/bills" className="section-link-plain">
               Manage
             </Link>
           }
@@ -231,20 +227,20 @@ export function ExpensesPage() {
           {upcoming.length === 0 ? (
             <EmptyState icon={Receipt} title="No upcoming bills" description="Everything is paid." compact />
           ) : (
-            <div className="fin-space-y-1">
+            <div className="bill-mini-list">
               {upcoming.map((bill) => {
                 const status = billStatus(bill);
                 return (
-                  <Link key={bill.id} href="/bills" className="fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03">
-                    <span className="fin-flex fin-h-9 fin-w-9 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a" style={{ backgroundColor: bill.color }}>
-                      {bill.kind === "subscription" ? <Repeat className="fin-h-3-5 fin-w-3-5" /> : <Receipt className="fin-h-3-5 fin-w-3-5" />}
+                  <Link key={bill.id} href="/bills" className="list-row">
+                    <span className="bill-mini-icon" style={{ backgroundColor: bill.color }}>
+                      {bill.kind === "subscription" ? <Repeat className="icon-sm" /> : <Receipt className="icon-sm" />}
                     </span>
-                    <div className="fin-min-w-0 fin-flex-1">
-                      <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{bill.name}</p>
-                      <p className="fin-text-9px fin-text-muted">{formatDate(bill.dueDate)}</p>
+                    <div className="bill-mini-copy">
+                      <p className="bill-mini-name">{bill.name}</p>
+                      <p className="bill-mini-date">{formatDate(bill.dueDate)}</p>
                     </div>
-                    <div className="fin-text-right">
-                      <Money value={bill.amount} className="fin-block fin-text-10px fin-font-extrabold fin-text-ink" />
+                    <div className="bill-mini-amount">
+                      <Money value={bill.amount} className="bill-mini-money" />
                       <Badge variant={status === "overdue" ? "negative" : status === "due-soon" ? "warning" : "neutral"}>
                         {status === "due-soon" ? "soon" : status}
                       </Badge>
@@ -254,18 +250,18 @@ export function ExpensesPage() {
               })}
             </div>
           )}
-          <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-            <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-font-semibold fin-text-muted">
-              <CalendarClock className="fin-h-3 fin-w-3" /> Monthly recurring
+          <div className="bill-mini-recurring">
+            <span className="bill-mini-recurring-label">
+              <CalendarClock className="icon-xs" /> Monthly recurring
             </span>
-            <Money value={recurring} className="fin-text-10px fin-font-extrabold fin-text-ink" />
+            <Money value={recurring} className="bill-mini-recurring-value" />
           </div>
         </SectionCard>
       </div>
 
-      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-7" title="Spending trend" subtitle="Six months of expenses">
-          <div className="fin-h-240px">
+      <div className="content-grid content-grid-spaced">
+        <SectionCard className="expenses-main-card" title="Spending trend" subtitle="Six months of expenses">
+          <div className="expense-trend-chart">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart accessibilityLayer data={flow} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
                 <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 9, fill: "rgb(var(--muted))", fontWeight: 600 }} dy={8} />
@@ -276,21 +272,21 @@ export function ExpensesPage() {
           </div>
         </SectionCard>
 
-        <SectionCard className="fin-xl-col-span-5" title="Top merchants" subtitle="Where most money went">
+        <SectionCard className="expenses-side-card" title="Top merchants" subtitle="Where most money went">
           {merchants.length === 0 ? (
             <EmptyState icon={Store} title="No merchants yet" description="Expenses will show up here." compact />
           ) : (
-            <div className="fin-space-y-3">
+            <div className="merchant-list">
               {merchants.map((merchant, index) => (
-                <div key={merchant.name} className="fin-flex fin-items-center fin-gap-2-5">
-                  <span className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-lg fin-bg-ink-0-04 fin-text-9px fin-font-extrabold fin-text-muted">
+                <div key={merchant.name} className="merchant-row">
+                  <span className="merchant-rank">
                     {index + 1}
                   </span>
-                  <div className="fin-min-w-0 fin-flex-1">
-                    <p className="fin-truncate fin-text-10px fin-font-bold fin-text-ink">{merchant.name}</p>
-                    <p className="fin-text-8px fin-text-muted">{merchant.count} transactions</p>
+                  <div className="merchant-copy">
+                    <p className="merchant-name">{merchant.name}</p>
+                    <p className="merchant-count">{merchant.count} transactions</p>
                   </div>
-                  <Money value={merchant.total} className="fin-text-10px fin-font-extrabold fin-text-ink" />
+                  <Money value={merchant.total} className="merchant-total" />
                 </div>
               ))}
             </div>
@@ -299,12 +295,12 @@ export function ExpensesPage() {
       </div>
 
       <SectionCard
-        className="fin-mt-4"
+        className="section-card-spaced"
         title="Expense report"
         subtitle={`${expenseTransactions.length} expense transactions`}
         action={
-          <div className="fin-flex fin-items-center fin-gap-2">
-            <Select value={category} onChange={(event) => setCategory(event.target.value)} className="fin-h-8 fin-w-36 fin-rounded-full fin-py-0 fin-text-10px">
+          <div className="expense-report-tools">
+            <Select value={category} onChange={(event) => setCategory(event.target.value)} className="expense-report-select">
               <option value="all">All categories</option>
               {categories.map((item) => (
                 <option key={item.category} value={item.category}>
@@ -324,9 +320,9 @@ export function ExpensesPage() {
                 recordActivity("exported", "Expenses", `Exported ${expenseTransactions.length} expenses`);
                 toast.success("Expense report exported");
               }}
-              className="fin-gap-1-5"
+              className="btn-tight"
             >
-              <Download className="fin-h-3-5 fin-w-3-5" /> CSV
+              <Download className="icon-sm" /> CSV
             </Button>
           </div>
         }
@@ -340,7 +336,7 @@ export function ExpensesPage() {
           onRowClick={(transaction) => router.push(`/transactions?q=${encodeURIComponent(transaction.description)}`)}
           emptyTitle="No expenses match"
           emptyDescription="Try another category or add an expense."
-          className="fin-border-0"
+          className="data-table-borderless"
         />
       </SectionCard>
     </div>

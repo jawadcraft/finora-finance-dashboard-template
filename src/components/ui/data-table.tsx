@@ -37,9 +37,9 @@ interface DataTableProps<T> {
 }
 
 const ALIGN = {
-  left: "fin-text-left",
-  center: "fin-text-center",
-  right: "fin-text-right",
+  left: "data-table-cell-left",
+  center: "data-table-cell-center",
+  right: "data-table-cell-right",
 };
 
 function pageList(current: number, total: number): (number | "ellipsis")[] {
@@ -126,20 +126,20 @@ export function DataTable<T>({
   const colSpan = columns.length + (selectable ? 1 : 0);
 
   return (
-    <div className={cn("fin-overflow-hidden fin-rounded-24px fin-border fin-border-ink-0-07 fin-bg-surface", className)}>
-      {toolbar ? <div className="fin-border-b fin-border-ink-0-06 fin-p-3 fin-sm-p-4">{toolbar}</div> : null}
-      <div className="fin-overflow-x-auto">
-        <table className="fin-w-full fin-min-w-620px fin-border-collapse fin-text-left fin-text-sm">
+    <div className={cn("data-table", className)}>
+      {toolbar ? <div className="data-table-toolbar">{toolbar}</div> : null}
+      <div className="data-table-scroll">
+        <table className="data-table-grid">
           <thead>
-            <tr className="fin-border-b fin-border-ink-0-06 fin-bg-surface-2-70">
+            <tr className="data-table-head-row">
               {selectable ? (
-                <th className="fin-w-10 fin-px-4 fin-py-3">
+                <th className="data-table-check-cell">
                   <input
                     type="checkbox"
                     aria-label="Select all rows on this page"
                     checked={allOnPageSelected}
                     onChange={toggleAll}
-                    className="fin-h-3-5 fin-w-3-5 fin-cursor-pointer fin-rounded fin-border-ink-20 fin-accent-accent-strong"
+                    className="data-table-checkbox"
                   />
                 </th>
               ) : null}
@@ -154,7 +154,7 @@ export function DataTable<T>({
                       : undefined
                   }
                   className={cn(
-                    "fin-px-4 fin-py-3 fin-text-10px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-muted",
+                    "data-table-th",
                     ALIGN[column.align ?? "left"],
                     column.headerClassName,
                   )}
@@ -164,19 +164,19 @@ export function DataTable<T>({
                       type="button"
                       onClick={() => handleSort(column)}
                       className={cn(
-                        "fin-inline-flex fin-items-center fin-gap-1 fin-transition fin-hover-text-ink",
-                        column.align === "right" && "fin-flex-row-reverse",
+                        "data-table-sort",
+                        column.align === "right" && "data-table-sort-right",
                       )}
                     >
                       {column.header}
                       {sort?.id === column.id ? (
                         sort.direction === "asc" ? (
-                          <ArrowUp className="fin-h-3 fin-w-3" />
+                          <ArrowUp className="data-table-sort-icon" />
                         ) : (
-                          <ArrowDown className="fin-h-3 fin-w-3" />
+                          <ArrowDown className="data-table-sort-icon" />
                         )
                       ) : (
-                        <ArrowUpDown className="fin-h-3 fin-w-3 fin-opacity-40" />
+                        <ArrowUpDown className="data-table-sort-icon data-table-sort-icon-idle" />
                       )}
                     </button>
                   ) : (
@@ -189,15 +189,15 @@ export function DataTable<T>({
           <tbody>
             {loading
               ? Array.from({ length: 5 }).map((_, index) => (
-                  <tr key={index} className="fin-border-b fin-border-ink-0-05 fin-last-border-0">
+                  <tr key={index} className="data-table-skeleton-row">
                     {selectable ? (
-                      <td className="fin-px-4 fin-py-4">
-                        <Skeleton className="fin-h-3-5 fin-w-3-5 fin-rounded" />
+                      <td className="data-table-skeleton-cell">
+                        <Skeleton className="data-table-skeleton-check" />
                       </td>
                     ) : null}
                     {columns.map((column) => (
-                      <td key={column.id} className="fin-px-4 fin-py-4">
-                        <Skeleton className="fin-h-3-5 fin-w-full fin-max-w-28" />
+                      <td key={column.id} className="data-table-skeleton-cell">
+                        <Skeleton className="data-table-skeleton-line" />
                       </td>
                     ))}
                   </tr>
@@ -209,20 +209,20 @@ export function DataTable<T>({
                       key={id}
                       onClick={onRowClick ? () => onRowClick(row) : undefined}
                       className={cn(
-                        "fin-border-b fin-border-ink-0-05 fin-transition-colors fin-last-border-0",
-                        onRowClick && "fin-cursor-pointer fin-hover-bg-ink-0-025",
-                        selected.has(id) && "fin-bg-accent-0-07",
+                        "data-table-row",
+                        onRowClick && "data-table-row-clickable",
+                        selected.has(id) && "is-selected",
                         rowClassName?.(row),
                       )}
                     >
                       {selectable ? (
-                        <td className="fin-px-4 fin-py-3-5" onClick={(event) => event.stopPropagation()}>
+                        <td className="data-table-td" onClick={(event) => event.stopPropagation()}>
                           <input
                             type="checkbox"
                             aria-label="Select row"
                             checked={selected.has(id)}
                             onChange={() => toggleRow(id)}
-                            className="fin-h-3-5 fin-w-3-5 fin-cursor-pointer fin-rounded fin-border-ink-20 fin-accent-accent-strong"
+                            className="data-table-checkbox"
                           />
                         </td>
                       ) : null}
@@ -230,8 +230,7 @@ export function DataTable<T>({
                         <td
                           key={column.id}
                           className={cn(
-                            compact ? "fin-px-4 fin-py-2-5" : "fin-px-4 fin-py-3-5",
-                            "fin-align-middle",
+                            compact ? "data-table-td data-table-td-compact" : "data-table-td",
                             ALIGN[column.align ?? "left"],
                             column.className,
                           )}
@@ -244,7 +243,7 @@ export function DataTable<T>({
                 })}
             {!loading && pageRows.length === 0 ? (
               <tr>
-                <td colSpan={colSpan} className="fin-p-4">
+                <td colSpan={colSpan} className="data-table-empty-cell">
                   <EmptyState
                     icon={Inbox}
                     title={emptyTitle}
@@ -258,25 +257,25 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      <div className="fin-flex fin-flex-col fin-gap-3 fin-border-t fin-border-ink-0-06 fin-px-4 fin-py-3 fin-sm-flex-row fin-sm-items-center fin-sm-justify-between">
-        <p className="fin-text-11px fin-font-medium fin-text-muted">
+      <div className="data-table-footer">
+        <p className="data-table-summary">
           {sorted.length === 0
             ? "No results"
             : `Showing ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, sorted.length)} of ${sorted.length}`}
         </p>
-        <div className="fin-flex fin-items-center fin-gap-1">
+        <div className="data-table-pagination">
           <button
             type="button"
             onClick={() => setPage(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
             aria-label="Previous page"
-            className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink fin-disabled-opacity-30"
+            className="data-table-page-button"
           >
-            <ChevronLeft className="fin-h-3-5 fin-w-3-5" />
+            <ChevronLeft className="data-table-page-icon" />
           </button>
           {pageList(currentPage, pageCount).map((item, index) =>
             item === "ellipsis" ? (
-              <span key={`ellipsis-${index}`} className="fin-px-1 fin-text-10px fin-text-muted">
+              <span key={`ellipsis-${index}`} className="data-table-ellipsis">
                 …
               </span>
             ) : (
@@ -285,12 +284,7 @@ export function DataTable<T>({
                 type="button"
                 onClick={() => setPage(item)}
                 aria-current={item === currentPage ? "page" : undefined}
-                className={cn(
-                  "fin-h-7 fin-min-w-7 fin-rounded-full fin-px-2 fin-text-11px fin-font-bold fin-transition",
-                  item === currentPage
-                    ? "fin-bg-ink fin-text-bg"
-                    : "fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink",
-                )}
+                className="data-table-page-number"
               >
                 {item}
               </button>
@@ -301,9 +295,9 @@ export function DataTable<T>({
             onClick={() => setPage(Math.min(pageCount, currentPage + 1))}
             disabled={currentPage === pageCount}
             aria-label="Next page"
-            className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink fin-disabled-opacity-30"
+            className="data-table-page-button"
           >
-            <ChevronRight className="fin-h-3-5 fin-w-3-5" />
+            <ChevronRight className="data-table-page-icon" />
           </button>
         </div>
       </div>

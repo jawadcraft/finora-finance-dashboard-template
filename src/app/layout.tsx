@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 import type { Metadata, Viewport } from "next";
-import "../styles/foundation.css";
+import "../styles/base.css";
 import "../styles/components.css";
 import { Providers } from "@/components/providers";
 import { AUTHOR, REPO_URL } from "@/lib/site";
@@ -114,7 +114,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${dmSans.variable} ${fraunces.variable} fin-font-sans`}>
+      <body className={`${dmSans.variable} ${fraunces.variable} app-body`}>
         <Providers>{children}</Providers>
       </body>
     </html>

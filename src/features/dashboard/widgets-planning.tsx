@@ -55,33 +55,31 @@ export function PremiumWidget() {
 
   return (
     <>
-      <div className="fin-relative fin-flex fin-h-full fin-min-h-224px fin-flex-col fin-justify-between fin-overflow-hidden fin-rounded-card fin-bg-dark fin-p-5 fin-text-white fin-shadow-card">
-        <div className="fin-pointer-events-none fin-absolute fin-neg-right-12 fin-neg-top-12 fin-h-40 fin-w-40 fin-rounded-full fin-bg-accent-20 fin-blur-2xl" />
-        <div className="fin-pointer-events-none fin-absolute fin-neg-bottom-16 fin-neg-left-10 fin-h-44 fin-w-44 fin-rounded-full fin-bg-white-0-04 fin-blur-2xl" />
-        <div className="fin-relative fin-flex fin-items-center fin-justify-between fin-gap-2">
-          <span className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-full fin-bg-white-10">
-            <Gem className="fin-h-4 fin-w-4" />
+      <div className="premium-card">
+        <div className="premium-glow premium-glow-accent" />
+        <div className="premium-glow premium-glow-soft" />
+        <div className="premium-head">
+          <span className="premium-icon">
+            <Gem />
           </span>
           {activated ? (
-            <Badge className="fin-bg-white-15 fin-text-white">Demo active</Badge>
+            <Badge className="premium-badge">Demo active</Badge>
           ) : (
-            <span className="fin-text-8px fin-font-bold fin-uppercase fin-tracking-0-2em fin-text-white-60">
-              Finora Premium
-            </span>
+            <span className="premium-kicker">Finora Premium</span>
           )}
         </div>
-        <div className="fin-relative fin-mt-6">
-          <h3 className="fin-text-lg fin-font-extrabold fin-tracking-tight">More features?</h3>
-          <p className="fin-mt-1 fin-max-w-23ch fin-text-11px fin-leading-5 fin-text-white-55">
+        <div className="premium-body">
+          <h3 className="premium-title">More features?</h3>
+          <p className="premium-text">
             Update your account to premium to get more features.
           </p>
         </div>
         <Button
           size="sm"
           onClick={() => setOpen(true)}
-          className="fin-relative fin-mt-4 fin-w-fit fin-gap-1-5 fin-bg-white fin-text-14201a fin-hover-bg-white-90"
+          className="premium-cta"
         >
-          Go to premium <ArrowUpRight className="fin-h-3-5 fin-w-3-5" />
+          Go to premium <ArrowUpRight className="icon-sm" />
         </Button>
       </div>
 
@@ -104,24 +102,24 @@ export function PremiumWidget() {
                 toast.success("Premium demo enabled", "This is a local preview for the session.");
               }}
             >
-              <Check className="fin-h-3-5 fin-w-3-5" /> Activate demo
+              <Check className="icon-sm" /> Activate demo
             </Button>
           </>
         }
       >
-        <div className="fin-space-y-2-5">
+        <div className="premium-modal-list">
           {PREMIUM_FEATURES.map((feature) => (
-            <div key={feature.title} className="fin-flex fin-items-start fin-gap-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-              <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-25 fin-text-accent-strong fin-dark-text-accent">
-                <feature.icon className="fin-h-3-5 fin-w-3-5" />
+            <div key={feature.title} className="premium-feature">
+              <span className="premium-feature-icon">
+                <feature.icon />
               </span>
               <div>
-                <p className="fin-text-11px fin-font-bold fin-text-ink">{feature.title}</p>
-                <p className="fin-mt-0-5 fin-text-10px fin-leading-4 fin-text-muted">{feature.description}</p>
+                <p className="premium-feature-title">{feature.title}</p>
+                <p className="premium-feature-text">{feature.description}</p>
               </div>
             </div>
           ))}
-          <p className="fin-pt-1 fin-text-center fin-text-9px fin-font-medium fin-text-muted">
+          <p className="premium-modal-note">
             Demo only · no card or payment details are requested.
           </p>
         </div>
@@ -136,55 +134,44 @@ export function GoalsWidget() {
 
   return (
     <SectionCard
-      className="fin-h-full"
+      className="widget-fill"
       title="Financial goals"
       subtitle="What you're building toward"
       action={
-        <Link
-          href="/savings?new=1"
-          aria-label="Create a goal"
-          className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink-0-05 fin-text-muted fin-transition fin-hover-bg-ink-10 fin-hover-text-ink"
-        >
-          <Plus className="fin-h-3-5 fin-w-3-5" />
+        <Link href="/savings?new=1" aria-label="Create a goal" className="goal-add-link">
+          <Plus className="icon-sm" />
         </Link>
       }
     >
       {top.length === 0 ? (
         <EmptyState icon={Target} title="No goals yet" description="Create a goal to start saving." compact />
       ) : (
-        <div className="fin-space-y-4">
+        <div className="goal-list">
           {top.map((goal) => {
             const progress = goalProgress(goal);
             return (
-              <Link key={goal.id} href="/savings" className="fin-group fin-block">
-                <div className="fin-flex fin-items-center fin-gap-2-5">
+              <Link key={goal.id} href="/savings" className="group goal-row">
+                <div className="goal-row-head">
                   <IconBubble icon={goal.icon} color={goal.color} size="sm" />
-                  <div className="fin-min-w-0 fin-flex-1">
-                    <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink fin-group-hover-underline">
-                      {goal.name}
-                    </p>
-                    <p className="fin-mt-0-5 fin-text-9px fin-font-medium fin-text-muted">
-                      {progress.percent.toFixed(0)}% funded
-                    </p>
+                  <div className="goal-row-copy">
+                    <p className="goal-row-title">{goal.name}</p>
+                    <p className="goal-row-meta">{progress.percent.toFixed(0)}% funded</p>
                   </div>
-                  <div className="fin-text-right">
-                    <Money value={progress.saved} className="fin-block fin-text-10px fin-font-extrabold fin-text-ink" />
-                    <span className="fin-text-8px fin-font-medium fin-text-muted">
+                  <div className="goal-row-amount">
+                    <Money value={progress.saved} className="goal-row-saved" />
+                    <span className="goal-row-target">
                       of <Money value={goal.target} compact />
                     </span>
                   </div>
                 </div>
-                <Progress value={progress.percent} color={goal.color} thickness="sm" className="fin-mt-2" label={`${goal.name} funding progress`} />
+                <Progress value={progress.percent} color={goal.color} thickness="sm" className="goal-progress" label={`${goal.name} funding progress`} />
               </Link>
             );
           })}
         </div>
       )}
-      <Link
-        href="/savings"
-        className="fin-mt-5 fin-flex fin-items-center fin-justify-center fin-gap-1 fin-rounded-2xl fin-bg-ink-0-03 fin-py-2 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-bg-ink-0-06 fin-hover-text-ink"
-      >
-        View all goals <ChevronRight className="fin-h-3 fin-w-3" />
+      <Link href="/savings" className="goal-view-all">
+        View all goals <ChevronRight className="icon-xs" />
       </Link>
     </SectionCard>
   );
@@ -224,15 +211,15 @@ export function SpendingWidget() {
 
   return (
     <SectionCard
-      className="fin-h-full"
+      className="widget-fill"
       title="Spending breakdown"
       subtitle={previous ? "Last month" : "This month"}
       action={
         <Dropdown
           label="Spending period"
-          trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
-          triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-          contentClassName="fin-w-40"
+          trigger={<MoreHorizontal className="icon-md" />}
+          triggerClassName="widget-menu-trigger"
+          contentClassName="dropdown-panel-compact"
         >
           <DropdownItem onSelect={() => setPrevious(false)}>This month</DropdownItem>
           <DropdownItem onSelect={() => setPrevious(true)}>Last month</DropdownItem>
@@ -267,23 +254,17 @@ export function SpendingWidget() {
               }}
             >
               <div className="spending-donut-hole">
-                <span className="fin-text-9px fin-font-semibold fin-uppercase fin-tracking-0-1em fin-text-muted">
-                  Spent
-                </span>
-                <span className="fin-money fin-mt-0-5 fin-text-sm fin-font-extrabold fin-text-ink">
-                  {money(total, { compact: true })}
-                </span>
+                <span className="donut-label">Spent</span>
+                <span className="donut-value">{money(total, { compact: true })}</span>
               </div>
             </div>
           </div>
-          <div className="fin-mt-2 fin-grid fin-grid-cols-2 fin-gap-x-3 fin-gap-y-1-5">
+          <div className="spending-legend">
             {chartData.slice(0, 4).map((entry) => (
-              <div key={entry.category} className="fin-flex fin-items-center fin-gap-1-5">
-                <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
-                <span className="fin-min-w-0 fin-flex-1 fin-truncate fin-text-9px fin-font-medium fin-text-muted">
-                  {entry.category}
-                </span>
-                <span className="fin-money fin-text-9px fin-font-bold fin-text-ink">
+              <div key={entry.category} className="spending-legend-item">
+                <span className="spending-legend-dot" style={{ backgroundColor: entry.fill }} />
+                <span className="spending-legend-label">{entry.category}</span>
+                <span className="spending-legend-value">
                   {money(entry.value, { compact: true })}
                 </span>
               </div>
@@ -302,43 +283,38 @@ export function AccountsWidget() {
 
   return (
     <SectionCard
-      className="fin-h-full"
+      className="widget-fill"
       title="Accounts"
       subtitle={`${accounts.length} accounts · net cash`}
       action={
-        <Link
-          href="/accounts"
-          className="fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
-        >
+        <Link href="/accounts" className="section-link-plain">
           Manage
         </Link>
       }
     >
-      <div className="fin-mb-1 fin-flex fin-items-end fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
-        <span className="fin-text-9px fin-font-semibold fin-uppercase fin-tracking-0-1em fin-text-muted">
-          Total balance
-        </span>
-        <Balance value={total} className="fin-text-sm fin-font-extrabold fin-text-ink" />
+      <div className="accounts-total">
+        <span className="accounts-total-label">Total balance</span>
+        <Balance value={total} className="accounts-total-value" />
       </div>
-      <div className="fin-mt-1 fin-space-y-0-5">
+      <div className="accounts-list">
         {accounts.map((account) => (
           <Link
             key={account.id}
             href={`/accounts/detail?id=${account.id}`}
-            className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2 fin-transition fin-hover-bg-ink-0-03"
+            className="group account-row"
           >
             <AccountIcon type={account.type} color={account.color} size="sm" />
-            <div className="fin-min-w-0 fin-flex-1">
-              <p className="fin-truncate fin-text-10-5px fin-font-bold fin-text-ink">{account.name}</p>
-              <p className="fin-truncate fin-text-8-5px fin-font-medium fin-text-muted">
+            <div className="account-row-copy">
+              <p className="account-row-name">{account.name}</p>
+              <p className="account-row-meta">
                 {account.institution} · ••{account.last4}
               </p>
             </div>
             <Balance
               value={accountBalance(account, transactions)}
-              className="fin-text-10px fin-font-extrabold fin-text-ink"
+              className="account-row-balance"
             />
-            <ChevronRight className="fin-h-3 fin-w-3 fin-text-muted-50 fin-transition fin-group-hover-translate-x-0-5 fin-group-hover-text-muted" />
+            <ChevronRight className="account-row-chevron" />
           </Link>
         ))}
       </div>
@@ -355,33 +331,33 @@ export function QuickWidget() {
   ];
 
   return (
-    <SectionCard className="fin-h-full" title="Quick actions" subtitle="Shortcuts for common tasks">
-      <div className="fin-grid fin-grid-cols-2 fin-gap-2">
+    <SectionCard className="widget-fill" title="Quick actions" subtitle="Shortcuts for common tasks">
+      <div className="quick-grid">
         {actions.map((action) => (
           <Link
             key={action.label}
             href={action.href}
-            className="fin-group fin-flex fin-flex-col fin-justify-between fin-gap-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3 fin-transition fin-hover-bg-accent-15"
+            className="group quick-action"
           >
             <span
-              className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
+              className="quick-action-icon"
               style={{ backgroundColor: action.color }}
             >
-              <action.icon className="fin-h-3-5 fin-w-3-5" />
+              <action.icon className="icon-sm" />
             </span>
-            <span className="fin-flex fin-items-center fin-justify-between fin-gap-1">
-              <span className="fin-text-10px fin-font-bold fin-text-ink">{action.label}</span>
-              <ArrowUpRight className="fin-h-3 fin-w-3 fin-text-muted fin-opacity-0 fin-transition fin-group-hover-opacity-100" />
+            <span className="quick-action-foot">
+              <span className="quick-action-label">{action.label}</span>
+              <ArrowUpRight className="quick-action-arrow" />
             </span>
           </Link>
         ))}
       </div>
-      <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-sand-30 fin-px-3 fin-py-2-5">
+      <div className="quick-pace">
         <div>
-          <p className="fin-text-10px fin-font-bold fin-text-ink">This month's pace</p>
+          <p className="quick-pace-title">This month's pace</p>
           <p className="text-[9px] text-ink/75">You're saving at a healthy rate.</p>
         </div>
-        <ArrowUpRight className="fin-h-4 fin-w-4 fin-text-ink-40" />
+        <ArrowUpRight className="quick-pace-arrow" />
       </div>
     </SectionCard>
   );

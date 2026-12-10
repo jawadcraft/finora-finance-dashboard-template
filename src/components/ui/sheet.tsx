@@ -48,7 +48,7 @@ export function Sheet({
   return (
     <AnimatePresence>
       {open ? (
-        <div className={cn("sheet-layer", bottom && "sheet-layer--search", className)}>
+        <div className={cn("sheet-layer", bottom && "sheet-layer-search", className)}>
           <motion.div
             aria-hidden
             initial={{ opacity: 0 }}
@@ -70,7 +70,7 @@ export function Sheet({
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
               "sheet",
-              bottom ? "sheet--bottom" : "sheet--right",
+              bottom ? "sheet-bottom" : "sheet-right",
               bottom && expanded && "is-expanded",
             )}
           >

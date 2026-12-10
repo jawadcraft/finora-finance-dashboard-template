@@ -67,10 +67,10 @@ export function ProfilePage() {
         breadcrumbs={[{ label: "Profile" }]}
       />
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-7" title="Personal details" subtitle="Used across the app for greetings and cards">
-          <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
-            <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
+      <div className="content-grid">
+        <SectionCard className="profile-details-card" title="Personal details" subtitle="Used across the app for greetings and cards">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack">
+            <div className="form-grid-2-responsive">
               <Field label="Full name" error={form.formState.errors.name?.message}>
                 <Input placeholder="Maya Ellison" autoComplete="name" {...form.register("name")} />
               </Field>
@@ -78,7 +78,7 @@ export function ProfilePage() {
                 <Input type="email" placeholder="you@example.com" autoComplete="email" {...form.register("email")} />
               </Field>
             </div>
-            <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
+            <div className="form-grid-2-responsive">
               <Field label="Phone" error={form.formState.errors.phone?.message}>
                 <Input placeholder="+1 (415) 555-0134" autoComplete="tel" {...form.register("phone")} />
               </Field>
@@ -104,7 +104,7 @@ export function ProfilePage() {
               </Select>
             </Field>
             <Field label="Avatar color">
-              <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
+              <div className="color-swatches">
                 {COLORS.map((swatch) => (
                   <button
                     key={swatch}
@@ -112,48 +112,45 @@ export function ProfilePage() {
                     onClick={() => form.setValue("avatarColor", swatch)}
                     aria-label={`Use avatar color ${swatch}`}
                     aria-pressed={color === swatch}
-                    className={cn(
-                      "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
-                      color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
-                    )}
+                    className={cn("color-swatch", color === swatch && "is-selected")}
                     style={{ backgroundColor: swatch }}
                   />
                 ))}
               </div>
             </Field>
-            <div className="fin-flex fin-justify-end fin-border-t fin-border-ink-0-06 fin-pt-4">
+            <div className="form-footer-right">
               <Button type="submit" size="sm">
-                <Save className="fin-h-3-5 fin-w-3-5" /> Save profile
+                <Save className="icon-sm" /> Save profile
               </Button>
             </div>
           </form>
         </SectionCard>
 
-        <div className="fin-space-y-4 fin-xl-col-span-5">
+        <div className="profile-side">
           <SectionCard title="Your card" subtitle="How you appear in Finora">
-            <div className="fin-flex fin-items-center fin-gap-3">
+            <div className="profile-card-row">
               <Avatar name={previewName} color={color} size="lg" />
-              <div className="fin-min-w-0">
-                <p className="fin-truncate fin-text-base fin-font-extrabold fin-tracking-tight fin-text-ink">{previewName}</p>
-                <p className="fin-truncate fin-text-10px fin-text-muted">{form.watch("role") || profile.role}</p>
-                <div className="fin-mt-1-5 fin-flex fin-flex-wrap fin-gap-1">
+              <div className="profile-card-copy">
+                <p className="profile-card-name">{previewName}</p>
+                <p className="profile-card-role">{form.watch("role") || profile.role}</p>
+                <div className="profile-card-badges">
                   <Badge variant="accent">Demo workspace</Badge>
                   <Badge variant="neutral">Local data</Badge>
                 </div>
               </div>
             </div>
-            <div className="fin-mt-4 fin-space-y-2">
-              <div className="fin-flex fin-items-center fin-gap-2 fin-text-10px fin-text-muted">
-                <User className="fin-h-3 fin-w-3" /> {form.watch("email") || profile.email}
+            <div className="profile-card-meta">
+              <div className="profile-card-meta-row">
+                <User className="icon-xs" /> {form.watch("email") || profile.email}
               </div>
-              <div className="fin-flex fin-items-center fin-gap-2 fin-text-10px fin-text-muted">
-                <MapPin className="fin-h-3 fin-w-3" /> {form.watch("timezone") || profile.timezone}
+              <div className="profile-card-meta-row">
+                <MapPin className="icon-xs" /> {form.watch("timezone") || profile.timezone}
               </div>
             </div>
           </SectionCard>
 
           <SectionCard title="Shortcuts" subtitle="Fine-tune your workspace">
-            <div className="fin-space-y-1">
+            <div className="profile-shortcuts">
               {[
                 { label: "Preferences", description: "Theme, currency, dates and privacy", href: "/preferences", icon: SlidersHorizontal },
                 { label: "Security", description: "Password, sessions and 2FA", href: "/settings/security", icon: ShieldCheck },
@@ -163,16 +160,16 @@ export function ProfilePage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03"
+                  className="group list-row"
                 >
-                  <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-04 fin-text-muted">
-                    <item.icon className="fin-h-3-5 fin-w-3-5" />
+                  <span className="profile-shortcut-icon">
+                    <item.icon className="icon-sm" />
                   </span>
-                  <span className="fin-min-w-0 fin-flex-1">
-                    <span className="fin-block fin-text-10px fin-font-bold fin-text-ink">{item.label}</span>
-                    <span className="fin-block fin-text-8px fin-text-muted">{item.description}</span>
+                  <span className="profile-shortcut-copy">
+                    <span className="profile-shortcut-title">{item.label}</span>
+                    <span className="profile-shortcut-description">{item.description}</span>
                   </span>
-                  <ArrowUpRight className="fin-h-3 fin-w-3 fin-text-muted-40 fin-transition fin-group-hover-text-muted" />
+                  <ArrowUpRight className="profile-shortcut-arrow" />
                 </Link>
               ))}
             </div>

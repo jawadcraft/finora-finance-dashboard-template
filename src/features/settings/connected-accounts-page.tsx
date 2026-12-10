@@ -111,55 +111,55 @@ export function ConnectedAccountsPage() {
         description="A single view of the institutions linked to this workspace."
         breadcrumbs={[{ label: "Settings", href: "/preferences" }, { label: "Connected accounts" }]}
         actions={
-          <Button onClick={() => setAddOpen(true)} className="fin-gap-1-5">
-            <Plus className="fin-h-4 fin-w-4" /> Add connection
+          <Button onClick={() => setAddOpen(true)} className="btn-tight">
+            <Plus className="icon-md" /> Add connection
           </Button>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-positive-15 fin-text-positive">
-            <CheckCircle2 className="fin-h-4 fin-w-4" />
+      <div className="stat-grid">
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-positive">
+            <CheckCircle2 className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Connected</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{connected.length}</p>
+            <p className="summary-label">Connected</p>
+            <p className="summary-value">{connected.length}</p>
           </div>
         </Card>
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-sand-50 fin-text-7a5e1e fin-dark-text-sand">
-            <TriangleAlert className="fin-h-4 fin-w-4" />
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-sand">
+            <TriangleAlert className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Need attention</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{attention.length}</p>
+            <p className="summary-label">Need attention</p>
+            <p className="summary-value">{attention.length}</p>
           </div>
         </Card>
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-25 fin-text-accent-strong fin-dark-text-accent">
-            <RefreshCw className="fin-h-4 fin-w-4" />
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-accent">
+            <RefreshCw className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Latest sync</p>
-            <p className="fin-text-xs fin-font-extrabold fin-leading-none fin-text-ink">
+            <p className="summary-label">Latest sync</p>
+            <p className="summary-value summary-value-sm">
               {latest ? relativeTime(latest.lastSynced) : "Never"}
             </p>
           </div>
         </Card>
-        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
-          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-muted">
-            <Link2 className="fin-h-4 fin-w-4" />
+        <Card className="summary-card">
+          <span className="summary-icon summary-icon-muted">
+            <Link2 className="icon-md" />
           </span>
           <div>
-            <p className="fin-text-9px fin-font-medium fin-text-muted">Total connections</p>
-            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{connections.length}</p>
+            <p className="summary-label">Total connections</p>
+            <p className="summary-value">{connections.length}</p>
           </div>
         </Card>
       </div>
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-8" title="Your connections" subtitle="Institutions linked to Finora">
+      <div className="settings-grid">
+        <SectionCard className="connected-card" title="Your connections" subtitle="Institutions linked to Finora">
           {connections.length === 0 ? (
             <EmptyState
               icon={Link2}
@@ -169,18 +169,18 @@ export function ConnectedAccountsPage() {
               compact
             />
           ) : (
-            <div className="fin-grid fin-gap-2 fin-sm-grid-cols-2">
+            <div className="connections-grid">
               {connections.map((connection) => {
                 const Icon = TYPE_ICONS[connection.type];
                 return (
-                  <div key={connection.id} className="fin-rounded-2xl fin-border fin-border-ink-0-07 fin-bg-surface-2-50 fin-p-3-5">
-                    <div className="fin-flex fin-items-start fin-gap-2-5">
-                      <span className="fin-flex fin-h-9 fin-w-9 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
-                        <Icon className="fin-h-4 fin-w-4" />
+                  <div key={connection.id} className="connection-card">
+                    <div className="connection-head">
+                      <span className="connection-icon">
+                        <Icon className="icon-md" />
                       </span>
-                      <div className="fin-min-w-0 fin-flex-1">
-                        <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{connection.label}</p>
-                        <p className="fin-truncate fin-text-9px fin-text-muted">
+                      <div className="connection-copy">
+                        <p className="connection-name">{connection.label}</p>
+                        <p className="connection-meta">
                           {connection.institution} · ••{connection.last4}
                         </p>
                       </div>
@@ -188,11 +188,11 @@ export function ConnectedAccountsPage() {
                         {connection.status === "connected" ? "Linked" : "Attention"}
                       </Badge>
                     </div>
-                    <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-gap-2">
-                      <span className="fin-text-8px fin-font-medium fin-text-muted">
+                    <div className="connection-foot">
+                      <span className="connection-synced">
                         Synced {relativeTime(connection.lastSynced)}
                       </span>
-                      <div className="fin-flex fin-items-center fin-gap-1">
+                      <div className="connection-actions">
                         <button
                           type="button"
                           onClick={() => {
@@ -206,17 +206,17 @@ export function ConnectedAccountsPage() {
                             toast.success("Demo sync complete", "Timestamps were refreshed locally.");
                           }}
                           aria-label={`Sync ${connection.label}`}
-                          className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink"
+                          className="connection-action"
                         >
-                          <RefreshCw className="fin-h-3 fin-w-3" />
+                          <RefreshCw className="icon-xs" />
                         </button>
                         <button
                           type="button"
                           onClick={() => setDisconnectTarget(connection)}
                           aria-label={`Disconnect ${connection.label}`}
-                          className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-negative-10 fin-hover-text-negative"
+                          className="connection-action-danger"
                         >
-                          <Trash2 className="fin-h-3 fin-w-3" />
+                          <Trash2 className="icon-xs" />
                         </button>
                       </div>
                     </div>
@@ -226,50 +226,50 @@ export function ConnectedAccountsPage() {
               <button
                 type="button"
                 onClick={() => setAddOpen(true)}
-                className="fin-flex fin-min-h-126px fin-flex-col fin-items-center fin-justify-center fin-gap-1-5 fin-rounded-2xl fin-border fin-border-dashed fin-border-ink-15 fin-bg-surface-40 fin-text-muted fin-transition fin-hover-border-accent-strong-50 fin-hover-bg-accent-0-04 fin-hover-text-ink"
+                className="connection-add"
               >
-                <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink-0-04">
-                  <Plus className="fin-h-3-5 fin-w-3-5" />
+                <span className="connection-add-icon">
+                  <Plus className="icon-sm" />
                 </span>
-                <span className="fin-text-10px fin-font-bold">Add another connection</span>
-                <span className="fin-text-8px">Bank, card or investment</span>
+                <span className="connection-add-title">Add another connection</span>
+                <span className="connection-add-hint">Bank, card or investment</span>
               </button>
             </div>
           )}
         </SectionCard>
 
-        <div className="fin-space-y-4 fin-xl-col-span-4">
+        <div className="connections-side">
           <SectionCard title="How this works" subtitle="Demo connections only">
-            <div className="fin-space-y-3">
+            <div className="connection-steps">
               {[
                 { step: "1", title: "Choose an institution", description: "Add a bank, card or investment provider." },
                 { step: "2", title: "Link the account", description: "Finora organizes accounts and balances." },
                 { step: "3", title: "Keep it in sync", description: "Refresh the demo timestamp anytime." },
               ].map((item) => (
-                <div key={item.step} className="fin-flex fin-gap-2-5">
-                  <span className="fin-flex fin-h-6 fin-w-6 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink fin-text-9px fin-font-extrabold fin-text-bg">
+                <div key={item.step} className="connection-step">
+                  <span className="connection-step-index">
                     {item.step}
                   </span>
                   <div>
-                    <p className="fin-text-10px fin-font-bold fin-text-ink">{item.title}</p>
-                    <p className="fin-mt-0-5 fin-text-9px fin-leading-4 fin-text-muted">{item.description}</p>
+                    <p className="connection-step-title">{item.title}</p>
+                    <p className="connection-step-text">{item.description}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="fin-mt-4 fin-rounded-2xl fin-bg-sand-30 fin-p-3 fin-text-9px fin-leading-4 fin-text-muted">
-              <span className="fin-flex fin-items-center fin-gap-1-5 fin-font-bold fin-text-ink">
-                <ShieldCheck className="fin-h-3 fin-w-3" /> No real bank access
+            <div className="connection-note">
+              <span className="connection-note-title">
+                <ShieldCheck className="icon-xs" /> No real bank access
               </span>
               This workspace does not connect to financial institutions, request credentials, or
               retrieve live balances. Connections are labels stored in your browser.
             </div>
           </SectionCard>
 
-          <div className="fin-rounded-card fin-bg-dark fin-p-5 fin-text-white fin-shadow-card">
-            <Link2 className="fin-h-5 fin-w-5 fin-text-accent" />
-            <p className="fin-mt-3 fin-text-sm fin-font-extrabold">One organized workspace</p>
-            <p className="fin-mt-1 fin-text-10px fin-leading-5 fin-text-white-55">
+          <div className="dark-panel">
+            <Link2 className="dark-panel-icon" />
+            <p className="dark-panel-title">One organized workspace</p>
+            <p className="dark-panel-text">
               Connections help you group your accounts by institution. All balances still come from
               your own local transaction data.
             </p>
@@ -287,19 +287,19 @@ export function ConnectedAccountsPage() {
           <>
             <Button variant="soft" size="sm" onClick={() => setAddOpen(false)}>Cancel</Button>
             <Button size="sm" onClick={addConnection}>
-              <Plus className="fin-h-3-5 fin-w-3-5" /> Add connection
+              <Plus className="icon-sm" /> Add connection
             </Button>
           </>
         }
       >
-        <div className="fin-grid fin-gap-3">
+        <div className="form-grid-stack">
           <Field label="Institution">
             <Input value={institution} onChange={(event) => setInstitution(event.target.value)} placeholder="e.g. Northwind Bank" />
           </Field>
           <Field label="Account label">
             <Input value={label} onChange={(event) => setLabel(event.target.value)} placeholder="e.g. Main checking" />
           </Field>
-          <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+          <div className="form-grid-2">
             <Field label="Last digits">
               <Input value={last4} maxLength={8} onChange={(event) => setLast4(event.target.value)} placeholder="1234" />
             </Field>

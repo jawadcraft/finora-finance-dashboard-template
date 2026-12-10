@@ -106,14 +106,14 @@ export function SecurityPage() {
         actions={<Badge variant="positive" dot>Demo secured</Badge>}
       />
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <div className="fin-space-y-4 fin-xl-col-span-7">
+      <div className="settings-grid">
+        <div className="settings-main">
           <SectionCard title="Change password" subtitle="Use a long, unique password">
-            <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-3">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack-snug">
               <Field label="Current password" error={form.formState.errors.current?.message}>
                 <Input type="password" placeholder="Enter your current password" autoComplete="current-password" {...form.register("current")} />
               </Field>
-              <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
+              <div className="form-grid-2-responsive">
                 <Field label="New password" error={form.formState.errors.next?.message}>
                   <Input type="password" placeholder="At least 8 characters" autoComplete="new-password" {...form.register("next")} />
                 </Field>
@@ -121,34 +121,34 @@ export function SecurityPage() {
                   <Input type="password" placeholder="Repeat the new password" autoComplete="new-password" {...form.register("confirm")} />
                 </Field>
               </div>
-              <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3 fin-text-9px fin-leading-4 fin-text-muted">
+              <div className="form-note form-note-caption">
                 This demo runs entirely in your browser. Password changes are not sent anywhere and
                 do not alter a real account.
               </div>
-              <div className="fin-flex fin-justify-end">
+              <div className="form-actions-bare">
                 <Button type="submit" size="sm">
-                  <KeyRound className="fin-h-3-5 fin-w-3-5" /> Update password
+                  <KeyRound className="icon-sm" /> Update password
                 </Button>
               </div>
             </form>
           </SectionCard>
 
           <SectionCard title="Two-factor authentication" subtitle="An extra layer for sign-in">
-            <div className="fin-flex fin-items-start fin-justify-between fin-gap-4">
-              <div className="fin-flex fin-items-start fin-gap-3">
-                <span className="fin-flex fin-h-10 fin-w-10 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-2xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
-                  <ShieldCheck className="fin-h-4 fin-w-4" />
+            <div className="two-factor-row">
+              <div className="two-factor-main">
+                <span className="two-factor-icon">
+                  <ShieldCheck className="icon-md" />
                 </span>
                 <div>
-                  <p className="fin-text-11px fin-font-bold fin-text-ink">
+                  <p className="two-factor-title">
                     {twoFactor ? "2FA is enabled" : "2FA is off"}
                   </p>
-                  <p className="fin-mt-0-5 fin-max-w-sm fin-text-9px fin-leading-4 fin-text-muted">
+                  <p className="two-factor-text">
                     {twoFactor
                       ? "Your demo account requires a one-time code. In a real deployment this would be verified by your authenticator app."
                       : "Add a one-time code from an authenticator app when signing in."}
                   </p>
-                  <div className="fin-mt-2 fin-flex fin-items-center fin-gap-1-5">
+                  <div className="two-factor-badges">
                     <Badge variant={twoFactor ? "positive" : "warning"}>
                       {twoFactor ? "Protected" : "Recommended"}
                     </Badge>
@@ -172,20 +172,20 @@ export function SecurityPage() {
           </SectionCard>
 
           <SectionCard title="Sign-in methods" subtitle="How you access this workspace">
-            <div className="fin-space-y-1-5">
-              <div className="fin-flex fin-items-center fin-gap-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-                <Lock className="fin-h-4 fin-w-4 fin-text-muted" />
-                <div className="fin-min-w-0 fin-flex-1">
-                  <p className="fin-text-10px fin-font-bold fin-text-ink">Email & password</p>
-                  <p className="fin-text-8px fin-text-muted">{profile.email}</p>
+            <div className="signin-methods">
+              <div className="signin-method">
+                <Lock className="signin-method-icon" />
+                <div className="signin-method-copy">
+                  <p className="signin-method-title">Email & password</p>
+                  <p className="signin-method-meta">{profile.email}</p>
                 </div>
                 <Badge variant="positive">Primary</Badge>
               </div>
-              <div className="fin-flex fin-items-center fin-gap-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-                <ShieldCheck className="fin-h-4 fin-w-4 fin-text-muted" />
-                <div className="fin-min-w-0 fin-flex-1">
-                  <p className="fin-text-10px fin-font-bold fin-text-ink">Two-factor authentication</p>
-                  <p className="fin-text-8px fin-text-muted">Authenticator app (demo)</p>
+              <div className="signin-method">
+                <ShieldCheck className="signin-method-icon" />
+                <div className="signin-method-copy">
+                  <p className="signin-method-title">Two-factor authentication</p>
+                  <p className="signin-method-meta">Authenticator app (demo)</p>
                 </div>
                 <Badge variant={twoFactor ? "positive" : "neutral"}>
                   {twoFactor ? "On" : "Off"}
@@ -195,7 +195,7 @@ export function SecurityPage() {
           </SectionCard>
         </div>
 
-        <div className="fin-space-y-4 fin-xl-col-span-5">
+        <div className="settings-side">
           <SectionCard
             title="Active sessions"
             subtitle={`${sessions.length} devices signed in`}
@@ -207,25 +207,25 @@ export function SecurityPage() {
                     setSessions((current) => current.filter((session) => session.current));
                     toast.success("Other sessions signed out");
                   }}
-                  className="fin-text-9px fin-font-bold fin-text-negative fin-hover-underline"
+                  className="signout-others"
                 >
                   Sign out others
                 </button>
               ) : undefined
             }
           >
-            <div className="fin-space-y-1-5">
+            <div className="session-list">
               {sessions.map((session) => (
-                <div key={session.id} className="fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-bg-ink-0-03 fin-p-2-5">
-                  <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-surface fin-text-muted fin-shadow-sm">
-                    <session.icon className="fin-h-3-5 fin-w-3-5" />
+                <div key={session.id} className="session-row">
+                  <span className="session-icon">
+                    <session.icon className="icon-sm" />
                   </span>
-                  <div className="fin-min-w-0 fin-flex-1">
-                    <p className="fin-flex fin-items-center fin-gap-1-5 fin-truncate fin-text-10px fin-font-bold fin-text-ink">
+                  <div className="session-copy">
+                    <p className="session-device">
                       {session.device}
                       {session.current ? <Badge variant="positive">This device</Badge> : null}
                     </p>
-                    <p className="fin-truncate fin-text-8px fin-text-muted">
+                    <p className="session-meta">
                       {session.location} · {session.current ? "Active now" : relativeTime(session.lastActive)}
                     </p>
                   </div>
@@ -237,12 +237,12 @@ export function SecurityPage() {
                         toast.success("Session revoked");
                       }}
                       aria-label={`Revoke ${session.device}`}
-                      className="fin-rounded-full fin-p-1-5 fin-text-muted fin-transition fin-hover-bg-negative-10 fin-hover-text-negative"
+                      className="session-revoke"
                     >
-                      <LogOut className="fin-h-3 fin-w-3" />
+                      <LogOut className="icon-xs" />
                     </button>
                   ) : (
-                    <CheckCircle2 className="fin-h-3-5 fin-w-3-5 fin-text-positive" />
+                    <CheckCircle2 className="session-current-icon" />
                   )}
                 </div>
               ))}
@@ -256,22 +256,22 @@ export function SecurityPage() {
               { label: "No unknown sessions", done: sessions.length <= 2 },
               { label: "Latest activity reviewed", done: false },
             ].map((item) => (
-              <div key={item.label} className="fin-flex fin-items-center fin-gap-2 fin-border-b fin-border-ink-0-05 fin-py-2 fin-last-border-0">
+              <div key={item.label} className="checklist-row">
                 {item.done ? (
-                  <CheckCircle2 className="fin-h-3-5 fin-w-3-5 fin-shrink-0 fin-text-positive" />
+                  <CheckCircle2 className="checklist-icon checklist-icon-done" />
                 ) : (
-                  <TriangleAlert className="fin-h-3-5 fin-w-3-5 fin-shrink-0 fin-text-8a6a1f fin-dark-text-sand" />
+                  <TriangleAlert className="checklist-icon checklist-icon-review" />
                 )}
-                <span className="fin-flex-1 fin-text-10px fin-font-medium fin-text-ink">{item.label}</span>
-                <span className="fin-text-8px fin-font-semibold fin-text-muted">{item.done ? "Done" : "Review"}</span>
+                <span className="checklist-label">{item.label}</span>
+                <span className="checklist-status">{item.done ? "Done" : "Review"}</span>
               </div>
             ))}
           </SectionCard>
 
-          <div className="fin-rounded-card fin-bg-dark fin-p-5 fin-text-white fin-shadow-card">
-            <ShieldCheck className="fin-h-5 fin-w-5 fin-text-accent" />
-            <p className="fin-mt-3 fin-text-sm fin-font-extrabold">Your data stays here</p>
-            <p className="fin-mt-1 fin-text-10px fin-leading-5 fin-text-white-55">
+          <div className="dark-panel">
+            <ShieldCheck className="dark-panel-icon" />
+            <p className="dark-panel-title">Your data stays here</p>
+            <p className="dark-panel-text">
               This demo has no server-side account system. Sessions and security settings are UI
               state in your browser, and finance data lives in localStorage.
             </p>
@@ -307,10 +307,10 @@ export function SecurityPage() {
           </>
         }
       >
-        <div className="fin-space-y-3">
-          <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-            <p className="fin-text-9px fin-font-semibold fin-uppercase fin-tracking-0-1em fin-text-muted">Demo setup key</p>
-            <p className="fin-mt-1 fin-font-mono fin-text-sm fin-font-bold fin-tracking-widest fin-text-ink">FINORA-DEMO-2FA</p>
+        <div className="stack-sm">
+          <div className="setup-key">
+            <p className="setup-key-label">Demo setup key</p>
+            <p className="setup-key-value">FINORA-DEMO-2FA</p>
           </div>
           <Field label="6-digit code" hint="Any 6 digits work in this demo.">
             <Input

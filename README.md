@@ -35,7 +35,7 @@ Finora uses a botanical editorial system rather than a generic SaaS dashboard:
 - **Dark mode** — a full deep-botanical theme driven by CSS variables.
 
 The design rationale is documented in [`DESIGN.md`](./DESIGN.md). Tokens and semantic styles
-live in `src/styles/foundation.css` and `src/styles/components.css`. There is no Tailwind
+live in `src/styles/base.css` and `src/styles/components.css`. There is no Tailwind
 dependency; all styling is plain CSS.
 
 ## Features

@@ -130,9 +130,7 @@ export function IncomePage() {
       header: "Date",
       sortValue: (transaction) => new Date(transaction.date).getTime(),
       cell: (transaction) => (
-        <span className="fin-whitespace-nowrap fin-text-10px fin-font-semibold fin-text-muted">
-          {formatDate(transaction.date)}
-        </span>
+        <span className="table-date">{formatDate(transaction.date)}</span>
       ),
     },
     {
@@ -140,9 +138,9 @@ export function IncomePage() {
       header: "Income",
       sortValue: (transaction) => transaction.description.toLowerCase(),
       cell: (transaction) => (
-        <div className="fin-min-w-0">
-          <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{transaction.description}</p>
-          <p className="fin-truncate fin-text-9px fin-text-muted">{transaction.category}</p>
+        <div className="table-copy">
+          <p className="table-title">{transaction.description}</p>
+          <p className="table-meta">{transaction.category}</p>
         </div>
       ),
     },
@@ -151,12 +149,10 @@ export function IncomePage() {
       header: "Account",
       sortValue: (transaction) => accountName(transaction.accountId),
       cell: (transaction) => (
-        <span className="fin-whitespace-nowrap fin-text-10px fin-font-medium fin-text-muted">
-          {accountName(transaction.accountId)}
-        </span>
+        <span className="table-muted">{accountName(transaction.accountId)}</span>
       ),
-      headerClassName: "fin-hidden fin-md-table-cell",
-      className: "fin-hidden fin-md-table-cell",
+      headerClassName: "col-md-up",
+      className: "col-md-up",
     },
     {
       id: "amount",
@@ -164,7 +160,7 @@ export function IncomePage() {
       align: "right",
       sortValue: (transaction) => transaction.amount,
       cell: (transaction) => (
-        <Money value={transaction.amount} signed className="fin-text-11px fin-font-extrabold fin-text-positive" />
+        <Money value={transaction.amount} signed className="table-amount-positive" />
       ),
     },
   ];
@@ -181,14 +177,14 @@ export function IncomePage() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="fin-gap-1-5"
+            className="btn-tight"
           >
-            <Plus className="fin-h-4 fin-w-4" /> Add income source
+            <Plus className="icon-md" /> Add income source
           </Button>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard
           label="Income this month"
           value={<Money value={income} />}
@@ -218,29 +214,29 @@ export function IncomePage() {
         />
       </div>
 
-      <div className="fin-mb-4 fin-flex fin-items-center fin-justify-between fin-gap-2">
-        <h2 className="fin-text-sm fin-font-extrabold fin-text-ink">Income sources</h2>
-        <span className="fin-text-10px fin-text-muted">Next deposits at a glance</span>
+      <div className="section-heading-row">
+        <h2 className="section-heading">Income sources</h2>
+        <span className="section-heading-note">Next deposits at a glance</span>
       </div>
 
-      <div className="fin-grid fin-grid-cols-1 fin-gap-3 fin-md-grid-cols-2 fin-xl-grid-cols-3">
+      <div className="income-grid">
         {sources.map((source) => {
           const Icon = SOURCE_ICONS[source.type];
           const { id: _id, ...sourceInput } = source;
           return (
-            <Card key={source.id} className="fin-p-5">
-              <div className="fin-flex fin-items-start fin-justify-between">
+            <Card key={source.id} className="income-card">
+              <div className="income-card-head">
                 <span
-                  className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-2xl fin-text-14201a"
+                  className="income-source-icon"
                   style={{ backgroundColor: source.color }}
                 >
-                  <Icon className="fin-h-4 fin-w-4" />
+                  <Icon className="icon-md" />
                 </span>
                 <Dropdown
                   label={`Actions for ${source.name}`}
-                  trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
-                  triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-                  contentClassName="fin-w-48"
+                  trigger={<MoreHorizontal className="icon-md" />}
+                  triggerClassName="widget-menu-trigger"
+                  contentClassName="dropdown-panel-medium"
                 >
                   <DropdownItem
                     icon={Pencil}
@@ -277,18 +273,18 @@ export function IncomePage() {
                 </Dropdown>
               </div>
 
-              <p className="fin-mt-4 fin-truncate fin-text-12px fin-font-extrabold fin-text-ink">{source.name}</p>
-              <p className="fin-mt-0-5 fin-text-9px fin-font-medium fin-capitalize fin-text-muted">
+              <p className="income-source-name">{source.name}</p>
+              <p className="income-source-meta">
                 {source.type} · {source.frequency}
               </p>
-              <p className="fin-mt-3 fin-text-xl fin-font-extrabold fin-tracking-tight fin-text-ink">
+              <p className="income-source-amount">
                 <Money value={source.amount} />
               </p>
-              <p className="fin-mt-1 fin-text-9px fin-text-muted">
+              <p className="income-source-next">
                 Next {formatDate(source.nextDate)} · {accountName(source.accountId)}
               </p>
 
-              <div className="fin-mt-4 fin-flex fin-items-center fin-justify-between fin-gap-2">
+              <div className="income-source-foot">
                 <Badge variant={source.active ? "positive" : "neutral"} dot>
                   {source.active ? "Active" : "Paused"}
                 </Badge>
@@ -314,40 +310,40 @@ export function IncomePage() {
             setEditing(null);
             setFormOpen(true);
           }}
-          className="fin-flex fin-min-h-210px fin-flex-col fin-items-center fin-justify-center fin-gap-2 fin-rounded-card fin-border fin-border-dashed fin-border-ink-15 fin-bg-surface-50 fin-text-muted fin-transition fin-hover-border-accent-strong-50 fin-hover-bg-accent-0-04 fin-hover-text-ink"
+          className="income-add-card"
         >
-          <span className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink-0-04">
-            <Plus className="fin-h-4 fin-w-4" />
+          <span className="income-add-icon">
+            <Plus className="icon-md" />
           </span>
-          <span className="fin-text-11px fin-font-bold">Add income source</span>
-          <span className="fin-text-9px">Salary, freelance, dividends or rent</span>
+          <span className="income-add-title">Add income source</span>
+          <span className="income-add-hint">Salary, freelance, dividends or rent</span>
         </button>
 
-        <Card className="fin-flex fin-min-h-210px fin-flex-col fin-justify-between fin-p-5">
-          <div className="fin-flex fin-items-start fin-justify-between">
-            <span className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-2xl fin-bg-accent fin-text-14201a">
-              <CalendarClock className="fin-h-4 fin-w-4" />
+        <Card className="income-rhythm-card">
+          <div className="income-rhythm-head">
+            <span className="income-rhythm-icon">
+              <CalendarClock className="icon-md" />
             </span>
             <Badge variant="accent">Recurring</Badge>
           </div>
           <div>
-            <p className="fin-text-12px fin-font-extrabold fin-text-ink">Monthly income rhythm</p>
-            <p className="fin-mt-1 fin-text-9px fin-leading-4 fin-text-muted">
+            <p className="income-rhythm-title">Monthly income rhythm</p>
+            <p className="income-rhythm-text">
               {nextSource
                 ? `Next deposit: ${nextSource.name} on ${formatDate(nextSource.nextDate)}.`
                 : "No active income sources yet."}
             </p>
           </div>
-          <div className="fin-mt-3">
-            <Money value={recurring} className="fin-text-xl fin-font-extrabold fin-text-ink" />
-            <p className="fin-text-9px fin-text-muted">normalized monthly income</p>
+          <div className="income-rhythm-value">
+            <Money value={recurring} className="income-rhythm-amount" />
+            <p className="income-rhythm-caption">normalized monthly income</p>
           </div>
         </Card>
       </div>
 
-      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <SectionCard className="fin-xl-col-span-7" title="Income trend" subtitle="What you earned over the last six months">
-          <div className="fin-h-250px">
+      <div className="income-charts">
+        <SectionCard className="income-trend-card" title="Income trend" subtitle="What you earned over the last six months">
+          <div className="income-trend-chart">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart accessibilityLayer data={flow} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
                 <XAxis
@@ -362,24 +358,24 @@ export function IncomePage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="fin-mt-3 fin-grid fin-grid-cols-2 fin-gap-2 fin-sm-grid-cols-4">
+          <div className="income-month-grid">
             {flow.slice(-4).map((item) => (
-              <div key={item.key} className="fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2">
-                <p className="fin-text-9px fin-font-medium fin-text-muted">{format(new Date(`${item.key}-02`), "MMMM")}</p>
-                <Money value={item.income} className="fin-mt-0-5 fin-block fin-text-11px fin-font-extrabold fin-text-ink" />
+              <div key={item.key} className="income-month-card">
+                <p className="income-month-label">{format(new Date(`${item.key}-02`), "MMMM")}</p>
+                <Money value={item.income} className="income-month-value" />
               </div>
             ))}
           </div>
         </SectionCard>
 
-        <SectionCard className="fin-xl-col-span-5" title="Income mix" subtitle="Where income came from">
+        <SectionCard className="income-mix-card" title="Income mix" subtitle="Where income came from">
           {chartMix.length === 0 ? (
             <EmptyState icon={TrendingUp} title="No income recorded" description="Record income to see the mix." compact />
           ) : (
             <>
-              <div className="fin-flex fin-items-center fin-gap-4">
-                <div className="fin-relative fin-h-170px fin-w-170px fin-shrink-0">
-                  <div aria-hidden className="fin-h-full fin-w-full">
+              <div className="income-mix-body">
+                <div className="income-mix-donut">
+                  <div aria-hidden className="income-mix-chart">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Tooltip content={<ChartTooltip hideLabel />} />
@@ -391,26 +387,26 @@ export function IncomePage() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-flex fin-flex-col fin-items-center fin-justify-center">
-                    <span className="fin-text-9px fin-text-muted">Total</span>
-                    <span className="fin-money fin-text-xs fin-font-extrabold fin-text-ink">
+                  <div className="income-mix-center">
+                    <span className="income-mix-center-label">Total</span>
+                    <span className="income-mix-center-value">
                       {money(totalMix, { compact: true })}
                     </span>
                   </div>
                 </div>
-                <div className="fin-min-w-0 fin-flex-1 fin-space-y-2">
+                <div className="income-mix-legend">
                   {chartMix.map((entry) => (
-                    <div key={entry.category} className="fin-flex fin-items-center fin-gap-2">
-                      <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
-                      <span className="fin-min-w-0 fin-flex-1 fin-truncate fin-text-9px fin-font-medium fin-text-muted">{entry.category}</span>
-                      <Money value={entry.value} compact className="fin-text-9px fin-font-bold fin-text-ink" />
+                    <div key={entry.category} className="income-mix-legend-item">
+                      <span className="income-mix-legend-dot" style={{ backgroundColor: entry.fill }} />
+                      <span className="income-mix-legend-label">{entry.category}</span>
+                      <Money value={entry.value} compact className="income-mix-legend-value" />
                     </div>
                   ))}
                 </div>
               </div>
-              <p className="fin-mt-4 fin-rounded-2xl fin-bg-positive-10 fin-px-3 fin-py-2 fin-text-9px fin-leading-4 fin-text-muted">
+              <p className="income-mix-note">
                 Diversified income is healthy. Your largest source is{" "}
-                <span className="fin-font-bold fin-text-ink">{mix[0]?.category ?? "not recorded yet"}</span>.
+                <span className="income-mix-note-strong">{mix[0]?.category ?? "not recorded yet"}</span>.
               </p>
             </>
           )}
@@ -418,16 +414,16 @@ export function IncomePage() {
       </div>
 
       <SectionCard
-        className="fin-mt-4"
+        className="section-card-spaced"
         title="Income history"
         subtitle={`${history.length} income transactions`}
         action={
           <button
             type="button"
             onClick={() => router.push("/transactions?type=income")}
-            className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
+            className="section-link"
           >
-            Open ledger <ArrowUpRight className="fin-h-3 fin-w-3" />
+            Open ledger <ArrowUpRight className="icon-xs" />
           </button>
         }
       >
@@ -440,7 +436,7 @@ export function IncomePage() {
           onRowClick={(transaction) => router.push(`/transactions?q=${encodeURIComponent(transaction.description)}`)}
           emptyTitle="No income yet"
           emptyDescription="Record income from a source to build your history."
-          className="fin-border-0"
+          className="data-table-borderless"
         />
       </SectionCard>
 

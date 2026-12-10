@@ -140,14 +140,14 @@ export function BillsPage() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="fin-gap-1-5"
+            className="btn-tight"
           >
-            <Plus className="fin-h-4 fin-w-4" /> Add bill
+            <Plus className="icon-md" /> Add bill
           </Button>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard
           label="Unpaid commitments"
           value={<Money value={sum(unpaid.map((bill) => bill.amount))} />}
@@ -177,12 +177,12 @@ export function BillsPage() {
         />
       </div>
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+      <div className="bills-grid">
         <SectionCard
-          className="fin-xl-col-span-8"
+          className="bills-schedule-card"
           title="Payment schedule"
           subtitle={`${money(recurring, { decimals: false })} in recurring commitments each month`}
-          headerClassName="fin-flex-col fin-items-start fin-sm-flex-row fin-sm-items-start"
+          headerClassName="section-card-header-stack"
           action={
             <Tabs
               items={[
@@ -204,47 +204,47 @@ export function BillsPage() {
               description="Add a bill or switch to another view."
               action={
                 <Button size="sm" onClick={() => setFormOpen(true)}>
-                  <Plus className="fin-h-3-5 fin-w-3-5" /> Add bill
+                  <Plus className="icon-sm" /> Add bill
                 </Button>
               }
               compact
             />
           ) : (
-            <div className="fin-divide-y fin-divide-ink-0-05">
+            <div className="divided-list">
               {filtered.map((bill) => {
                 const status = billStatus(bill);
                 const days = daysUntil(bill.dueDate);
                 return (
-                  <div key={bill.id} className="fin-flex fin-flex-wrap fin-items-center fin-gap-x-3 fin-gap-y-2 fin-py-3">
+                  <div key={bill.id} className="bill-row">
                     <span
-                      className="fin-flex fin-h-9 fin-w-9 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
+                      className="bill-row-icon"
                       style={{ backgroundColor: bill.color }}
                     >
-                      {bill.kind === "subscription" ? <Repeat className="fin-h-3-5 fin-w-3-5" /> : <Receipt className="fin-h-3-5 fin-w-3-5" />}
+                      {bill.kind === "subscription" ? <Repeat className="icon-sm" /> : <Receipt className="icon-sm" />}
                     </span>
-                    <div className="fin-min-w-0 fin-flex-1">
-                      <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-1-5">
-                        <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{bill.name}</p>
+                    <div className="bill-row-copy">
+                      <div className="bill-row-title-line">
+                        <p className="bill-row-name">{bill.name}</p>
                         <Badge variant={STATUS_VARIANT[status]} dot>
                           {status === "due-soon" ? "due soon" : status}
                         </Badge>
                         {bill.autopay ? <Badge variant="accent">autopay</Badge> : null}
                       </div>
-                      <p className="fin-mt-0-5 fin-truncate fin-text-9px fin-text-muted">
+                      <p className="bill-row-meta">
                         {bill.category} · {formatDate(bill.dueDate)}
                         {!bill.paidAt
                           ? ` · ${days < 0 ? `${Math.abs(days)} days late` : days === 0 ? "due today" : `in ${days} days`}`
                           : ` · paid ${formatDate(bill.paidAt)}`}
                       </p>
                     </div>
-                    <div className="fin-shrink-0 fin-text-right">
-                      <Money value={bill.amount} className="fin-block fin-text-11px fin-font-extrabold fin-text-ink" />
-                      <p className="fin-text-8px fin-text-muted">{accountName(bill.accountId)}</p>
+                    <div className="bill-row-amount">
+                      <Money value={bill.amount} className="bill-row-money" />
+                      <p className="bill-row-account">{accountName(bill.accountId)}</p>
                     </div>
-                    <div className="fin-flex fin-shrink-0 fin-items-center fin-gap-1">
+                    <div className="bill-row-actions">
                       {bill.paidAt ? (
-                        <Button variant="soft" size="sm" onClick={() => setConfirm({ bill, action: "unpay" })} className="fin-gap-1">
-                          <Undo2 className="fin-h-3 fin-w-3" /> Undo
+                        <Button variant="soft" size="sm" onClick={() => setConfirm({ bill, action: "unpay" })} className="btn-gap-xs">
+                          <Undo2 className="icon-xs" /> Undo
                         </Button>
                       ) : (
                         <Button size="sm" onClick={() => setConfirm({ bill, action: "pay" })}>
@@ -259,17 +259,17 @@ export function BillsPage() {
                         }}
                         aria-label={bill.reminders ? "Turn reminder off" : "Turn reminder on"}
                         className={cn(
-                          "fin-rounded-full fin-p-1-5 fin-transition fin-hover-bg-ink-5",
-                          bill.reminders ? "fin-text-accent-strong fin-dark-text-accent" : "fin-text-muted",
+                          "bill-reminder-toggle",
+                          bill.reminders && "is-on",
                         )}
                       >
-                        {bill.reminders ? <Bell className="fin-h-3-5 fin-w-3-5" /> : <BellOff className="fin-h-3-5 fin-w-3-5" />}
+                        {bill.reminders ? <Bell className="icon-sm" /> : <BellOff className="icon-sm" />}
                       </button>
                       <Dropdown
                         label={`Actions for ${bill.name}`}
-                        trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
-                        triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
-                        contentClassName="fin-w-48"
+                        trigger={<MoreHorizontal className="icon-sm" />}
+                        triggerClassName="widget-menu-trigger widget-menu-trigger-sm"
+                        contentClassName="dropdown-panel-medium"
                       >
                         <DropdownItem
                           icon={Pencil}
@@ -308,34 +308,34 @@ export function BillsPage() {
           )}
         </SectionCard>
 
-        <div className="fin-space-y-4 fin-xl-col-span-4">
+        <div className="bills-side">
           <SectionCard
             title="Due-date calendar"
             subtitle={format(calendarMonth, "MMMM yyyy")}
             action={
-              <div className="fin-flex fin-items-center fin-gap-0-5">
+              <div className="calendar-nav">
                 <button
                   type="button"
                   onClick={() => setCalendarMonth((month) => subMonths(month, 1))}
                   aria-label="Previous month"
-                  className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+                  className="calendar-nav-button"
                 >
-                  <ChevronLeft className="fin-h-3-5 fin-w-3-5" />
+                  <ChevronLeft className="icon-sm" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setCalendarMonth((month) => addMonths(month, 1))}
                   aria-label="Next month"
-                  className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+                  className="calendar-nav-button"
                 >
-                  <ChevronRight className="fin-h-3-5 fin-w-3-5" />
+                  <ChevronRight className="icon-sm" />
                 </button>
               </div>
             }
           >
-            <div className="fin-grid fin-grid-cols-7 fin-gap-1 fin-text-center">
+            <div className="bill-calendar">
               {Array.from({ length: 7 }, (_, index) => (
-                <span key={index} className="fin-pb-1 fin-text-8px fin-font-bold fin-uppercase fin-text-muted">
+                <span key={index} className="bill-calendar-weekday">
                   {format(days[index], "EEEEE")}
                 </span>
               ))}
@@ -349,30 +349,29 @@ export function BillsPage() {
                     type="button"
                     onClick={() => setSelectedDay(day)}
                     className={cn(
-                      "fin-relative fin-flex fin-h-8 fin-flex-col fin-items-center fin-justify-center fin-rounded-xl fin-text-10px fin-font-semibold fin-transition",
-                      !isSameMonth(day, calendarMonth) && "fin-text-muted",
-                      isSameMonth(day, calendarMonth) && !selected && "fin-text-ink-75 fin-hover-bg-ink-5",
-                      today && !selected && "fin-ring-1 fin-ring-inset fin-ring-accent-strong-50",
-                      selected && "fin-bg-ink fin-text-bg",
+                      "bill-calendar-day",
+                      !isSameMonth(day, calendarMonth) && "is-outside",
+                      today && !selected && "is-today",
+                      selected && "is-selected",
                     )}
                     aria-label={format(day, "MMMM d, yyyy")}
                     aria-pressed={selected}
                   >
                     {format(day, "d")}
                     {dayBills.length > 0 ? (
-                      <span className="fin-absolute fin-bottom-1 fin-flex fin-gap-0-5">
+                      <span className="bill-calendar-dots">
                         {dayBills.slice(0, 3).map((bill) => (
                           <span
                             key={bill.id}
                             className={cn(
-                              "fin-h-1 fin-w-1 fin-rounded-full",
+                              "bill-calendar-dot",
                               selected
-                                ? "fin-bg-bg-70"
+                                ? "bill-calendar-dot-selected"
                                 : bill.paidAt
-                                  ? "fin-bg-positive"
+                                  ? "bill-calendar-dot-paid"
                                   : billStatus(bill) === "overdue"
-                                    ? "fin-bg-negative"
-                                    : "fin-bg-accent-strong",
+                                    ? "bill-calendar-dot-overdue"
+                                    : "bill-calendar-dot-accent",
                             )}
                           />
                         ))}
@@ -383,18 +382,18 @@ export function BillsPage() {
               })}
             </div>
 
-            <div className="fin-mt-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
-              <p className="fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-08em fin-text-muted">
-                <CalendarDays className="fin-h-3 fin-w-3" /> {format(selectedDay, "EEEE, MMM d")}
+            <div className="bill-day-panel">
+              <p className="bill-day-title">
+                <CalendarDays className="icon-xs" /> {format(selectedDay, "EEEE, MMM d")}
               </p>
               {selectedBills.length === 0 ? (
-                <p className="fin-mt-2 fin-text-10px fin-text-muted">No bills due on this day.</p>
+                <p className="bill-day-empty">No bills due on this day.</p>
               ) : (
-                <div className="fin-mt-2 fin-space-y-1-5">
+                <div className="bill-day-list">
                   {selectedBills.map((bill) => (
-                    <div key={bill.id} className="fin-flex fin-items-center fin-justify-between fin-gap-2">
-                      <span className="fin-min-w-0 fin-truncate fin-text-10px fin-font-semibold fin-text-ink">{bill.name}</span>
-                      <Money value={bill.amount} className="fin-shrink-0 fin-text-9px fin-font-bold fin-text-muted" />
+                    <div key={bill.id} className="bill-day-row">
+                      <span className="bill-day-name">{bill.name}</span>
+                      <Money value={bill.amount} className="bill-day-amount" />
                     </div>
                   ))}
                 </div>
@@ -406,7 +405,7 @@ export function BillsPage() {
             {bills.filter((bill) => bill.reminders && !bill.paidAt).length === 0 ? (
               <EmptyState icon={Bell} title="No reminders set" description="Turn on a reminder from any bill." compact />
             ) : (
-              <div className="fin-space-y-1">
+              <div className="bill-reminders-list">
                 {bills
                   .filter((bill) => bill.reminders && !bill.paidAt)
                   .slice(0, 5)
@@ -418,11 +417,11 @@ export function BillsPage() {
                         setSelectedDay(parseISO(bill.dueDate));
                         setCalendarMonth(startOfMonth(parseISO(bill.dueDate)));
                       }}
-                      className="fin-flex fin-w-full fin-items-center fin-gap-2 fin-rounded-xl fin-px-1-5 fin-py-2 fin-text-left fin-transition fin-hover-bg-ink-0-03"
+                      className="bill-reminder-row"
                     >
-                      <Bell className="fin-h-3 fin-w-3 fin-shrink-0 fin-text-accent-strong fin-dark-text-accent" />
-                      <span className="fin-min-w-0 fin-flex-1 fin-truncate fin-text-10px fin-font-semibold fin-text-ink">{bill.name}</span>
-                      <span className="fin-shrink-0 fin-text-8px fin-text-muted">{formatDate(bill.dueDate)}</span>
+                      <Bell className="bill-reminder-icon" />
+                      <span className="bill-reminder-name">{bill.name}</span>
+                      <span className="bill-reminder-date">{formatDate(bill.dueDate)}</span>
                     </button>
                   ))}
               </div>
@@ -430,7 +429,7 @@ export function BillsPage() {
             <button
               type="button"
               onClick={() => router.push("/settings/notifications")}
-              className="fin-mt-3 fin-flex fin-w-full fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-03 fin-py-2 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-hover-bg-ink-0-06 fin-hover-text-ink"
+              className="bill-settings-link"
             >
               Notification settings
             </button>

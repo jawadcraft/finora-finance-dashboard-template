@@ -98,7 +98,7 @@ const ARTICLES: Article[] = [
     id: "a9",
     title: "Can I switch currency and theme?",
     category: "Getting started",
-    body: "Yes. Preferences lets you switch light, dark or system theme, change the fin-display currency, choose a date format, hide balances and reduce motion. Settings apply instantly.",
+    body: "Yes. Preferences lets you switch light, dark or system theme, change the display currency, choose a date format, hide balances and reduce motion. Settings apply instantly.",
     tags: ["currency", "theme", "dark mode", "preferences"],
   },
   {
@@ -162,38 +162,33 @@ export function HelpPage() {
         breadcrumbs={[{ label: "Help & support" }]}
       />
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
-        <div className="fin-space-y-4 fin-xl-col-span-7">
+      <div className="settings-grid">
+        <div className="help-main">
           <SectionCard title="Knowledge base" subtitle={`${ARTICLES.length} articles`}>
-            <div className="fin-relative">
-              <Search className="fin-pointer-events-none fin-absolute fin-left-3-5 fin-top-1-2 fin-h-4 fin-w-4 fin-neg-translate-y-1-2 fin-text-muted" />
+            <div className="help-search">
+              <Search className="help-search-icon" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search help articles…"
-                className="fin-pl-10"
+                className="help-search-input"
                 aria-label="Search help articles"
               />
             </div>
-            <div className="fin-mt-3 fin-flex fin-flex-wrap fin-gap-1-5">
+            <div className="help-categories">
               {CATEGORIES.map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setCategory(item)}
-                  className={cn(
-                    "fin-rounded-full fin-px-2-5 fin-py-1 fin-text-9px fin-font-bold fin-transition",
-                    category === item
-                      ? "fin-bg-ink fin-text-bg"
-                      : "fin-bg-ink-0-04 fin-text-muted fin-hover-text-ink",
-                  )}
+                  className={cn("help-category", category === item && "is-active")}
                 >
                   {item}
                 </button>
               ))}
             </div>
 
-            <div className="fin-mt-4">
+            <div className="help-articles">
               {filtered.length === 0 ? (
                 <EmptyState
                   icon={BookOpen}
@@ -208,51 +203,51 @@ export function HelpPage() {
                 />
               ) : (
                 filtered.map((article) => (
-                  <details key={article.id} className="fin-group fin-border-b fin-border-ink-0-06 fin-py-1 fin-last-border-0">
-                    <summary className="fin-flex fin-cursor-pointer fin-list-none fin-items-center fin-gap-2 fin-rounded-xl fin-px-1 fin-py-2-5 fin-marker-content-none">
-                      <span className="fin-flex fin-h-7 fin-w-7 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-lg fin-bg-accent-15 fin-text-accent-strong fin-dark-text-accent">
-                        <BookOpen className="fin-h-3 fin-w-3" />
+                  <details key={article.id} className="group faq-item">
+                    <summary className="faq-summary">
+                      <span className="faq-icon">
+                        <BookOpen className="icon-xs" />
                       </span>
-                      <span className="fin-min-w-0 fin-flex-1">
-                        <span className="fin-block fin-text-11px fin-font-bold fin-text-ink">{article.title}</span>
-                        <span className="fin-block fin-text-8px fin-text-muted">{article.category}</span>
+                      <span className="faq-copy">
+                        <span className="faq-title">{article.title}</span>
+                        <span className="faq-category">{article.category}</span>
                       </span>
-                      <ChevronDown className="fin-h-3-5 fin-w-3-5 fin-shrink-0 fin-text-muted fin-transition fin-group-open-rotate-180" />
+                      <ChevronDown className="faq-chevron" />
                     </summary>
-                    <p className="fin-px-1 fin-pb-3 fin-pl-10 fin-text-10px fin-leading-5 fin-text-muted">{article.body}</p>
+                    <p className="faq-body">{article.body}</p>
                   </details>
                 ))
               )}
             </div>
           </SectionCard>
 
-          <div className="fin-rounded-card fin-bg-dark fin-p-6 fin-text-white fin-shadow-card">
-            <div className="fin-flex fin-items-start fin-justify-between fin-gap-4">
+          <div className="help-support-card">
+            <div className="help-support-head">
               <div>
-                <span className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-full fin-bg-white-10">
-                  <LifeBuoy className="fin-h-4 fin-w-4 fin-text-accent" />
+                <span className="help-support-icon">
+                  <LifeBuoy className="icon-md help-support-icon-glyph" />
                 </span>
-                <h2 className="fin-mt-4 fin-text-lg fin-font-extrabold fin-tracking-tight">Still stuck?</h2>
-                <p className="fin-mt-1 fin-max-w-md fin-text-10px fin-leading-5 fin-text-white-55">
+                <h2 className="help-support-title">Still stuck?</h2>
+                <p className="help-support-text">
                   Send a message with the form, or reach the demo support inbox. We usually reply
                   within one business day in a real deployment.
                 </p>
               </div>
-              <Sparkles className="fin-h-5 fin-w-5 fin-shrink-0 fin-text-accent" />
+              <Sparkles className="help-support-spark" />
             </div>
             <a
               href="mailto:support@finora.demo"
-              className="fin-mt-4 fin-inline-flex fin-h-9 fin-items-center fin-gap-1-5 fin-rounded-full fin-bg-white fin-px-3-5 fin-text-11px fin-font-bold fin-text-14201a fin-transition fin-hover-bg-white-90"
+              className="help-mail-link"
             >
-              <Mail className="fin-h-3-5 fin-w-3-5" /> support@finora.demo
+              <Mail className="icon-sm" /> support@finora.demo
             </a>
           </div>
         </div>
 
-        <div className="fin-space-y-4 fin-xl-col-span-5">
+        <div className="help-side">
           <SectionCard title="Contact support" subtitle="Tell us what's happening">
-            <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-3">
-              <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="stack-sm">
+              <div className="form-grid-2-responsive">
                 <Field label="Name" error={form.formState.errors.name?.message}>
                   <Input placeholder="Your name" {...form.register("name")} />
                 </Field>
@@ -273,46 +268,46 @@ export function HelpPage() {
               <Field label="Message" error={form.formState.errors.message?.message}>
                 <Textarea rows={5} placeholder="Include what you expected and what happened…" {...form.register("message")} />
               </Field>
-              <Button type="submit" size="sm" className="fin-w-full fin-gap-1-5">
-                <Send className="fin-h-3-5 fin-w-3-5" /> Send message
+              <Button type="submit" size="sm" className="btn-block btn-tight">
+                <Send className="icon-sm" /> Send message
               </Button>
-              <p className="fin-text-center fin-text-8px fin-text-muted">
+              <p className="help-form-note">
                 Demo form · nothing is emailed from this workspace.
               </p>
             </form>
           </SectionCard>
 
           <SectionCard title="Jump to a feature" subtitle="Common places to explore">
-            <div className="fin-space-y-1">
+            <div className="help-shortcuts">
               {QUICK_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03"
+                  className="group list-row"
                 >
-                  <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-04 fin-text-muted">
-                    <link.icon className="fin-h-3-5 fin-w-3-5" />
+                  <span className="help-shortcut-icon">
+                    <link.icon className="icon-sm" />
                   </span>
-                  <span className="fin-flex-1 fin-text-10px fin-font-bold fin-text-ink">{link.label}</span>
-                  <ArrowUpRight className="fin-h-3 fin-w-3 fin-text-muted-40 fin-transition fin-group-hover-text-muted" />
+                  <span className="help-shortcut-label">{link.label}</span>
+                  <ArrowUpRight className="help-shortcut-arrow" />
                 </Link>
               ))}
             </div>
           </SectionCard>
 
           <SectionCard title="Privacy & data" subtitle="What this demo does">
-            <div className="fin-flex fin-items-start fin-gap-2-5 fin-rounded-2xl fin-bg-positive-10 fin-p-3">
-              <ShieldCheck className="fin-mt-0-5 fin-h-4 fin-w-4 fin-shrink-0 fin-text-positive" />
-              <p className="fin-text-9px fin-leading-4 fin-text-muted">
+            <div className="help-privacy-note">
+              <ShieldCheck className="help-privacy-icon" />
+              <p className="help-privacy-text">
                 Finora runs in your browser. Your finance data stays in localStorage, with no bank
                 connection or server account. Export or reset it from Preferences.
               </p>
             </div>
             <Link
               href="/preferences"
-              className="fin-mt-2 fin-flex fin-items-center fin-justify-center fin-gap-1 fin-rounded-xl fin-bg-ink-0-03 fin-py-2 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
+              className="help-prefs-link"
             >
-              <MessageSquare className="fin-h-3 fin-w-3" /> Open data preferences
+              <MessageSquare className="icon-xs" /> Open data preferences
             </Link>
           </SectionCard>
         </div>

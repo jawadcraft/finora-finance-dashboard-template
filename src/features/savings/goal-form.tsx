@@ -93,11 +93,11 @@ export function GoalForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-stack">
       <Field label="Goal name" error={form.formState.errors.name?.message}>
         <Input placeholder="e.g. Japan trip" {...form.register("name")} />
       </Field>
-      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
+      <div className="form-grid-2">
         <Field label="Target amount" error={form.formState.errors.target?.message}>
           <Input type="number" min="0" step="0.01" placeholder="0.00" {...form.register("target")} />
         </Field>
@@ -107,7 +107,7 @@ export function GoalForm({
       </div>
 
       <Field label="Icon">
-        <div className="fin-flex fin-flex-wrap fin-gap-2">
+        <div className="icon-picker">
           {ICONS.map((option) => (
             <button
               key={option.value}
@@ -115,21 +115,16 @@ export function GoalForm({
               onClick={() => form.setValue("icon", option.value)}
               aria-label={option.label}
               aria-pressed={icon === option.value}
-              className={cn(
-                "fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-border fin-transition",
-                icon === option.value
-                  ? "fin-border-ink fin-bg-ink fin-text-bg"
-                  : "fin-border-ink-10 fin-bg-ink-0-03 fin-text-muted fin-hover-text-ink",
-              )}
+              className={cn("icon-choice", icon === option.value && "is-selected")}
             >
-              <option.icon className="fin-h-4 fin-w-4" />
+              <option.icon className="icon-md" />
             </button>
           ))}
         </div>
       </Field>
 
       <Field label="Color">
-        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
+        <div className="color-swatches">
           {COLORS.map((swatch) => (
             <button
               key={swatch}
@@ -137,17 +132,14 @@ export function GoalForm({
               onClick={() => form.setValue("color", swatch)}
               aria-label={`Use color ${swatch}`}
               aria-pressed={color === swatch}
-              className={cn(
-                "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
-                color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
-              )}
+              className={cn("color-swatch", color === swatch && "is-selected")}
               style={{ backgroundColor: swatch }}
             />
           ))}
         </div>
       </Field>
 
-      <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
+      <div className="form-toggle-note">
         <Switch
           checked={emergency}
           onCheckedChange={(checked) => form.setValue("emergencyFund", checked)}
@@ -156,12 +148,12 @@ export function GoalForm({
         />
       </div>
 
-      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
+      <div className="form-actions">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="fin-h-3-5 fin-w-3-5" /> {goal ? "Save changes" : "Create goal"}
+          <Save className="icon-sm" /> {goal ? "Save changes" : "Create goal"}
         </Button>
       </div>
     </form>

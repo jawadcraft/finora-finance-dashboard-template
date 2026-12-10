@@ -41,9 +41,9 @@ import { ASSET_LABELS } from "./constants";
 
 function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="fin-flex fin-items-center fin-justify-between fin-gap-3 fin-border-b fin-border-ink-0-06 fin-py-2-5 fin-last-border-0">
-      <span className="fin-text-10px fin-font-semibold fin-uppercase fin-tracking-0-08em fin-text-muted">{label}</span>
-      <span className="fin-text-right fin-text-11px fin-font-semibold fin-text-ink">{children}</span>
+    <div className="detail-row detail-row-inline">
+      <span className="detail-row-label">{label}</span>
+      <span className="detail-row-value">{children}</span>
     </div>
   );
 }
@@ -71,7 +71,7 @@ export function InvestmentDetailPage({ holdingId }: { holdingId: string }) {
               Back to investments
             </Button>
           }
-          className="fin-bg-surface"
+          className="empty-state-card"
         />
       </div>
     );
@@ -100,17 +100,17 @@ export function InvestmentDetailPage({ holdingId }: { holdingId: string }) {
         breadcrumbs={[{ label: "Investments", href: "/investments" }, { label: holding.symbol }]}
         actions={
           <>
-            <Button variant="soft" size="md" onClick={() => setEditOpen(true)} className="fin-gap-1-5">
-              <Pencil className="fin-h-4 fin-w-4" /> Edit holding
+            <Button variant="soft" size="md" onClick={() => setEditOpen(true)} className="btn-tight">
+              <Pencil className="icon-md" /> Edit holding
             </Button>
-            <Button variant="outline" size="md" onClick={() => setDeleteOpen(true)} className="fin-gap-1-5 fin-text-negative fin-hover-border-negative-30 fin-hover-bg-negative-5">
-              <Trash2 className="fin-h-4 fin-w-4" /> Remove
+            <Button variant="outline" size="md" onClick={() => setDeleteOpen(true)} className="btn-danger-ghost">
+              <Trash2 className="icon-md" /> Remove
             </Button>
           </>
         }
       />
 
-      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+      <div className="stat-grid">
         <StatCard label="Market value" value={<Money value={value} />} hint={`${holding.shares} shares`} icon={Wallet} />
         <StatCard
           label="Unrealized P/L"
@@ -129,14 +129,14 @@ export function InvestmentDetailPage({ holdingId }: { holdingId: string }) {
         />
       </div>
 
-      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+      <div className="content-grid">
         <SectionCard
-          className="fin-xl-col-span-8"
+          className="investments-performance-card"
           title="Price history"
           subtitle="Illustrative sample path between cost and current price"
           action={<Badge variant={positive ? "positive" : "negative"}>{ASSET_LABELS[holding.assetType] ?? holding.assetType}</Badge>}
         >
-          <div className="fin-h-280px">
+          <div className="asset-chart">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={history} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -162,12 +162,12 @@ export function InvestmentDetailPage({ holdingId }: { holdingId: string }) {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <p className="fin-mt-2 fin-text-9px fin-text-muted">
+          <p className="chart-note">
             Dashed line marks your average cost. History is generated for the demo; no live market feed is connected.
           </p>
         </SectionCard>
 
-        <SectionCard className="fin-xl-col-span-4" title="Position details" subtitle="Everything recorded for this holding">
+        <SectionCard className="investments-position-card" title="Position details" subtitle="Everything recorded for this holding">
           <div>
             <DetailRow label="Ticker">{holding.symbol}</DetailRow>
             <DetailRow label="Asset type">{ASSET_LABELS[holding.assetType] ?? holding.assetType}</DetailRow>
@@ -178,7 +178,7 @@ export function InvestmentDetailPage({ holdingId }: { holdingId: string }) {
             <DetailRow label="Market value"><Money value={value} /></DetailRow>
             <DetailRow label="Updated">{formatDate(holding.updatedAt)}</DetailRow>
           </div>
-          <div className="fin-mt-4 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3 fin-text-10px fin-leading-5 fin-text-muted">
+          <div className="panel-note">
             This is a manually tracked demo position. Finora does not connect to a brokerage or
             fetch live quotes. Edit the holding to update its sample price.
           </div>

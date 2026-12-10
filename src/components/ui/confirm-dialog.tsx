@@ -50,7 +50,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-4 fin-text-xs fin-leading-5 fin-text-muted">
+      <div className="confirm-note">
         This action is applied to your locally stored demo data. You can reset the demo workspace
         from Preferences if you need to start over.
       </div>
