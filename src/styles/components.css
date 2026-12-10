@@ -14515,3 +14515,19 @@ textarea::placeholder {
   --fin-text-opacity:1;
   color:rgb(var(--muted)/var(--fin-text-opacity,1));
 }
+
+/* Switch thumb: center vertically in both states */
+.switch {
+  padding: 0;
+  border: 0;
+  line-height: 0;
+}
+.switch-thumb {
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+}
+.switch[aria-checked="true"] .switch-thumb {
+  left: calc(100% - 20px);
+  transform: translateY(-50%);
+}
