@@ -4,6 +4,12 @@
    component classes rather than utility classes.
    ========================================================================== */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --sheet-radius: 26px;
   --sheet-width: 420px;
