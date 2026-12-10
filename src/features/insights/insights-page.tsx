@@ -213,117 +213,117 @@ export function InsightsPage() {
         actions={
           <Link
             href="/analytics"
-            className="inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-bold text-bg transition hover:opacity-90"
+            className="fin-inline-flex fin-h-11 fin-items-center fin-gap-1-5 fin-rounded-full fin-bg-ink fin-px-4 fin-text-sm fin-font-bold fin-text-bg fin-transition fin-hover-opacity-90"
           >
-            Full analytics <ArrowUpRight className="h-4 w-4" />
+            Full analytics <ArrowUpRight className="fin-h-4 fin-w-4" />
           </Link>
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
         <SectionCard
-          className="xl:col-span-8"
+          className="fin-xl-col-span-8"
           title="Financial health"
           subtitle="A transparent score you can trace back to your data"
           action={<Badge variant={healthVariant}>{healthLabel}</Badge>}
         >
-          <div className="flex flex-col items-center gap-5 sm:flex-row">
-            <div className="w-full max-w-[210px] shrink-0">
+          <div className="fin-flex fin-flex-col fin-items-center fin-gap-5 fin-sm-flex-row">
+            <div className="fin-w-full fin-max-w-210px fin-shrink-0">
               <Gauge value={healthScore} label="health score" caption={`${healthScore} out of 100`} size={210} />
             </div>
-            <div className="w-full flex-1 space-y-3.5">
+            <div className="fin-w-full fin-flex-1 fin-space-y-3-5">
               {components.map((component) => (
                 <div key={component.label}>
-                  <div className="mb-1 flex items-center justify-between gap-2 text-[10px]">
-                    <span className="font-semibold text-ink">
+                  <div className="fin-mb-1 fin-flex fin-items-center fin-justify-between fin-gap-2 fin-text-10px">
+                    <span className="fin-font-semibold fin-text-ink">
                       {component.label}
-                      <span className="ml-1.5 text-[8px] font-medium text-muted">· weight {component.weight}</span>
+                      <span className="fin-ml-1-5 fin-text-8px fin-font-medium fin-text-muted">· weight {component.weight}</span>
                     </span>
-                    <span className="font-extrabold text-ink">{component.value.toFixed(0)}%</span>
+                    <span className="fin-font-extrabold fin-text-ink">{component.value.toFixed(0)}%</span>
                   </div>
                   <Progress value={component.value} color={component.color} thickness="sm" label={`${component.label} score`} />
-                  <p className="mt-1 text-[9px] text-muted">{component.raw}</p>
+                  <p className="fin-mt-1 fin-text-9px fin-text-muted">{component.raw}</p>
                 </div>
               ))}
             </div>
           </div>
-          <p className="mt-4 rounded-2xl bg-ink/[0.03] px-3 py-2.5 text-[9px] leading-4 text-muted">
+          <p className="fin-mt-4 fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5 fin-text-9px fin-leading-4 fin-text-muted">
             This score is a simple weighted summary of your savings rate, budget adherence,
             emergency runway and goal progress. It is not financial advice.
           </p>
         </SectionCard>
 
-        <div className="h-full rounded-card bg-dark p-6 text-white shadow-card xl:col-span-4">
-          <div className="flex items-center justify-between">
-            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/40">
+        <div className="fin-h-full fin-rounded-card fin-bg-dark fin-p-6 fin-text-white fin-shadow-card fin-xl-col-span-4">
+          <div className="fin-flex fin-items-center fin-justify-between">
+            <p className="fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-2em fin-text-white-40">
               Financial snapshot
             </p>
-            <Sparkles className="h-4 w-4 text-accent" />
+            <Sparkles className="fin-h-4 fin-w-4 fin-text-accent" />
           </div>
-          <p className="mt-6 text-[10px] font-medium text-white/50">Estimated net worth</p>
-          <p className="mt-1 text-[32px] font-extrabold leading-none tracking-tightest">
+          <p className="fin-mt-6 fin-text-10px fin-font-medium fin-text-white-50">Estimated net worth</p>
+          <p className="fin-mt-1 fin-text-32px fin-font-extrabold fin-leading-none fin-tracking-tightest">
             <Money value={net} />
           </p>
-          <div className="mt-6 space-y-3">
+          <div className="fin-mt-6 fin-space-y-3">
             {[
               { label: "Cash accounts", value: cash },
               { label: "Sample portfolio", value: portfolio },
               { label: "Goals saved", value: totalGoalSaved },
             ].map((row) => (
-              <div key={row.label} className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 last:border-0">
-                <span className="text-[10px] text-white/50">{row.label}</span>
-                <Money value={row.value} className="text-[11px] font-bold" />
+              <div key={row.label} className="fin-flex fin-items-center fin-justify-between fin-border-b fin-border-white-0-08 fin-pb-2-5 fin-last-border-0">
+                <span className="fin-text-10px fin-text-white-50">{row.label}</span>
+                <Money value={row.value} className="fin-text-11px fin-font-bold" />
               </div>
             ))}
           </div>
-          <div className="mt-6 rounded-2xl bg-white/[0.06] p-3">
-            <p className="flex items-center gap-1.5 text-[9px] font-bold text-white/50">
-              <Wallet className="h-3 w-3" /> Monthly income
+          <div className="fin-mt-6 fin-rounded-2xl fin-bg-white-0-06 fin-p-3">
+            <p className="fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-font-bold fin-text-white-50">
+              <Wallet className="fin-h-3 fin-w-3" /> Monthly income
             </p>
-            <Money value={income} className="mt-1 block text-lg font-extrabold" />
-            <p className="mt-0.5 text-[9px] text-white/40">
+            <Money value={income} className="fin-mt-1 fin-block fin-text-lg fin-font-extrabold" />
+            <p className="fin-mt-0-5 fin-text-9px fin-text-white-40">
               {DEMO_NOW.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mb-3 mt-6 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-extrabold text-ink">What stands out</h2>
-        <span className="text-[10px] text-muted">Generated from local data</span>
+      <div className="fin-mb-3 fin-mt-6 fin-flex fin-items-center fin-justify-between fin-gap-2">
+        <h2 className="fin-text-sm fin-font-extrabold fin-text-ink">What stands out</h2>
+        <span className="fin-text-10px fin-text-muted">Generated from local data</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-grid fin-grid-cols-1 fin-gap-3 fin-md-grid-cols-2 fin-xl-grid-cols-4">
         {insights.map((insight) => (
           <Link
             key={insight.id}
             href={insight.href}
-            className="group flex flex-col rounded-card border border-ink/[0.07] bg-surface p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-float"
+            className="fin-group fin-flex fin-flex-col fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-5 fin-shadow-card fin-transition fin-hover-translate-y-0-5 fin-hover-shadow-float"
           >
-            <div className="flex items-start justify-between">
+            <div className="fin-flex fin-items-start fin-justify-between">
               <span
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-[#14201A]"
+                className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
                 style={{ backgroundColor: insight.color }}
               >
-                <insight.icon className="h-4 w-4" />
+                <insight.icon className="fin-h-4 fin-w-4" />
               </span>
-              <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-muted">
+              <span className="fin-text-8px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-muted">
                 {insight.eyebrow}
               </span>
             </div>
-            <p className="mt-4 text-[11px] font-bold text-ink">{insight.title}</p>
-            <p className="mt-1 text-lg font-extrabold tracking-tight text-ink">{insight.metric}</p>
-            <p className="mt-1.5 flex-1 text-[9px] leading-4 text-muted">{insight.description}</p>
-            <span className="mt-3 flex items-center gap-1 text-[9px] font-bold text-accent-strong dark:text-accent">
+            <p className="fin-mt-4 fin-text-11px fin-font-bold fin-text-ink">{insight.title}</p>
+            <p className="fin-mt-1 fin-text-lg fin-font-extrabold fin-tracking-tight fin-text-ink">{insight.metric}</p>
+            <p className="fin-mt-1-5 fin-flex-1 fin-text-9px fin-leading-4 fin-text-muted">{insight.description}</p>
+            <span className="fin-mt-3 fin-flex fin-items-center fin-gap-1 fin-text-9px fin-font-bold fin-text-accent-strong fin-dark-text-accent">
               {insight.cta}
-              <ArrowUpRight className="h-3 w-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="fin-h-3 fin-w-3 fin-transition fin-group-hover-translate-x-0-5 fin-group-hover-translate-y-0-5" />
             </span>
           </Link>
         ))}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-accent/10 px-4 py-3 text-[10px] text-muted">
-        <Target className="h-3.5 w-3.5 text-accent-strong dark:text-accent" />
+      <div className="fin-mt-4 fin-flex fin-flex-wrap fin-items-center fin-gap-2 fin-rounded-2xl fin-bg-accent-10 fin-px-4 fin-py-3 fin-text-10px fin-text-muted">
+        <Target className="fin-h-3-5 fin-w-3-5 fin-text-accent-strong fin-dark-text-accent" />
         Insights are computed from your local demo data. No AI service, bank connection or live market
         feed is involved.
       </div>

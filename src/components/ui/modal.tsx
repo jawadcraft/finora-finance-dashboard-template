@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
 
 const SIZES = {
-  sm: "sm:max-w-md",
-  md: "sm:max-w-lg",
-  lg: "sm:max-w-2xl",
-  xl: "sm:max-w-4xl",
+  sm: "fin-sm-max-w-md",
+  md: "fin-sm-max-w-lg",
+  lg: "fin-sm-max-w-2xl",
+  xl: "fin-sm-max-w-4xl",
 };
 
 export function Modal({
@@ -41,7 +41,7 @@ export function Modal({
   return (
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
+        <div className="fin-fixed fin-inset-0 fin-z-100 fin-flex fin-items-end fin-justify-center fin-sm-items-center fin-sm-p-6">
           <motion.div
             aria-hidden
             initial={{ opacity: 0 }}
@@ -49,7 +49,7 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="absolute inset-0 cursor-default bg-ink/40 backdrop-blur-[3px]"
+            className="fin-absolute fin-inset-0 fin-cursor-default fin-bg-ink-40 fin-backdrop-blur-3px"
           />
           <motion.div
             ref={trapRef}
@@ -63,21 +63,21 @@ export function Modal({
             exit={{ opacity: 0, y: 16, scale: 0.985 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-card bg-surface shadow-float sm:rounded-card",
+              "fin-relative fin-flex fin-max-h-92dvh fin-w-full fin-flex-col fin-overflow-hidden fin-rounded-t-card fin-bg-surface fin-shadow-float fin-sm-rounded-card",
               SIZES[size],
               className,
             )}
           >
             {title || !hideClose ? (
-              <div className="flex items-start justify-between gap-4 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
-                <div className="min-w-0">
+              <div className="fin-flex fin-items-start fin-justify-between fin-gap-4 fin-px-5 fin-pb-4 fin-pt-5 fin-sm-px-6 fin-sm-pt-6">
+                <div className="fin-min-w-0">
                   {title ? (
-                    <h2 id={titleId} className="text-lg font-extrabold tracking-tight text-ink">
+                    <h2 id={titleId} className="fin-text-lg fin-font-extrabold fin-tracking-tight fin-text-ink">
                       {title}
                     </h2>
                   ) : null}
                   {description ? (
-                    <p id={descriptionId} className="mt-1 text-xs leading-5 text-muted">
+                    <p id={descriptionId} className="fin-mt-1 fin-text-xs fin-leading-5 fin-text-muted">
                       {description}
                     </p>
                   ) : null}
@@ -87,16 +87,16 @@ export function Modal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="rounded-full p-2 text-muted transition hover:bg-ink/5 hover:text-ink"
+                    className="fin-rounded-full fin-p-2 fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="fin-h-4 fin-w-4" />
                   </button>
                 ) : null}
               </div>
             ) : null}
-            <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
+            <div className="fin-min-h-0 fin-flex-1 fin-overflow-y-auto fin-px-5 fin-pb-5 fin-sm-px-6 fin-sm-pb-6">{children}</div>
             {footer ? (
-              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-ink/[0.06] bg-surface px-5 py-4 sm:px-6">
+              <div className="fin-flex fin-flex-wrap fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-bg-surface fin-px-5 fin-py-4 fin-sm-px-6">
                 {footer}
               </div>
             ) : null}

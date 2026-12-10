@@ -61,9 +61,9 @@ import { AccountForm } from "./account-form";
 
 function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-ink/[0.06] py-2.5 last:border-0">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">{label}</span>
-      <span className="text-right text-[11px] font-semibold text-ink">{children}</span>
+    <div className="fin-flex fin-items-center fin-justify-between fin-gap-3 fin-border-b fin-border-ink-0-06 fin-py-2-5 fin-last-border-0">
+      <span className="fin-text-10px fin-font-semibold fin-uppercase fin-tracking-0-08em fin-text-muted">{label}</span>
+      <span className="fin-text-right fin-text-11px fin-font-semibold fin-text-ink">{children}</span>
     </div>
   );
 }
@@ -96,7 +96,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
               Back to accounts
             </Button>
           }
-          className="bg-surface"
+          className="fin-bg-surface"
         />
       </div>
     );
@@ -130,7 +130,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
       header: "Date",
       sortValue: (transaction) => new Date(transaction.date).getTime(),
       cell: (transaction) => (
-        <span className="whitespace-nowrap text-[10px] font-semibold text-muted">
+        <span className="fin-whitespace-nowrap fin-text-10px fin-font-semibold fin-text-muted">
           {formatDate(transaction.date)}
         </span>
       ),
@@ -140,11 +140,11 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
       header: "Transaction",
       sortValue: (transaction) => transaction.description.toLowerCase(),
       cell: (transaction) => (
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="fin-flex fin-min-w-0 fin-items-center fin-gap-2-5">
           <CategoryIcon category={transaction.category} size="sm" />
-          <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold text-ink">{transaction.description}</p>
-            <p className="truncate text-[9px] text-muted">{transaction.category}</p>
+          <div className="fin-min-w-0">
+            <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{transaction.description}</p>
+            <p className="fin-truncate fin-text-9px fin-text-muted">{transaction.category}</p>
           </div>
         </div>
       ),
@@ -158,8 +158,8 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
           {transaction.status}
         </Badge>
       ),
-      headerClassName: "hidden sm:table-cell",
-      className: "hidden sm:table-cell",
+      headerClassName: "fin-hidden fin-sm-table-cell",
+      className: "fin-hidden fin-sm-table-cell",
     },
     {
       id: "amount",
@@ -174,8 +174,8 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
             signed={amount > 0}
             className={
               amount > 0
-                ? "text-[11px] font-extrabold text-positive"
-                : "text-[11px] font-extrabold text-ink"
+                ? "fin-text-11px fin-font-extrabold fin-text-positive"
+                : "fin-text-11px fin-font-extrabold fin-text-ink"
             }
           />
         );
@@ -187,7 +187,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
     <div>
       <PageHeader
         title={
-          <span className="flex items-center gap-3">
+          <span className="fin-flex fin-items-center fin-gap-3">
             <AccountIcon type={account.type} color={account.color} size="md" />
             {account.name}
           </span>
@@ -200,18 +200,18 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
               variant="soft"
               size="md"
               onClick={() => router.push("/accounts/transfers")}
-              className="gap-1.5"
+              className="fin-gap-1-5"
             >
-              <ArrowLeftRight className="h-4 w-4" /> Transfer
+              <ArrowLeftRight className="fin-h-4 fin-w-4" /> Transfer
             </Button>
-            <Button size="md" onClick={() => setEditOpen(true)} className="gap-1.5">
-              <Pencil className="h-4 w-4" /> Edit account
+            <Button size="md" onClick={() => setEditOpen(true)} className="fin-gap-1-5">
+              <Pencil className="fin-h-4 fin-w-4" /> Edit account
             </Button>
             <Dropdown
               label="Account options"
-              trigger={<MoreHorizontal className="h-4 w-4" />}
-              triggerClassName="h-11 w-11 rounded-full border border-ink/15 text-muted hover:bg-ink/[0.03] hover:text-ink"
-              contentClassName="w-44"
+              trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
+              triggerClassName="fin-h-11 fin-w-11 fin-rounded-full fin-border fin-border-ink-15 fin-text-muted fin-hover-bg-ink-0-03 fin-hover-text-ink"
+              contentClassName="fin-w-44"
             >
               <DropdownItem icon={Pencil} onSelect={() => setEditOpen(true)}>
                 Edit account
@@ -228,16 +228,16 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
         }
       />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
         <StatCard label="Current balance" value={<Balance value={balance} />} hint="Opening balance + ledger" icon={Wallet} />
         <StatCard label="Money in" value={<Money value={inflow} />} hint="This month" icon={ArrowDownLeft} accent="rgb(var(--positive) / 0.2)" />
         <StatCard label="Money out" value={<Money value={outflow} />} hint="This month" icon={ArrowUpRight} accent="rgb(var(--sand))" />
         <StatCard label="Transactions" value={accountTxs.length} hint={`${monthTxs.length} this month`} icon={ArrowLeftRight} />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <SectionCard className="xl:col-span-2" title="Balance history" subtitle="Where this account has been over the last six months">
-          <div className="h-[240px]">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-3">
+        <SectionCard className="fin-xl-col-span-2" title="Balance history" subtitle="Where this account has been over the last six months">
+          <div className="fin-h-240px">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={series} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -277,7 +277,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
             </DetailRow>
             <DetailRow label="Created">{formatDate(account.createdAt)}</DetailRow>
           </div>
-          <div className="mt-4 rounded-2xl bg-ink/[0.03] p-3 text-[10px] leading-5 text-muted">
+          <div className="fin-mt-4 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3 fin-text-10px fin-leading-5 fin-text-muted">
             Balances are derived from this opening balance plus all transactions. Delete or edit a
             transaction and this account updates automatically.
           </div>
@@ -285,15 +285,15 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
       </div>
 
       <SectionCard
-        className="mt-4"
+        className="fin-mt-4"
         title="Account transactions"
         subtitle={`${accountTxs.length} movements in this account`}
         action={
           <Link
             href={`/transactions?q=${encodeURIComponent(account.name)}`}
-            className="flex items-center gap-1 text-[10px] font-bold text-muted transition hover:text-ink"
+            className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
           >
-            Open ledger <ArrowUpRight className="h-3 w-3" />
+            Open ledger <ArrowUpRight className="fin-h-3 fin-w-3" />
           </Link>
         }
       >
@@ -313,7 +313,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
               Add transaction
             </Button>
           }
-          className="border-0"
+          className="fin-border-0"
         />
       </SectionCard>
 

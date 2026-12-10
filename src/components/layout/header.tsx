@@ -45,7 +45,7 @@ export function Header() {
 
   return (
     <>
-      <header className="app-header no-print">
+      <header className="app-header fin-no-print">
         <div className="app-header-inner">
           <div className="app-header-left">
             <button
@@ -65,7 +65,7 @@ export function Header() {
             <div className="app-header-section" aria-label="Current section">
               <span className="app-header-section-rule" aria-hidden />
               <span className="app-header-section-label">Workspace</span>
-              <ChevronRight size={12} className="text-muted/50" aria-hidden />
+              <ChevronRight size={12} className="fin-text-muted-50" aria-hidden />
               <span className="app-header-section-name">{currentSection(pathname)}</span>
             </div>
 
@@ -110,7 +110,7 @@ export function Header() {
               type="button"
               onClick={() => setSheet("notifications")}
               aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
-              className="icon-button relative"
+              className="icon-button fin-relative"
             >
               <Bell size={16} />
               {unread > 0 ? <span className="icon-button-dot" /> : null}
@@ -119,7 +119,7 @@ export function Header() {
               type="button"
               onClick={() => setSheet("profile")}
               aria-label={`${initials(profile.name)} account menu`}
-              className="rounded-full ring-2 ring-surface"
+              className="fin-rounded-full fin-ring-2 fin-ring-surface"
             >
               <Avatar name={profile.name} color={profile.avatarColor} size="md" />
             </button>

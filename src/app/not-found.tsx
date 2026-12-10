@@ -4,45 +4,45 @@ import { Logo } from "@/components/layout/logo";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-bg px-4 py-16">
-      <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-accent/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-sand/40 blur-3xl" />
+    <div className="fin-relative fin-flex fin-min-h-dvh fin-items-center fin-justify-center fin-overflow-hidden fin-bg-bg fin-px-4 fin-py-16">
+      <div className="fin-pointer-events-none fin-absolute fin-neg-left-24 fin-top-10 fin-h-64 fin-w-64 fin-rounded-full fin-bg-accent-30 fin-blur-3xl" />
+      <div className="fin-pointer-events-none fin-absolute fin-neg-right-20 fin-bottom-0 fin-h-72 fin-w-72 fin-rounded-full fin-bg-sand-40 fin-blur-3xl" />
 
-      <div className="relative w-full max-w-lg rounded-card border border-ink/[0.07] bg-surface p-7 text-center shadow-card sm:p-10">
-        <Logo tone="dark" className="mx-auto" />
-        <p className="eyebrow mt-6">Error 404</p>
-        <p className="mt-2 text-[76px] font-extrabold leading-none tracking-tightest text-accent-strong dark:text-accent sm:text-[92px]">
+      <div className="fin-relative fin-w-full fin-max-w-lg fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-7 fin-text-center fin-shadow-card fin-sm-p-10">
+        <Logo tone="dark" className="fin-mx-auto" />
+        <p className="fin-eyebrow fin-mt-6">Error 404</p>
+        <p className="fin-mt-2 fin-text-76px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-accent-strong fin-dark-text-accent fin-sm-text-92px">
           404
         </p>
-        <h1 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+        <h1 className="fin-mt-2 fin-font-display fin-text-xl fin-font-semibold fin-tracking-0-02em fin-text-ink">
           This page slipped off the ledger
         </h1>
-        <p className="mx-auto mt-2 max-w-sm text-xs leading-5 text-muted">
+        <p className="fin-mx-auto fin-mt-2 fin-max-w-sm fin-text-xs fin-leading-5 fin-text-muted">
           The page you were looking for doesn&apos;t exist, moved, or was never recorded. Your data
           is untouched.
         </p>
 
-        <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
+        <div className="fin-mt-6 fin-flex fin-flex-col fin-justify-center fin-gap-2 fin-sm-flex-row">
           <Link
             href="/"
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-ink px-4 text-xs font-bold text-bg transition hover:opacity-90"
+            className="fin-inline-flex fin-h-10 fin-items-center fin-justify-center fin-gap-1-5 fin-rounded-full fin-bg-ink fin-px-4 fin-text-xs fin-font-bold fin-text-bg fin-transition fin-hover-opacity-90"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to dashboard
+            <ArrowLeft className="fin-h-3-5 fin-w-3-5" /> Back to dashboard
           </Link>
           <Link
             href="/transactions"
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-ink/[0.06] px-4 text-xs font-bold text-ink transition hover:bg-ink/[0.1]"
+            className="fin-inline-flex fin-h-10 fin-items-center fin-justify-center fin-gap-1-5 fin-rounded-full fin-bg-ink-0-06 fin-px-4 fin-text-xs fin-font-bold fin-text-ink fin-transition fin-hover-bg-ink-0-1"
           >
-            <Compass className="h-3.5 w-3.5" /> Open transactions
+            <Compass className="fin-h-3-5 fin-w-3-5" /> Open transactions
           </Link>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[10px] font-semibold text-muted">
-          <Link href="/search" className="flex items-center gap-1 transition hover:text-ink">
-            <Search className="h-3 w-3" /> Search the app
+        <div className="fin-mt-5 fin-flex fin-flex-wrap fin-items-center fin-justify-center fin-gap-4 fin-text-10px fin-font-semibold fin-text-muted">
+          <Link href="/search" className="fin-flex fin-items-center fin-gap-1 fin-transition fin-hover-text-ink">
+            <Search className="fin-h-3 fin-w-3" /> Search the app
           </Link>
-          <Link href="/help" className="flex items-center gap-1 transition hover:text-ink">
-            <HelpCircle className="h-3 w-3" /> Help center
+          <Link href="/help" className="fin-flex fin-items-center fin-gap-1 fin-transition fin-hover-text-ink">
+            <HelpCircle className="fin-h-3 fin-w-3" /> Help center
           </Link>
         </div>
       </div>

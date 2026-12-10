@@ -13,10 +13,10 @@ const ICONS: Record<ToastVariant, React.ElementType> = {
 };
 
 const STYLES: Record<ToastVariant, string> = {
-  success: "text-positive",
-  error: "text-negative",
-  info: "text-accent-strong",
-  warning: "text-[#8A6A1F] dark:text-sand",
+  success: "fin-text-positive",
+  error: "fin-text-negative",
+  info: "fin-text-accent-strong",
+  warning: "fin-text-8a6a1f fin-dark-text-sand",
 };
 
 export function Toaster() {
@@ -27,7 +27,7 @@ export function Toaster() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed inset-x-3 bottom-3 z-[120] flex flex-col items-end gap-2 sm:inset-x-auto sm:bottom-5 sm:right-5"
+      className="fin-pointer-events-none fin-fixed fin-inset-x-3 fin-bottom-3 fin-z-120 fin-flex fin-flex-col fin-items-end fin-gap-2 fin-sm-inset-x-auto fin-sm-bottom-5 fin-sm-right-5"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => {
@@ -40,23 +40,23 @@ export function Toaster() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.97 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border border-ink/10 bg-surface p-4 shadow-pop"
+              className="fin-pointer-events-auto fin-flex fin-w-full fin-max-w-sm fin-items-start fin-gap-3 fin-rounded-2xl fin-border fin-border-ink-10 fin-bg-surface fin-p-4 fin-shadow-pop"
               role="status"
             >
-              <Icon className={cn("mt-0.5 h-5 w-5 shrink-0", STYLES[toast.variant])} />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold leading-5 text-ink">{toast.title}</p>
+              <Icon className={cn("fin-mt-0-5 fin-h-5 fin-w-5 fin-shrink-0", STYLES[toast.variant])} />
+              <div className="fin-min-w-0 fin-flex-1">
+                <p className="fin-text-sm fin-font-bold fin-leading-5 fin-text-ink">{toast.title}</p>
                 {toast.description ? (
-                  <p className="mt-0.5 text-xs leading-5 text-muted">{toast.description}</p>
+                  <p className="fin-mt-0-5 fin-text-xs fin-leading-5 fin-text-muted">{toast.description}</p>
                 ) : null}
               </div>
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="rounded-full p-1 text-muted transition hover:bg-ink/5 hover:text-ink"
+                className="fin-rounded-full fin-p-1 fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink"
                 aria-label="Dismiss notification"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="fin-h-3-5 fin-w-3-5" />
               </button>
             </motion.div>
           );

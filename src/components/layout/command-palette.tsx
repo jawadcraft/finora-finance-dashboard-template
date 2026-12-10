@@ -298,7 +298,7 @@ export function CommandPalette() {
               All results <ArrowUpRight size={12} />
             </button>
           ) : (
-            <span className="text-[9px] font-medium text-muted">Finora workspace</span>
+            <span className="fin-text-9px fin-font-medium fin-text-muted">Finora workspace</span>
           )}
         </>
       }

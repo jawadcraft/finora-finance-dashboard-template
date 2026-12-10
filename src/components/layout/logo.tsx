@@ -12,9 +12,9 @@ export function Logo({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center rounded-full font-extrabold tracking-tightest",
-        tone === "light" ? "bg-surface text-ink" : "bg-ink text-surface",
-        size === "md" ? "h-9 w-9 text-[19px]" : "h-7 w-7 text-[15px]",
+        "fin-relative fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-rounded-full fin-font-extrabold fin-tracking-tightest",
+        tone === "light" ? "fin-bg-surface fin-text-ink" : "fin-bg-ink fin-text-surface",
+        size === "md" ? "fin-h-9 fin-w-9 fin-text-19px" : "fin-h-7 fin-w-7 fin-text-15px",
         className,
       )}
       aria-hidden
@@ -22,9 +22,9 @@ export function Logo({
       f
       <span
         className={cn(
-          "absolute rounded-full bg-accent ring-2",
-          tone === "light" ? "ring-surface" : "ring-ink",
-          size === "md" ? "bottom-1 right-1 h-1.5 w-1.5" : "bottom-0.5 right-0.5 h-1 w-1",
+          "fin-absolute fin-rounded-full fin-bg-accent fin-ring-2",
+          tone === "light" ? "fin-ring-surface" : "fin-ring-ink",
+          size === "md" ? "fin-bottom-1 fin-right-1 fin-h-1-5 fin-w-1-5" : "fin-bottom-0-5 fin-right-0-5 fin-h-1 fin-w-1",
         )}
       />
     </span>

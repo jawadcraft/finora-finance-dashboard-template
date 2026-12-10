@@ -44,11 +44,11 @@ import { cn, sum } from "@/lib/utils";
 
 function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-ink/[0.06] py-2.5 last:border-0">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
+    <div className="fin-flex fin-items-start fin-justify-between fin-gap-4 fin-border-b fin-border-ink-0-06 fin-py-2-5 fin-last-border-0">
+      <span className="fin-text-10px fin-font-semibold fin-uppercase fin-tracking-0-08em fin-text-muted">
         {label}
       </span>
-      <span className="text-right text-[11px] font-semibold text-ink">{children}</span>
+      <span className="fin-text-right fin-text-11px fin-font-semibold fin-text-ink">{children}</span>
     </div>
   );
 }
@@ -76,15 +76,15 @@ export function TransactionsWidget() {
   return (
     <>
       <SectionCard
-        className="h-full"
+        className="fin-h-full"
         title="Last Transactions"
         subtitle="Your most recent money movements"
         action={
           <Link
             href="/transactions"
-            className="flex items-center gap-1 text-[10px] font-bold text-muted transition hover:text-ink"
+            className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
           >
-            View all <ArrowUpRight className="h-3 w-3" />
+            View all <ArrowUpRight className="fin-h-3 fin-w-3" />
           </Link>
         }
       >
@@ -96,7 +96,7 @@ export function TransactionsWidget() {
             compact
           />
         ) : (
-          <div className="divide-y divide-ink/[0.05]">
+          <div className="fin-divide-y fin-divide-ink-0-05">
             {recent.map((transaction) => {
               const signed =
                 transaction.type === "income"
@@ -105,35 +105,35 @@ export function TransactionsWidget() {
                     ? -transaction.amount
                     : -transaction.amount;
               return (
-                <div key={transaction.id} className="flex items-center gap-2.5 py-2.5">
+                <div key={transaction.id} className="fin-flex fin-items-center fin-gap-2-5 fin-py-2-5">
                   <CategoryIcon category={transaction.category} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11px] font-bold text-ink">
+                  <div className="fin-min-w-0 fin-flex-1">
+                    <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">
                       {transaction.description}
                     </p>
-                    <p className="mt-0.5 truncate text-[9px] font-medium text-muted">
+                    <p className="fin-mt-0-5 fin-truncate fin-text-9px fin-font-medium fin-text-muted">
                       {formatDate(transaction.date)} · {transaction.category}
                     </p>
                   </div>
-                  <div className="shrink-0 text-right">
+                  <div className="fin-shrink-0 fin-text-right">
                     <Money
                       value={signed}
                       signed={transaction.type === "income"}
                       className={cn(
-                        "block text-[11px] font-extrabold",
-                        transaction.type === "income" && "text-positive",
-                        transaction.type === "transfer" && "text-muted",
+                        "fin-block fin-text-11px fin-font-extrabold",
+                        transaction.type === "income" && "fin-text-positive",
+                        transaction.type === "transfer" && "fin-text-muted",
                       )}
                     />
-                    <p className="mt-0.5 text-[8px] font-medium text-muted">
+                    <p className="fin-mt-0-5 fin-text-8px fin-font-medium fin-text-muted">
                       {accountName(transaction.accountId)}
                     </p>
                   </div>
                   <Dropdown
                     label={`Actions for ${transaction.description}`}
-                    trigger={<MoreHorizontal className="h-3.5 w-3.5" />}
-                    triggerClassName="h-7 w-7 text-muted hover:bg-ink/5 hover:text-ink"
-                    contentClassName="w-44"
+                    trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
+                    triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+                    contentClassName="fin-w-44"
                   >
                     <DropdownItem icon={Eye} onSelect={() => setDetail(transaction)}>
                       View details
@@ -169,7 +169,7 @@ export function TransactionsWidget() {
           detail ? (
             <>
               <Button variant="soft" size="sm" onClick={() => setDeleteId(detail.id)}>
-                <Trash2 className="h-3.5 w-3.5" /> Delete
+                <Trash2 className="fin-h-3-5 fin-w-3-5" /> Delete
               </Button>
               <Button
                 size="sm"
@@ -178,7 +178,7 @@ export function TransactionsWidget() {
                   router.push(`/transactions?edit=${detail.id}`);
                 }}
               >
-                <Pencil className="h-3.5 w-3.5" /> Edit transaction
+                <Pencil className="fin-h-3-5 fin-w-3-5" /> Edit transaction
               </Button>
             </>
           ) : null
@@ -186,9 +186,9 @@ export function TransactionsWidget() {
       >
         {detail ? (
           <div>
-            <div className="flex flex-col items-center rounded-3xl bg-surface-2 py-6">
+            <div className="fin-flex fin-flex-col fin-items-center fin-rounded-3xl fin-bg-surface-2 fin-py-6">
               <CategoryIcon category={detail.category} size="lg" />
-              <p className="mt-3 text-2xl font-extrabold tracking-tightest text-ink">
+              <p className="fin-mt-3 fin-text-2xl fin-font-extrabold fin-tracking-tightest fin-text-ink">
                 <Money
                   value={
                     detail.type === "income"
@@ -200,15 +200,15 @@ export function TransactionsWidget() {
                   signed={detail.type === "income"}
                 />
               </p>
-              <p className="mt-1 text-xs font-medium text-muted">{detail.description}</p>
-              <div className="mt-3 flex items-center gap-1.5">
+              <p className="fin-mt-1 fin-text-xs fin-font-medium fin-text-muted">{detail.description}</p>
+              <div className="fin-mt-3 fin-flex fin-items-center fin-gap-1-5">
                 <Badge variant="accent">{detail.type}</Badge>
                 <Badge variant={detail.status === "cleared" ? "positive" : "warning"}>
                   {detail.status}
                 </Badge>
               </div>
             </div>
-            <div className="mt-4">
+            <div className="fin-mt-4">
               <DetailRow label="Date">{formatDate(detail.date)}</DetailRow>
               <DetailRow label="Category">
                 {detail.category}
@@ -256,57 +256,57 @@ export function SplitWidget() {
 
   return (
     <SectionCard
-      className="h-full"
+      className="fin-h-full"
       title="Expenses & Income"
       subtitle="This month at a glance"
       action={
         <Link
           href="/analytics"
-          className="flex items-center gap-1 text-[10px] font-bold text-muted transition hover:text-ink"
+          className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
         >
-          Details <ArrowUpRight className="h-3 w-3" />
+          Details <ArrowUpRight className="fin-h-3 fin-w-3" />
         </Link>
       }
     >
-      <div className="flex items-end justify-between gap-4">
+      <div className="fin-flex fin-items-end fin-justify-between fin-gap-4">
         <div>
-          <p className="text-[32px] font-extrabold leading-none tracking-tightest text-ink">
+          <p className="fin-text-32px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
             {expenseShare.toFixed(0)}%
           </p>
-          <p className="mt-1 text-[10px] font-semibold text-muted">Expenses</p>
+          <p className="fin-mt-1 fin-text-10px fin-font-semibold fin-text-muted">Expenses</p>
         </div>
-        <div className="text-right">
-          <p className="text-[32px] font-extrabold leading-none tracking-tightest text-ink">
+        <div className="fin-text-right">
+          <p className="fin-text-32px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
             {incomeShare.toFixed(0)}%
           </p>
-          <p className="mt-1 text-[10px] font-semibold text-muted">Income</p>
+          <p className="fin-mt-1 fin-text-10px fin-font-semibold fin-text-muted">Income</p>
         </div>
       </div>
 
-      <div className="mt-5 space-y-4">
+      <div className="fin-mt-5 fin-space-y-4">
         <div>
-          <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold">
-            <span className="text-muted">Expenses</span>
-            <Money value={expenses} className="text-ink" />
+          <div className="fin-mb-1-5 fin-flex fin-items-center fin-justify-between fin-text-10px fin-font-semibold">
+            <span className="fin-text-muted">Expenses</span>
+            <Money value={expenses} className="fin-text-ink" />
           </div>
           <Progress value={expenseShare} color="#8FB94E" thickness="lg" label="Expense share of monthly activity" />
         </div>
         <div>
-          <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold">
-            <span className="text-muted">Income</span>
-            <Money value={income} className="text-ink" />
+          <div className="fin-mb-1-5 fin-flex fin-items-center fin-justify-between fin-text-10px fin-font-semibold">
+            <span className="fin-text-muted">Income</span>
+            <Money value={income} className="fin-text-ink" />
           </div>
           <Progress value={incomeShare} color="#F0B67F" thickness="lg" label="Income share of monthly activity" />
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between rounded-2xl bg-ink/[0.03] px-3 py-2.5">
-        <span className="text-[10px] font-semibold text-muted">Net this month</span>
+      <div className="fin-mt-5 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
+        <span className="fin-text-10px fin-font-semibold fin-text-muted">Net this month</span>
         <Money
           value={income - expenses}
           signed
           colored
-          className="text-xs font-extrabold"
+          className="fin-text-xs fin-font-extrabold"
         />
       </div>
     </SectionCard>
@@ -345,7 +345,7 @@ export function CashflowWidget() {
 
   return (
     <SectionCard
-      className="h-full"
+      className="fin-h-full"
       title="Cash flow"
       subtitle="How money moves in and out over time"
       action={
@@ -441,20 +441,20 @@ export function CashflowWidget() {
           </span>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl bg-ink/[0.03] px-3 py-2.5">
+      <div className="fin-mt-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-x-4 fin-gap-y-2 fin-rounded-xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
         <div>
-          <p className="text-[9px] font-medium text-muted">Avg. income</p>
-          <Money value={totalIncome / months} className="mt-0.5 block text-[11px] font-extrabold text-ink" />
+          <p className="fin-text-9px fin-font-medium fin-text-muted">Avg. income</p>
+          <Money value={totalIncome / months} className="fin-mt-0-5 fin-block fin-text-11px fin-font-extrabold fin-text-ink" />
         </div>
-        <span className="hidden h-6 w-px bg-ink/10 sm:block" />
+        <span className="fin-hidden fin-h-6 fin-w-px fin-bg-ink-10 fin-sm-block" />
         <div>
-          <p className="text-[9px] font-medium text-muted">Avg. spend</p>
-          <Money value={totalExpenses / months} className="mt-0.5 block text-[11px] font-extrabold text-ink" />
+          <p className="fin-text-9px fin-font-medium fin-text-muted">Avg. spend</p>
+          <Money value={totalExpenses / months} className="fin-mt-0-5 fin-block fin-text-11px fin-font-extrabold fin-text-ink" />
         </div>
-        <span className="hidden h-6 w-px bg-ink/10 sm:block" />
+        <span className="fin-hidden fin-h-6 fin-w-px fin-bg-ink-10 fin-sm-block" />
         <div>
-          <p className="text-[9px] font-medium text-muted">Net flow</p>
-          <Money value={net} signed colored className="mt-0.5 block text-[11px] font-extrabold" />
+          <p className="fin-text-9px fin-font-medium fin-text-muted">Net flow</p>
+          <Money value={net} signed colored className="fin-mt-0-5 fin-block fin-text-11px fin-font-extrabold" />
         </div>
       </div>
     </SectionCard>
@@ -474,11 +474,11 @@ export function PerformanceWidget() {
 
   return (
     <SectionCard
-      className="h-full"
+      className="fin-h-full"
       title="Monthly performance"
       subtitle="Income, spending and net result by month"
       action={
-        <div className="flex items-center gap-2">
+        <div className="fin-flex fin-items-center fin-gap-2">
           <Tabs
             items={[
               { value: "6", label: "6M" },
@@ -490,9 +490,9 @@ export function PerformanceWidget() {
           />
           <Link
             href="/analytics"
-            className="hidden items-center gap-1 text-[10px] font-bold text-muted transition hover:text-ink sm:flex"
+            className="fin-hidden fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink fin-sm-flex"
           >
-            Report <ArrowUpRight className="h-3 w-3" />
+            Report <ArrowUpRight className="fin-h-3 fin-w-3" />
           </Link>
         </div>
       }
@@ -537,16 +537,16 @@ export function PerformanceWidget() {
           ))}
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-positive/15 px-2.5 py-1 text-[10px] font-bold text-positive">
+      <div className="fin-mt-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-3">
+        <div className="fin-flex fin-items-center fin-gap-2">
+          <span className="fin-rounded-full fin-bg-positive-15 fin-px-2-5 fin-py-1 fin-text-10px fin-font-bold fin-text-positive">
             {rate.toFixed(0)}% savings rate
           </span>
-          <span className="flex items-center gap-1 text-[10px] font-medium text-muted">
-            <ArrowLeftRight className="h-3 w-3" /> Best: {best?.label ?? "—"}
+          <span className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-medium fin-text-muted">
+            <ArrowLeftRight className="fin-h-3 fin-w-3" /> Best: {best?.label ?? "—"}
           </span>
         </div>
-        <Money value={best?.net ?? 0} signed colored className="text-xs font-extrabold" />
+        <Money value={best?.net ?? 0} signed colored className="fin-text-xs fin-font-extrabold" />
       </div>
     </SectionCard>
   );

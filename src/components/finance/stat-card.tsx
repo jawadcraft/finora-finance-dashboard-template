@@ -25,41 +25,41 @@ export function StatCard({
 }) {
   const positive = (change ?? 0) >= 0;
   return (
-    <Card className={cn("flex flex-col justify-between gap-4 p-5", className)}>
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[11px] font-semibold text-muted">{label}</p>
+    <Card className={cn("fin-flex fin-flex-col fin-justify-between fin-gap-4 fin-p-5", className)}>
+      <div className="fin-flex fin-items-start fin-justify-between fin-gap-3">
+        <p className="fin-text-11px fin-font-semibold fin-text-muted">{label}</p>
         {Icon ? (
           <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+            className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-full"
             style={{ backgroundColor: accent ?? "rgb(var(--accent) / 0.22)" }}
           >
-            <Icon className="h-3.5 w-3.5 text-ink/70" />
+            <Icon className="fin-h-3-5 fin-w-3-5 fin-text-ink-70" />
           </span>
         ) : null}
       </div>
       <div>
-        <div className="text-[24px] font-extrabold leading-none tracking-tightest text-ink">
+        <div className="fin-text-24px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
           {value}
         </div>
-        <div className="mt-2.5 flex items-end justify-between gap-2">
-          <div className="min-w-0">
+        <div className="fin-mt-2-5 fin-flex fin-items-end fin-justify-between fin-gap-2">
+          <div className="fin-min-w-0">
             {typeof change === "number" ? (
               <span
                 className={cn(
-                  "inline-flex items-center gap-1 text-[10px] font-bold",
-                  positive ? "text-positive" : "text-negative",
+                  "fin-inline-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold",
+                  positive ? "fin-text-positive" : "fin-text-negative",
                 )}
               >
                 <span aria-hidden>
                   {positive ? "▲" : "▼"} {Math.abs(change).toFixed(1)}%
                 </span>
-                <span className="sr-only">
+                <span className="fin-sr-only">
                   {positive ? "Increase" : "Decrease"} versus last month
                 </span>
-                <span aria-hidden className="font-medium text-muted">vs last month</span>
+                <span aria-hidden className="fin-font-medium fin-text-muted">vs last month</span>
               </span>
             ) : hint ? (
-              <div className="text-[10px] font-medium leading-4 text-muted">{hint}</div>
+              <div className="fin-text-10px fin-font-medium fin-leading-4 fin-text-muted">{hint}</div>
             ) : null}
           </div>
           {spark && spark.length > 1 ? (

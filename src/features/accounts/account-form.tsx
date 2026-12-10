@@ -83,10 +83,10 @@ export function AccountForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-      <div className="rounded-2xl bg-accent/10 p-3 text-[10px] leading-5 text-muted">
-        <span className="flex items-center gap-1.5 font-bold text-ink">
-          <Landmark className="h-3.5 w-3.5" /> How balances work
+    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
+      <div className="fin-rounded-2xl fin-bg-accent-10 fin-p-3 fin-text-10px fin-leading-5 fin-text-muted">
+        <span className="fin-flex fin-items-center fin-gap-1-5 fin-font-bold fin-text-ink">
+          <Landmark className="fin-h-3-5 fin-w-3-5" /> How balances work
         </span>
         Current balance = opening balance + every transaction on this account. Editing the opening
         balance shifts the account immediately.
@@ -99,7 +99,7 @@ export function AccountForm({
         <Input placeholder="e.g. Finora Bank" {...form.register("institution")} />
       </Field>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label="Account type" error={form.formState.errors.type?.message}>
           <Select {...form.register("type")}>
             {(["checking", "savings", "cash", "credit", "investment"] as AccountType[]).map(
@@ -125,7 +125,7 @@ export function AccountForm({
       </Field>
 
       <Field label="Account color">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
           {COLORS.map((swatch) => (
             <button
               key={swatch}
@@ -134,8 +134,8 @@ export function AccountForm({
               aria-label={`Use color ${swatch}`}
               aria-pressed={color === swatch}
               className={cn(
-                "h-8 w-8 rounded-full border-2 transition",
-                color === swatch ? "border-ink" : "border-transparent hover:scale-110",
+                "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
+                color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
               )}
               style={{ backgroundColor: swatch }}
             />
@@ -143,12 +143,12 @@ export function AccountForm({
         </div>
       </Field>
 
-      <div className="flex items-center justify-end gap-2 border-t border-ink/[0.06] pt-4">
+      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="h-3.5 w-3.5" /> {account ? "Save changes" : "Add account"}
+          <Save className="fin-h-3-5 fin-w-3-5" /> {account ? "Save changes" : "Add account"}
         </Button>
       </div>
     </form>

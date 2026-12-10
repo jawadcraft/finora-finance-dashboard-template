@@ -67,10 +67,10 @@ export function ProfilePage() {
         breadcrumbs={[{ label: "Profile" }]}
       />
 
-      <div className="grid gap-4 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-7" title="Personal details" subtitle="Used across the app for greetings and cards">
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+        <SectionCard className="fin-xl-col-span-7" title="Personal details" subtitle="Used across the app for greetings and cards">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
+            <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
               <Field label="Full name" error={form.formState.errors.name?.message}>
                 <Input placeholder="Maya Ellison" autoComplete="name" {...form.register("name")} />
               </Field>
@@ -78,7 +78,7 @@ export function ProfilePage() {
                 <Input type="email" placeholder="you@example.com" autoComplete="email" {...form.register("email")} />
               </Field>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
               <Field label="Phone" error={form.formState.errors.phone?.message}>
                 <Input placeholder="+1 (415) 555-0134" autoComplete="tel" {...form.register("phone")} />
               </Field>
@@ -104,7 +104,7 @@ export function ProfilePage() {
               </Select>
             </Field>
             <Field label="Avatar color">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
                 {COLORS.map((swatch) => (
                   <button
                     key={swatch}
@@ -113,47 +113,47 @@ export function ProfilePage() {
                     aria-label={`Use avatar color ${swatch}`}
                     aria-pressed={color === swatch}
                     className={cn(
-                      "h-8 w-8 rounded-full border-2 transition",
-                      color === swatch ? "border-ink" : "border-transparent hover:scale-110",
+                      "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
+                      color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
                     )}
                     style={{ backgroundColor: swatch }}
                   />
                 ))}
               </div>
             </Field>
-            <div className="flex justify-end border-t border-ink/[0.06] pt-4">
+            <div className="fin-flex fin-justify-end fin-border-t fin-border-ink-0-06 fin-pt-4">
               <Button type="submit" size="sm">
-                <Save className="h-3.5 w-3.5" /> Save profile
+                <Save className="fin-h-3-5 fin-w-3-5" /> Save profile
               </Button>
             </div>
           </form>
         </SectionCard>
 
-        <div className="space-y-4 xl:col-span-5">
+        <div className="fin-space-y-4 fin-xl-col-span-5">
           <SectionCard title="Your card" subtitle="How you appear in Finora">
-            <div className="flex items-center gap-3">
+            <div className="fin-flex fin-items-center fin-gap-3">
               <Avatar name={previewName} color={color} size="lg" />
-              <div className="min-w-0">
-                <p className="truncate text-base font-extrabold tracking-tight text-ink">{previewName}</p>
-                <p className="truncate text-[10px] text-muted">{form.watch("role") || profile.role}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1">
+              <div className="fin-min-w-0">
+                <p className="fin-truncate fin-text-base fin-font-extrabold fin-tracking-tight fin-text-ink">{previewName}</p>
+                <p className="fin-truncate fin-text-10px fin-text-muted">{form.watch("role") || profile.role}</p>
+                <div className="fin-mt-1-5 fin-flex fin-flex-wrap fin-gap-1">
                   <Badge variant="accent">Demo workspace</Badge>
                   <Badge variant="neutral">Local data</Badge>
                 </div>
               </div>
             </div>
-            <div className="mt-4 space-y-2">
-              <div className="flex items-center gap-2 text-[10px] text-muted">
-                <User className="h-3 w-3" /> {form.watch("email") || profile.email}
+            <div className="fin-mt-4 fin-space-y-2">
+              <div className="fin-flex fin-items-center fin-gap-2 fin-text-10px fin-text-muted">
+                <User className="fin-h-3 fin-w-3" /> {form.watch("email") || profile.email}
               </div>
-              <div className="flex items-center gap-2 text-[10px] text-muted">
-                <MapPin className="h-3 w-3" /> {form.watch("timezone") || profile.timezone}
+              <div className="fin-flex fin-items-center fin-gap-2 fin-text-10px fin-text-muted">
+                <MapPin className="fin-h-3 fin-w-3" /> {form.watch("timezone") || profile.timezone}
               </div>
             </div>
           </SectionCard>
 
           <SectionCard title="Shortcuts" subtitle="Fine-tune your workspace">
-            <div className="space-y-1">
+            <div className="fin-space-y-1">
               {[
                 { label: "Preferences", description: "Theme, currency, dates and privacy", href: "/preferences", icon: SlidersHorizontal },
                 { label: "Security", description: "Password, sessions and 2FA", href: "/settings/security", icon: ShieldCheck },
@@ -163,16 +163,16 @@ export function ProfilePage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex items-center gap-2.5 rounded-2xl px-1.5 py-2.5 transition hover:bg-ink/[0.03]"
+                  className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink/[0.04] text-muted">
-                    <item.icon className="h-3.5 w-3.5" />
+                  <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-04 fin-text-muted">
+                    <item.icon className="fin-h-3-5 fin-w-3-5" />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-bold text-ink">{item.label}</span>
-                    <span className="block text-[8px] text-muted">{item.description}</span>
+                  <span className="fin-min-w-0 fin-flex-1">
+                    <span className="fin-block fin-text-10px fin-font-bold fin-text-ink">{item.label}</span>
+                    <span className="fin-block fin-text-8px fin-text-muted">{item.description}</span>
                   </span>
-                  <ArrowUpRight className="h-3 w-3 text-muted/40 transition group-hover:text-muted" />
+                  <ArrowUpRight className="fin-h-3 fin-w-3 fin-text-muted-40 fin-transition fin-group-hover-text-muted" />
                 </Link>
               ))}
             </div>

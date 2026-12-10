@@ -160,28 +160,28 @@ export function AnalyticsPage() {
       id: "month",
       header: "Month",
       sortValue: (row) => row.key,
-      cell: (row) => <span className="text-[11px] font-bold text-ink">{row.label}</span>,
+      cell: (row) => <span className="fin-text-11px fin-font-bold fin-text-ink">{row.label}</span>,
     },
     {
       id: "income",
       header: "Income",
       align: "right",
       sortValue: (row) => row.income,
-      cell: (row) => <Money value={row.income} className="text-[10px] font-semibold text-ink" />,
+      cell: (row) => <Money value={row.income} className="fin-text-10px fin-font-semibold fin-text-ink" />,
     },
     {
       id: "expenses",
       header: "Expenses",
       align: "right",
       sortValue: (row) => row.expenses,
-      cell: (row) => <Money value={row.expenses} className="text-[10px] font-semibold text-ink" />,
+      cell: (row) => <Money value={row.expenses} className="fin-text-10px fin-font-semibold fin-text-ink" />,
     },
     {
       id: "net",
       header: "Net",
       align: "right",
       sortValue: (row) => row.net,
-      cell: (row) => <Money value={row.net} signed colored className="text-[10px] font-extrabold" />,
+      cell: (row) => <Money value={row.net} signed colored className="fin-text-10px fin-font-extrabold" />,
     },
     {
       id: "savings",
@@ -239,11 +239,11 @@ export function AnalyticsPage() {
             label="Download report"
             trigger={
               <>
-                <Download className="h-3.5 w-3.5" /> Export report
+                <Download className="fin-h-3-5 fin-w-3-5" /> Export report
               </>
             }
-            triggerClassName="h-11 gap-1.5 rounded-full border border-ink/15 px-4 text-sm font-bold text-ink transition hover:bg-ink/[0.03]"
-            contentClassName="w-52"
+            triggerClassName="fin-h-11 fin-gap-1-5 fin-rounded-full fin-border fin-border-ink-15 fin-px-4 fin-text-sm fin-font-bold fin-text-ink fin-transition fin-hover-bg-ink-0-03"
+            contentClassName="fin-w-52"
           >
             <DropdownItem icon={FileText} onSelect={exportCsv}>
               Monthly summary CSV
@@ -259,14 +259,14 @@ export function AnalyticsPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl bg-surface p-2.5 shadow-card">
-        <span className="pl-1 text-[9px] font-bold uppercase tracking-[0.12em] text-muted">
+      <div className="fin-mb-4 fin-flex fin-flex-wrap fin-items-center fin-gap-2 fin-rounded-2xl fin-bg-surface fin-p-2-5 fin-shadow-card">
+        <span className="fin-pl-1 fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-muted">
           Date range
         </span>
         <Select
           value={preset}
           onChange={(event) => setPreset(event.target.value as Preset)}
-          className="h-8 w-40 rounded-full py-0 text-[10px]"
+          className="fin-h-8 fin-w-40 fin-rounded-full fin-py-0 fin-text-10px"
         >
           {PRESETS.map((item) => (
             <option key={item.value} value={item.value}>
@@ -275,28 +275,28 @@ export function AnalyticsPage() {
           ))}
         </Select>
         {preset === "custom" ? (
-          <div className="flex items-center gap-1.5">
+          <div className="fin-flex fin-items-center fin-gap-1-5">
             <Input
               type="date"
               value={customStart}
               onChange={(event) => setCustomStart(event.target.value)}
-              className="h-8 w-36 rounded-full py-0 text-[10px]"
+              className="fin-h-8 fin-w-36 fin-rounded-full fin-py-0 fin-text-10px"
             />
-            <span className="text-[10px] text-muted">to</span>
+            <span className="fin-text-10px fin-text-muted">to</span>
             <Input
               type="date"
               value={customEnd}
               onChange={(event) => setCustomEnd(event.target.value)}
-              className="h-8 w-36 rounded-full py-0 text-[10px]"
+              className="fin-h-8 fin-w-36 fin-rounded-full fin-py-0 fin-text-10px"
             />
           </div>
         ) : null}
-        <span className="ml-auto pr-1 text-[10px] font-medium text-muted">
+        <span className="fin-ml-auto fin-pr-1 fin-text-10px fin-font-medium fin-text-muted">
           {format(range.start, "MMM d, yyyy")} – {format(range.end, "MMM d, yyyy")}
         </span>
       </div>
 
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
         <StatCard
           label="Income"
           value={<Money value={income} />}
@@ -328,9 +328,9 @@ export function AnalyticsPage() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-7" title="Income vs expenses" subtitle="Monthly comparison for the selected range">
-          <div className="h-[260px]">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+        <SectionCard className="fin-xl-col-span-7" title="Income vs expenses" subtitle="Monthly comparison for the selected range">
+          <div className="fin-h-260px">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart accessibilityLayer data={flow} margin={{ top: 8, right: 4, left: 0, bottom: 0 }} barGap={3}>
                 <CartesianGrid vertical={false} stroke="rgb(var(--ink) / 0.06)" strokeDasharray="3 4" />
@@ -344,13 +344,13 @@ export function AnalyticsPage() {
           </div>
         </SectionCard>
 
-        <SectionCard className="xl:col-span-5" title="Category breakdown" subtitle="Where spending went in this range">
+        <SectionCard className="fin-xl-col-span-5" title="Category breakdown" subtitle="Where spending went in this range">
           {chartCategories.length === 0 ? (
-            <p className="py-12 text-center text-xs text-muted">No spending in this range.</p>
+            <p className="fin-py-12 fin-text-center fin-text-xs fin-text-muted">No spending in this range.</p>
           ) : (
-            <div className="flex flex-col items-center gap-5 sm:flex-row xl:flex-col">
-              <div className="relative h-[190px] w-[190px] shrink-0">
-                <div aria-hidden className="h-full w-full">
+            <div className="fin-flex fin-flex-col fin-items-center fin-gap-5 fin-sm-flex-row fin-xl-flex-col">
+              <div className="fin-relative fin-h-190px fin-w-190px fin-shrink-0">
+                <div aria-hidden className="fin-h-full fin-w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Tooltip content={<ChartTooltip hideLabel />} />
@@ -362,17 +362,17 @@ export function AnalyticsPage() {
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-[9px] text-muted">Spent</span>
-                  <Money value={totalSpent} compact className="text-sm font-extrabold text-ink" />
+                <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-flex fin-flex-col fin-items-center fin-justify-center">
+                  <span className="fin-text-9px fin-text-muted">Spent</span>
+                  <Money value={totalSpent} compact className="fin-text-sm fin-font-extrabold fin-text-ink" />
                 </div>
               </div>
-              <div className="w-full min-w-0 flex-1 space-y-2">
+              <div className="fin-w-full fin-min-w-0 fin-flex-1 fin-space-y-2">
                 {chartCategories.slice(0, 5).map((entry) => (
-                  <div key={entry.category} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: entry.fill }} />
-                    <span className="min-w-0 flex-1 truncate text-[9px] font-medium text-muted">{entry.category}</span>
-                    <Money value={entry.value} compact className="text-[9px] font-bold text-ink" />
+                  <div key={entry.category} className="fin-flex fin-items-center fin-gap-2">
+                    <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
+                    <span className="fin-min-w-0 fin-flex-1 fin-truncate fin-text-9px fin-font-medium fin-text-muted">{entry.category}</span>
+                    <Money value={entry.value} compact className="fin-text-9px fin-font-bold fin-text-ink" />
                   </div>
                 ))}
               </div>
@@ -381,18 +381,18 @@ export function AnalyticsPage() {
         </SectionCard>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-7" title="Net worth" subtitle="Cash accounts plus current portfolio value">
-          <div className="mb-3 flex items-end justify-between gap-2">
+      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
+        <SectionCard className="fin-xl-col-span-7" title="Net worth" subtitle="Cash accounts plus current portfolio value">
+          <div className="fin-mb-3 fin-flex fin-items-end fin-justify-between fin-gap-2">
             <div>
-              <p className="text-[26px] font-extrabold leading-none tracking-tightest text-ink">
+              <p className="fin-text-26px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
                 <Money value={currentNetWorth} />
               </p>
-              <p className="mt-1 text-[9px] text-muted">Assets minus liabilities, including sample holdings</p>
+              <p className="fin-mt-1 fin-text-9px fin-text-muted">Assets minus liabilities, including sample holdings</p>
             </div>
             <Badge variant="positive">6-month view</Badge>
           </div>
-          <div className="h-[220px]">
+          <div className="fin-h-220px">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={netSeries} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -411,8 +411,8 @@ export function AnalyticsPage() {
           </div>
         </SectionCard>
 
-        <SectionCard className="xl:col-span-5" title="Cash flow" subtitle="Net movement month by month">
-          <div className="h-[220px]">
+        <SectionCard className="fin-xl-col-span-5" title="Cash flow" subtitle="Net movement month by month">
+          <div className="fin-h-220px">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={flow} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
                 <defs>
@@ -429,14 +429,14 @@ export function AnalyticsPage() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-3 flex items-center justify-between rounded-2xl bg-ink/[0.03] px-3 py-2.5">
-            <span className="text-[9px] font-semibold text-muted">Net for range</span>
-            <Money value={net} signed colored className="text-[11px] font-extrabold" />
+          <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
+            <span className="fin-text-9px fin-font-semibold fin-text-muted">Net for range</span>
+            <Money value={net} signed colored className="fin-text-11px fin-font-extrabold" />
           </div>
         </SectionCard>
       </div>
 
-      <SectionCard className="mt-4" title="Monthly comparison" subtitle="Every month in the selected range">
+      <SectionCard className="fin-mt-4" title="Monthly comparison" subtitle="Every month in the selected range">
         <DataTable
           data={monthRows}
           columns={columns}
@@ -445,25 +445,25 @@ export function AnalyticsPage() {
           pageSize={12}
           emptyTitle="No months in range"
           emptyDescription="Choose a wider date range."
-          className="border-0"
+          className="fin-border-0"
         />
       </SectionCard>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-mt-4 fin-grid fin-gap-4 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
         {[
           { icon: Landmark, label: "Accounts", value: accounts.length, hint: "Connected in this workspace" },
           { icon: Wallet, label: "Portfolio value", value: money(portfolioValue(holdings), { compact: true }), hint: "Sample holdings, no live feed" },
           { icon: TrendingUp, label: "Savings rate", value: `${rate.toFixed(0)}%`, hint: "For the selected range" },
           { icon: PieIcon, label: "Categories tracked", value: categories.length, hint: "With spending in range" },
         ].map((item) => (
-          <div key={item.label} className="flex items-center gap-3 rounded-card border border-ink/[0.07] bg-surface p-4 shadow-card">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20 text-accent-strong dark:text-accent">
-              <item.icon className="h-4 w-4" />
+          <div key={item.label} className="fin-flex fin-items-center fin-gap-3 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-4 fin-shadow-card">
+            <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
+              <item.icon className="fin-h-4 fin-w-4" />
             </span>
-            <div className="min-w-0">
-              <p className="text-[9px] font-medium text-muted">{item.label}</p>
-              <p className="text-sm font-extrabold text-ink">{item.value}</p>
-              <p className="truncate text-[8px] text-muted">{item.hint}</p>
+            <div className="fin-min-w-0">
+              <p className="fin-text-9px fin-font-medium fin-text-muted">{item.label}</p>
+              <p className="fin-text-sm fin-font-extrabold fin-text-ink">{item.value}</p>
+              <p className="fin-truncate fin-text-8px fin-text-muted">{item.hint}</p>
             </div>
           </div>
         ))}

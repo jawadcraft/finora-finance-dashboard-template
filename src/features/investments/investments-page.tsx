@@ -105,13 +105,13 @@ export function InvestmentsPage() {
       header: "Asset",
       sortValue: (holding) => holding.symbol,
       cell: (holding) => (
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink/[0.05] text-[9px] font-extrabold text-ink">
+        <div className="fin-flex fin-items-center fin-gap-2-5">
+          <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-9px fin-font-extrabold fin-text-ink">
             {holding.symbol.slice(0, 3)}
           </span>
-          <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold text-ink">{holding.symbol}</p>
-            <p className="max-w-[150px] truncate text-[9px] text-muted">{holding.name}</p>
+          <div className="fin-min-w-0">
+            <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{holding.symbol}</p>
+            <p className="fin-max-w-150px fin-truncate fin-text-9px fin-text-muted">{holding.name}</p>
           </div>
         </div>
       ),
@@ -121,26 +121,26 @@ export function InvestmentsPage() {
       header: "Type",
       sortValue: (holding) => holding.assetType,
       cell: (holding) => <Badge variant="neutral">{ASSET_LABELS[holding.assetType] ?? holding.assetType}</Badge>,
-      headerClassName: "hidden sm:table-cell",
-      className: "hidden sm:table-cell",
+      headerClassName: "fin-hidden fin-sm-table-cell",
+      className: "fin-hidden fin-sm-table-cell",
     },
     {
       id: "shares",
       header: "Shares",
       align: "right",
       sortValue: (holding) => holding.shares,
-      cell: (holding) => <span className="money text-[10px] font-semibold text-muted">{holding.shares}</span>,
-      headerClassName: "hidden md:table-cell",
-      className: "hidden md:table-cell",
+      cell: (holding) => <span className="fin-money fin-text-10px fin-font-semibold fin-text-muted">{holding.shares}</span>,
+      headerClassName: "fin-hidden fin-md-table-cell",
+      className: "fin-hidden fin-md-table-cell",
     },
     {
       id: "price",
       header: "Price",
       align: "right",
       sortValue: (holding) => holding.price,
-      cell: (holding) => <Money value={holding.price} className="text-[10px] font-semibold text-ink" />,
-      headerClassName: "hidden lg:table-cell",
-      className: "hidden lg:table-cell",
+      cell: (holding) => <Money value={holding.price} className="fin-text-10px fin-font-semibold fin-text-ink" />,
+      headerClassName: "fin-hidden fin-lg-table-cell",
+      className: "fin-hidden fin-lg-table-cell",
     },
     {
       id: "value",
@@ -148,7 +148,7 @@ export function InvestmentsPage() {
       align: "right",
       sortValue: (holding) => holding.shares * holding.price,
       cell: (holding) => (
-        <Money value={holding.shares * holding.price} className="text-[10px] font-extrabold text-ink" />
+        <Money value={holding.shares * holding.price} className="fin-text-10px fin-font-extrabold fin-text-ink" />
       ),
     },
     {
@@ -158,7 +158,7 @@ export function InvestmentsPage() {
       sortValue: (holding) => (holding.price - holding.avgCost) * holding.shares,
       cell: (holding) => {
         const pl = (holding.price - holding.avgCost) * holding.shares;
-        return <Money value={pl} signed colored className="text-[10px] font-extrabold" />;
+        return <Money value={pl} signed colored className="fin-text-10px fin-font-extrabold" />;
       },
     },
     {
@@ -168,9 +168,9 @@ export function InvestmentsPage() {
         <div onClick={(event) => event.stopPropagation()}>
           <Dropdown
             label={`Actions for ${holding.symbol}`}
-            trigger={<MoreHorizontal className="h-3.5 w-3.5" />}
-            triggerClassName="h-7 w-7 text-muted hover:bg-ink/5 hover:text-ink"
-            contentClassName="w-44"
+            trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
+            triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+            contentClassName="fin-w-44"
           >
             <DropdownItem icon={Eye} onSelect={() => router.push(`/investments/detail?id=${holding.id}`)}>
               View asset
@@ -206,14 +206,14 @@ export function InvestmentsPage() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="gap-1.5"
+            className="fin-gap-1-5"
           >
-            <Plus className="h-4 w-4" /> Add holding
+            <Plus className="fin-h-4 fin-w-4" /> Add holding
           </Button>
         }
       />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
         <StatCard label="Portfolio value" value={<Money value={value} />} hint={`${holdings.length} holdings`} icon={Wallet} />
         <StatCard
           label="Unrealized gain"
@@ -232,9 +232,9 @@ export function InvestmentsPage() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
         <SectionCard
-          className="xl:col-span-8"
+          className="fin-xl-col-span-8"
           title="Portfolio performance"
           subtitle="Illustrative path from cost basis to current value"
           action={
@@ -244,7 +244,7 @@ export function InvestmentsPage() {
             </Badge>
           }
         >
-          <div className="h-[250px]">
+          <div className="fin-h-250px">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={history} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -261,18 +261,18 @@ export function InvestmentsPage() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 text-[9px] text-muted">
+          <p className="fin-mt-2 fin-text-9px fin-text-muted">
             Dashed line marks invested cost. This is an illustrative history, not live market data.
           </p>
         </SectionCard>
 
-        <SectionCard className="xl:col-span-4" title="Asset allocation" subtitle="By market value">
+        <SectionCard className="fin-xl-col-span-4" title="Asset allocation" subtitle="By market value">
           {allocation.length === 0 ? (
             <EmptyState icon={LineChart} title="No holdings" description="Add a holding to see allocation." compact />
           ) : (
             <>
-              <div className="relative h-[170px]">
-                <div aria-hidden className="h-full w-full">
+              <div className="fin-relative fin-h-170px">
+                <div aria-hidden className="fin-h-full fin-w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Tooltip content={<ChartTooltip hideLabel />} />
@@ -284,17 +284,17 @@ export function InvestmentsPage() {
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-[9px] text-muted">Portfolio</span>
-                  <Money value={value} compact className="text-xs font-extrabold text-ink" />
+                <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-flex fin-flex-col fin-items-center fin-justify-center">
+                  <span className="fin-text-9px fin-text-muted">Portfolio</span>
+                  <Money value={value} compact className="fin-text-xs fin-font-extrabold fin-text-ink" />
                 </div>
               </div>
-              <div className="mt-2 space-y-1.5">
+              <div className="fin-mt-2 fin-space-y-1-5">
                 {allocation.map((entry) => (
-                  <div key={entry.type} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: entry.fill }} />
-                    <span className="min-w-0 flex-1 text-[9px] font-medium text-muted">{entry.label}</span>
-                    <span className="text-[9px] font-bold text-ink">
+                  <div key={entry.type} className="fin-flex fin-items-center fin-gap-2">
+                    <span className="fin-h-1-5 fin-w-1-5 fin-rounded-full" style={{ backgroundColor: entry.fill }} />
+                    <span className="fin-min-w-0 fin-flex-1 fin-text-9px fin-font-medium fin-text-muted">{entry.label}</span>
+                    <span className="fin-text-9px fin-font-bold fin-text-ink">
                       {((entry.value / Math.max(1, value)) * 100).toFixed(0)}%
                     </span>
                   </div>
@@ -305,9 +305,9 @@ export function InvestmentsPage() {
         </SectionCard>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-12">
+      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
         <SectionCard
-          className="xl:col-span-8"
+          className="fin-xl-col-span-8"
           title="Holdings"
           subtitle={`${filtered.length} positions shown`}
           action={
@@ -331,19 +331,19 @@ export function InvestmentsPage() {
             initialSort={{ id: "value", direction: "desc" }}
             pageSize={8}
             onRowClick={(holding) => router.push(`/investments/detail?id=${holding.id}`)}
-            emptyTitle="No holdings in this group"
+            emptyTitle="No holdings in this fin-group"
             emptyDescription="Add a holding or choose another asset type."
             emptyAction={
               <Button size="sm" onClick={() => setFormOpen(true)}>
-                <Plus className="h-3.5 w-3.5" /> Add holding
+                <Plus className="fin-h-3-5 fin-w-3-5" /> Add holding
               </Button>
             }
-            className="border-0"
+            className="fin-border-0"
           />
         </SectionCard>
 
         <SectionCard
-          className="xl:col-span-4"
+          className="fin-xl-col-span-4"
           title="Watchlist"
           subtitle="Tickers to keep an eye on"
           action={
@@ -351,28 +351,28 @@ export function InvestmentsPage() {
               type="button"
               onClick={() => setWatchOpen(true)}
               aria-label="Add to watchlist"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-ink/[0.05] text-muted transition hover:bg-ink/10 hover:text-ink"
+              className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-full fin-bg-ink-0-05 fin-text-muted fin-transition fin-hover-bg-ink-10 fin-hover-text-ink"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="fin-h-3-5 fin-w-3-5" />
             </button>
           }
         >
           {watchlist.length === 0 ? (
             <EmptyState icon={Star} title="Watchlist is empty" description="Add a ticker to follow it." compact />
           ) : (
-            <div className="space-y-1">
+            <div className="fin-space-y-1">
               {watchlist.map((item) => (
-                <div key={item.id} className="group flex items-center gap-2.5 rounded-2xl px-1.5 py-2.5 transition hover:bg-ink/[0.03]">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink/[0.05] text-[8px] font-extrabold text-ink">
+                <div key={item.id} className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03">
+                  <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-8px fin-font-extrabold fin-text-ink">
                     {item.symbol.slice(0, 3)}
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[10px] font-bold text-ink">{item.symbol}</p>
-                    <p className="truncate text-[8px] text-muted">{item.name}</p>
+                  <div className="fin-min-w-0 fin-flex-1">
+                    <p className="fin-truncate fin-text-10px fin-font-bold fin-text-ink">{item.symbol}</p>
+                    <p className="fin-truncate fin-text-8px fin-text-muted">{item.name}</p>
                   </div>
-                  <div className="text-right">
-                    <Money value={item.price} className="block text-[10px] font-extrabold text-ink" />
-                    <span className={`text-[8px] font-bold ${item.changePct >= 0 ? "text-positive" : "text-negative"}`}>
+                  <div className="fin-text-right">
+                    <Money value={item.price} className="fin-block fin-text-10px fin-font-extrabold fin-text-ink" />
+                    <span className={`fin-text-8px fin-font-bold ${item.changePct >= 0 ? "text-positive" : "text-negative"}`}>
                       {item.changePct >= 0 ? "+" : ""}
                       {item.changePct.toFixed(1)}%
                     </span>
@@ -384,15 +384,15 @@ export function InvestmentsPage() {
                       toast.success(`${item.symbol} removed from watchlist`);
                     }}
                     aria-label={`Remove ${item.symbol}`}
-                    className="rounded-full p-1 text-muted opacity-0 transition hover:bg-negative/10 hover:text-negative group-hover:opacity-100"
+                    className="fin-rounded-full fin-p-1 fin-text-muted fin-opacity-0 fin-transition fin-hover-bg-negative-10 fin-hover-text-negative fin-group-hover-opacity-100"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="fin-h-3 fin-w-3" />
                   </button>
                 </div>
               ))}
             </div>
           )}
-          <p className="mt-3 rounded-2xl bg-ink/[0.03] px-3 py-2 text-[9px] leading-4 text-muted">
+          <p className="fin-mt-3 fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2 fin-text-9px fin-leading-4 fin-text-muted">
             Watchlist prices are sample values. No live market feed is connected.
           </p>
         </SectionCard>
@@ -468,13 +468,13 @@ export function InvestmentsPage() {
                 setWatchChange("");
               }}
             >
-              <Star className="h-3.5 w-3.5" /> Add ticker
+              <Star className="fin-h-3-5 fin-w-3-5" /> Add ticker
             </Button>
           </>
         }
       >
-        <div className="grid gap-3">
-          <div className="grid grid-cols-2 gap-3">
+        <div className="fin-grid fin-gap-3">
+          <div className="fin-grid fin-grid-cols-2 fin-gap-3">
             <Field label="Ticker">
               <Input value={watchSymbol} onChange={(event) => setWatchSymbol(event.target.value)} placeholder="TSLA" />
             </Field>

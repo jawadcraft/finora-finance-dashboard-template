@@ -68,9 +68,9 @@ import { TransactionForm } from "./transaction-form";
 
 function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-ink/[0.06] py-2.5 last:border-0">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">{label}</span>
-      <span className="text-right text-[11px] font-semibold text-ink">{children}</span>
+    <div className="fin-flex fin-items-start fin-justify-between fin-gap-4 fin-border-b fin-border-ink-0-06 fin-py-2-5 fin-last-border-0">
+      <span className="fin-text-10px fin-font-semibold fin-uppercase fin-tracking-0-08em fin-text-muted">{label}</span>
+      <span className="fin-text-right fin-text-11px fin-font-semibold fin-text-ink">{children}</span>
     </div>
   );
 }
@@ -239,23 +239,23 @@ export function TransactionsPage() {
       header: "Date",
       sortValue: (transaction) => new Date(transaction.date).getTime(),
       cell: (transaction) => (
-        <span className="whitespace-nowrap text-[10px] font-semibold text-muted">
+        <span className="fin-whitespace-nowrap fin-text-10px fin-font-semibold fin-text-muted">
           {formatDate(transaction.date)}
         </span>
       ),
-      headerClassName: "hidden md:table-cell",
-      className: "hidden md:table-cell",
+      headerClassName: "fin-hidden fin-md-table-cell",
+      className: "fin-hidden fin-md-table-cell",
     },
     {
       id: "description",
       header: "Transaction",
       sortValue: (transaction) => transaction.description.toLowerCase(),
       cell: (transaction) => (
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="fin-flex fin-min-w-0 fin-items-center fin-gap-2-5">
           <CategoryIcon category={transaction.category} size="sm" />
-          <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold text-ink">{transaction.description}</p>
-            <p className="truncate text-[9px] font-medium text-muted">
+          <div className="fin-min-w-0">
+            <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{transaction.description}</p>
+            <p className="fin-truncate fin-text-9px fin-font-medium fin-text-muted">
               {transaction.merchant ?? transaction.category}
               {transaction.subcategory ? ` · ${transaction.subcategory}` : ""}
             </p>
@@ -268,22 +268,22 @@ export function TransactionsPage() {
       header: "Category",
       sortValue: (transaction) => transaction.category,
       cell: (transaction) => (
-        <span className="text-[10px] font-semibold text-ink/70">{transaction.category}</span>
+        <span className="fin-text-10px fin-font-semibold fin-text-ink-70">{transaction.category}</span>
       ),
-      headerClassName: "hidden lg:table-cell",
-      className: "hidden lg:table-cell",
+      headerClassName: "fin-hidden fin-lg-table-cell",
+      className: "fin-hidden fin-lg-table-cell",
     },
     {
       id: "account",
       header: "Account",
       sortValue: (transaction) => accountName(transaction.accountId),
       cell: (transaction) => (
-        <span className="whitespace-nowrap text-[10px] font-medium text-muted">
+        <span className="fin-whitespace-nowrap fin-text-10px fin-font-medium fin-text-muted">
           {accountName(transaction.accountId)}
         </span>
       ),
-      headerClassName: "hidden xl:table-cell",
-      className: "hidden xl:table-cell",
+      headerClassName: "fin-hidden fin-xl-table-cell",
+      className: "fin-hidden fin-xl-table-cell",
     },
     {
       id: "status",
@@ -294,8 +294,8 @@ export function TransactionsPage() {
           {transaction.status}
         </Badge>
       ),
-      headerClassName: "hidden sm:table-cell",
-      className: "hidden sm:table-cell",
+      headerClassName: "fin-hidden fin-sm-table-cell",
+      className: "fin-hidden fin-sm-table-cell",
     },
     {
       id: "amount",
@@ -311,9 +311,9 @@ export function TransactionsPage() {
           }
           signed={transaction.type === "income"}
           className={cn(
-            "whitespace-nowrap text-[11px] font-extrabold",
-            transaction.type === "income" && "text-positive",
-            transaction.type === "transfer" && "text-muted",
+            "fin-whitespace-nowrap fin-text-11px fin-font-extrabold",
+            transaction.type === "income" && "fin-text-positive",
+            transaction.type === "transfer" && "fin-text-muted",
           )}
         />
       ),
@@ -325,9 +325,9 @@ export function TransactionsPage() {
         <div onClick={(event) => event.stopPropagation()}>
           <Dropdown
             label={`Actions for ${transaction.description}`}
-            trigger={<MoreHorizontal className="h-3.5 w-3.5" />}
-            triggerClassName="h-7 w-7 text-muted hover:bg-ink/5 hover:text-ink"
-            contentClassName="w-44"
+            trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
+            triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+            contentClassName="fin-w-44"
           >
             <DropdownItem icon={Eye} onSelect={() => setDetail(transaction)}>
               View details
@@ -359,18 +359,18 @@ export function TransactionsPage() {
         breadcrumbs={[{ label: "Transactions" }]}
         actions={
           <>
-            <Button variant="soft" size="md" onClick={() => setImportOpen(true)} className="gap-1.5">
-              <Upload className="h-4 w-4" /> Import CSV
+            <Button variant="soft" size="md" onClick={() => setImportOpen(true)} className="fin-gap-1-5">
+              <Upload className="fin-h-4 fin-w-4" /> Import CSV
             </Button>
             <Dropdown
               label="Export transactions"
               trigger={
                 <>
-                  <Download className="h-3.5 w-3.5" /> Export
+                  <Download className="fin-h-3-5 fin-w-3-5" /> Export
                 </>
               }
-              triggerClassName="h-11 gap-1.5 rounded-full border border-ink/15 px-4 text-sm font-bold text-ink transition hover:bg-ink/[0.03]"
-              contentClassName="w-52"
+              triggerClassName="fin-h-11 fin-gap-1-5 fin-rounded-full fin-border fin-border-ink-15 fin-px-4 fin-text-sm fin-font-bold fin-text-ink fin-transition fin-hover-bg-ink-0-03"
+              contentClassName="fin-w-52"
             >
               <DropdownItem icon={FileText} onSelect={exportCsv}>
                 Export CSV ({exportSet.length})
@@ -388,15 +388,15 @@ export function TransactionsPage() {
                 setEditing(null);
                 setFormOpen(true);
               }}
-              className="gap-1.5"
+              className="fin-gap-1-5"
             >
-              <Plus className="h-4 w-4" /> Add transaction
+              <Plus className="fin-h-4 fin-w-4" /> Add transaction
             </Button>
           </>
         }
       />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
         <StatCard
           label="Income this month"
           value={<Money value={income} />}
@@ -448,20 +448,20 @@ export function TransactionsPage() {
               setFormOpen(true);
             }}
           >
-            <Plus className="h-3.5 w-3.5" /> Add transaction
+            <Plus className="fin-h-3-5 fin-w-3-5" /> Add transaction
           </Button>
         }
         toolbar={
-          <div className="space-y-2.5">
-            <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between">
-              <div className="flex flex-1 flex-wrap items-center gap-2">
-                <div className="relative min-w-[170px] flex-1 sm:max-w-xs">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
+          <div className="fin-space-y-2-5">
+            <div className="fin-flex fin-flex-col fin-gap-2 fin-xl-flex-row fin-xl-items-center fin-xl-justify-between">
+              <div className="fin-flex fin-flex-1 fin-flex-wrap fin-items-center fin-gap-2">
+                <div className="fin-relative fin-min-w-170px fin-flex-1 fin-sm-max-w-xs">
+                  <Search className="fin-pointer-events-none fin-absolute fin-left-3 fin-top-1-2 fin-h-3-5 fin-w-3-5 fin-neg-translate-y-1-2 fin-text-muted" />
                   <Input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search transactions…"
-                    className="h-9 rounded-full pl-9 text-xs"
+                    className="fin-h-9 fin-rounded-full fin-pl-9 fin-text-xs"
                     aria-label="Search transactions"
                   />
                 </div>
@@ -480,12 +480,12 @@ export function TransactionsPage() {
                   variant={advancedCount > 0 ? "accent" : "outline"}
                   size="sm"
                   onClick={() => setAdvancedOpen(true)}
-                  className="gap-1.5"
+                  className="fin-gap-1-5"
                 >
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <SlidersHorizontal className="fin-h-3-5 fin-w-3-5" />
                   Filters
                   {advancedCount > 0 ? (
-                    <span className="rounded-full bg-[#14201A] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                    <span className="fin-rounded-full fin-bg-14201a fin-px-1-5 fin-py-0-5 fin-text-9px fin-font-bold fin-text-white">
                       {advancedCount}
                     </span>
                   ) : null}
@@ -494,27 +494,27 @@ export function TransactionsPage() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold text-muted transition hover:text-ink"
+                    className="fin-flex fin-items-center fin-gap-1 fin-rounded-full fin-px-2 fin-py-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
                   >
-                    <FilterX className="h-3.5 w-3.5" /> Clear
+                    <FilterX className="fin-h-3-5 fin-w-3-5" /> Clear
                   </button>
                 ) : null}
               </div>
-              <p className="shrink-0 text-[10px] font-medium text-muted">
+              <p className="fin-shrink-0 fin-text-10px fin-font-medium fin-text-muted">
                 {filtered.length} of {transactions.length} transactions
               </p>
             </div>
 
             {selected.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-accent/15 px-3 py-2">
-                <span className="text-[10px] font-bold text-ink">
+              <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2 fin-rounded-2xl fin-bg-accent-15 fin-px-3 fin-py-2">
+                <span className="fin-text-10px fin-font-bold fin-text-ink">
                   {selected.length} selected
                 </span>
                 <Dropdown
                   label="Categorize selected"
                   trigger={<>Categorize</>}
-                  triggerClassName="h-7 rounded-full bg-surface px-2.5 text-[10px] font-bold text-ink shadow-sm"
-                  contentClassName="max-h-64 w-48 overflow-y-auto"
+                  triggerClassName="fin-h-7 fin-rounded-full fin-bg-surface fin-px-2-5 fin-text-10px fin-font-bold fin-text-ink fin-shadow-sm"
+                  contentClassName="fin-max-h-64 fin-w-48 fin-overflow-y-auto"
                 >
                   <DropdownLabel>Apply category</DropdownLabel>
                   {CATEGORIES.map((item) => (
@@ -536,24 +536,24 @@ export function TransactionsPage() {
                 <button
                   type="button"
                   onClick={exportCsv}
-                  className="rounded-full bg-surface px-2.5 py-1.5 text-[10px] font-bold text-ink shadow-sm transition hover:bg-surface-2"
+                  className="fin-rounded-full fin-bg-surface fin-px-2-5 fin-py-1-5 fin-text-10px fin-font-bold fin-text-ink fin-shadow-sm fin-transition fin-hover-bg-surface-2"
                 >
                   Export selected
                 </button>
                 <button
                   type="button"
                   onClick={() => setBulkDeleteOpen(true)}
-                  className="flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold text-negative transition hover:bg-negative/10"
+                  className="fin-flex fin-items-center fin-gap-1 fin-rounded-full fin-px-2 fin-py-1 fin-text-10px fin-font-bold fin-text-negative fin-transition fin-hover-bg-negative-10"
                 >
-                  <Trash2 className="h-3 w-3" /> Delete
+                  <Trash2 className="fin-h-3 fin-w-3" /> Delete
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelected([])}
                   aria-label="Clear selection"
-                  className="ml-auto rounded-full p-1 text-muted transition hover:bg-ink/5 hover:text-ink"
+                  className="fin-ml-auto fin-rounded-full fin-p-1 fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="fin-h-3-5 fin-w-3-5" />
                 </button>
               </div>
             ) : null}
@@ -577,7 +577,7 @@ export function TransactionsPage() {
           </>
         }
       >
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
           <Field label="Account">
             <Select value={accountId} onChange={(event) => setAccountId(event.target.value)}>
               <option value="all">All accounts</option>
@@ -606,7 +606,7 @@ export function TransactionsPage() {
             </Select>
           </Field>
           <Field label="Amount range">
-            <div className="flex items-center gap-2">
+            <div className="fin-flex fin-items-center fin-gap-2">
               <Input
                 type="number"
                 min="0"
@@ -614,7 +614,7 @@ export function TransactionsPage() {
                 value={minAmount}
                 onChange={(event) => setMinAmount(event.target.value)}
               />
-              <span className="text-xs text-muted">to</span>
+              <span className="fin-text-xs fin-text-muted">to</span>
               <Input
                 type="number"
                 min="0"
@@ -670,7 +670,7 @@ export function TransactionsPage() {
           detail ? (
             <>
               <Button variant="soft" size="sm" onClick={() => setDeleteTarget(detail)}>
-                <Trash2 className="h-3.5 w-3.5" /> Delete
+                <Trash2 className="fin-h-3-5 fin-w-3-5" /> Delete
               </Button>
               <Button
                 size="sm"
@@ -680,7 +680,7 @@ export function TransactionsPage() {
                   setFormOpen(true);
                 }}
               >
-                <Pencil className="h-3.5 w-3.5" /> Edit transaction
+                <Pencil className="fin-h-3-5 fin-w-3-5" /> Edit transaction
               </Button>
             </>
           ) : null
@@ -688,23 +688,23 @@ export function TransactionsPage() {
       >
         {detail ? (
           <div>
-            <div className="flex flex-col items-center rounded-3xl bg-surface-2 py-6">
+            <div className="fin-flex fin-flex-col fin-items-center fin-rounded-3xl fin-bg-surface-2 fin-py-6">
               <CategoryIcon category={detail.category} size="lg" />
-              <p className="mt-3 text-2xl font-extrabold tracking-tightest text-ink">
+              <p className="fin-mt-3 fin-text-2xl fin-font-extrabold fin-tracking-tightest fin-text-ink">
                 <Money
                   value={detail.type === "income" ? detail.amount : -detail.amount}
                   signed={detail.type === "income"}
                 />
               </p>
-              <p className="mt-1 text-xs font-medium text-muted">{detail.description}</p>
-              <div className="mt-3 flex items-center gap-1.5">
+              <p className="fin-mt-1 fin-text-xs fin-font-medium fin-text-muted">{detail.description}</p>
+              <div className="fin-mt-3 fin-flex fin-items-center fin-gap-1-5">
                 <Badge variant="accent">{detail.type}</Badge>
                 <Badge variant={detail.status === "cleared" ? "positive" : "warning"}>
                   {detail.status}
                 </Badge>
               </div>
             </div>
-            <div className="mt-4">
+            <div className="fin-mt-4">
               <DetailRow label="Date">{formatDate(detail.date)}</DetailRow>
               <DetailRow label="Category">
                 {detail.category}
@@ -788,27 +788,27 @@ export function TransactionsPage() {
                 setFileName("");
               }}
             >
-              <Upload className="h-3.5 w-3.5" />
+              <Upload className="fin-h-3-5 fin-w-3-5" />
               Import {importResult?.rows.length ?? 0} transactions
             </Button>
           </>
         }
       >
-        <div className="space-y-4">
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-ink/15 bg-surface-2/60 px-4 py-8 text-center transition hover:border-accent-strong/50 hover:bg-accent/[0.04]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-accent-strong dark:text-accent">
-              <Upload className="h-4 w-4" />
+        <div className="fin-space-y-4">
+          <label className="fin-flex fin-cursor-pointer fin-flex-col fin-items-center fin-justify-center fin-rounded-2xl fin-border fin-border-dashed fin-border-ink-15 fin-bg-surface-2-60 fin-px-4 fin-py-8 fin-text-center fin-transition fin-hover-border-accent-strong-50 fin-hover-bg-accent-0-04">
+            <span className="fin-flex fin-h-10 fin-w-10 fin-items-center fin-justify-center fin-rounded-full fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
+              <Upload className="fin-h-4 fin-w-4" />
             </span>
-            <span className="mt-3 text-xs font-bold text-ink">
+            <span className="fin-mt-3 fin-text-xs fin-font-bold fin-text-ink">
               {fileName || "Choose a CSV file"}
             </span>
-            <span className="mt-1 text-[10px] text-muted">
+            <span className="fin-mt-1 fin-text-10px fin-text-muted">
               Comma-separated values · max a few thousand rows
             </span>
             <input
               type="file"
               accept=".csv,text/csv"
-              className="sr-only"
+              className="fin-sr-only"
               onChange={async (event) => {
                 const file = event.target.files?.[0];
                 if (!file) return;
@@ -819,55 +819,55 @@ export function TransactionsPage() {
             />
           </label>
 
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-[10px] text-muted">
+          <div className="fin-flex fin-items-center fin-justify-between fin-gap-2">
+            <p className="fin-text-10px fin-text-muted">
               Expected headers: Date, Description, Amount, Type, Category, Account, Status, Notes.
             </p>
             <button
               type="button"
               onClick={() => downloadFile("finora-import-template.csv", CSV_TEMPLATE, "text/csv")}
-              className="shrink-0 text-[10px] font-bold text-accent-strong hover:underline dark:text-accent"
+              className="fin-shrink-0 fin-text-10px fin-font-bold fin-text-accent-strong fin-hover-underline fin-dark-text-accent"
             >
               Download template
             </button>
           </div>
 
           {importResult ? (
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-ink/[0.03] px-3 py-2 text-[10px] font-semibold">
+            <div className="fin-space-y-3">
+              <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2 fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2 fin-text-10px fin-font-semibold">
                 <Badge variant="positive">{importResult.rows.length} ready</Badge>
                 <Badge variant={importResult.errors.length ? "negative" : "neutral"}>
                   {importResult.errors.length} issues
                 </Badge>
-                <span className="text-muted">{fileName}</span>
+                <span className="fin-text-muted">{fileName}</span>
               </div>
               {importResult.errors.length > 0 ? (
-                <div className="max-h-24 overflow-y-auto rounded-2xl bg-negative/5 p-3 text-[10px] leading-5 text-negative">
+                <div className="fin-max-h-24 fin-overflow-y-auto fin-rounded-2xl fin-bg-negative-5 fin-p-3 fin-text-10px fin-leading-5 fin-text-negative">
                   {importResult.errors.map((error, index) => (
                     <p key={index}>{error}</p>
                   ))}
                 </div>
               ) : null}
               {importResult.rows.length > 0 ? (
-                <div className="overflow-hidden rounded-2xl border border-ink/[0.07]">
-                  <table className="w-full text-left text-[10px]">
-                    <thead className="bg-surface-2 text-[9px] uppercase tracking-[0.08em] text-muted">
+                <div className="fin-overflow-hidden fin-rounded-2xl fin-border fin-border-ink-0-07">
+                  <table className="fin-w-full fin-text-left fin-text-10px">
+                    <thead className="fin-bg-surface-2 fin-text-9px fin-uppercase fin-tracking-0-08em fin-text-muted">
                       <tr>
-                        <th className="px-3 py-2">Date</th>
-                        <th className="px-3 py-2">Description</th>
-                        <th className="px-3 py-2">Type</th>
-                        <th className="px-3 py-2 text-right">Amount</th>
+                        <th className="fin-px-3 fin-py-2">Date</th>
+                        <th className="fin-px-3 fin-py-2">Description</th>
+                        <th className="fin-px-3 fin-py-2">Type</th>
+                        <th className="fin-px-3 fin-py-2 fin-text-right">Amount</th>
                       </tr>
                     </thead>
                     <tbody>
                       {importResult.rows.slice(0, 5).map((row, index) => (
-                        <tr key={index} className="border-t border-ink/[0.05]">
-                          <td className="px-3 py-2 text-muted">{format(parseISO(row.date), "MMM d")}</td>
-                          <td className="max-w-[160px] truncate px-3 py-2 font-semibold text-ink">
+                        <tr key={index} className="fin-border-t fin-border-ink-0-05">
+                          <td className="fin-px-3 fin-py-2 fin-text-muted">{format(parseISO(row.date), "MMM d")}</td>
+                          <td className="fin-max-w-160px fin-truncate fin-px-3 fin-py-2 fin-font-semibold fin-text-ink">
                             {row.description}
                           </td>
-                          <td className="px-3 py-2 capitalize text-muted">{row.type}</td>
-                          <td className="px-3 py-2 text-right font-bold text-ink">
+                          <td className="fin-px-3 fin-py-2 fin-capitalize fin-text-muted">{row.type}</td>
+                          <td className="fin-px-3 fin-py-2 fin-text-right fin-font-bold fin-text-ink">
                             {money(row.amount)}
                           </td>
                         </tr>

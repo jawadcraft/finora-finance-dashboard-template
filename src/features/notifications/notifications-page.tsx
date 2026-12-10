@@ -87,66 +87,66 @@ export function NotificationsPage() {
                 toast.success("All notifications marked as read");
               }}
               disabled={unread.length === 0}
-              className="gap-1.5"
+              className="fin-gap-1-5"
             >
-              <CheckCheck className="h-4 w-4" /> Mark all read
+              <CheckCheck className="fin-h-4 fin-w-4" /> Mark all read
             </Button>
             <Button
               variant="outline"
               size="md"
               onClick={() => router.push("/settings/notifications")}
-              className="gap-1.5"
+              className="fin-gap-1-5"
             >
-              <Settings className="h-4 w-4" /> Settings
+              <Settings className="fin-h-4 fin-w-4" /> Settings
             </Button>
           </>
         }
       />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="flex items-center gap-3 p-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/25 text-accent-strong dark:text-accent">
-            <Bell className="h-4 w-4" />
+      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
+        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
+          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-accent-25 fin-text-accent-strong fin-dark-text-accent">
+            <Bell className="fin-h-4 fin-w-4" />
           </span>
           <div>
-            <p className="text-[9px] font-medium text-muted">Unread</p>
-            <p className="text-lg font-extrabold leading-none text-ink">{unread.length}</p>
+            <p className="fin-text-9px fin-font-medium fin-text-muted">Unread</p>
+            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{unread.length}</p>
           </div>
         </Card>
-        <Card className="flex items-center gap-3 p-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sand/50 text-[#7A5E1E] dark:text-sand">
-            <Receipt className="h-4 w-4" />
+        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
+          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-sand-50 fin-text-7a5e1e fin-dark-text-sand">
+            <Receipt className="fin-h-4 fin-w-4" />
           </span>
           <div>
-            <p className="text-[9px] font-medium text-muted">Bills & subscriptions</p>
-            <p className="text-lg font-extrabold leading-none text-ink">
+            <p className="fin-text-9px fin-font-medium fin-text-muted">Bills & subscriptions</p>
+            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">
               {notifications.filter((notification) => notification.type === "bill").length}
             </p>
           </div>
         </Card>
-        <Card className="flex items-center gap-3 p-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-negative/10 text-negative">
-            <ShieldCheck className="h-4 w-4" />
+        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
+          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-negative-10 fin-text-negative">
+            <ShieldCheck className="fin-h-4 fin-w-4" />
           </span>
           <div>
-            <p className="text-[9px] font-medium text-muted">Security alerts</p>
-            <p className="text-lg font-extrabold leading-none text-ink">
+            <p className="fin-text-9px fin-font-medium fin-text-muted">Security alerts</p>
+            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">
               {notifications.filter((notification) => notification.type === "security").length}
             </p>
           </div>
         </Card>
-        <Card className="flex items-center gap-3 p-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink/[0.05] text-muted">
-            <Inbox className="h-4 w-4" />
+        <Card className="fin-flex fin-items-center fin-gap-3 fin-p-4">
+          <span className="fin-flex fin-h-9 fin-w-9 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-05 fin-text-muted">
+            <Inbox className="fin-h-4 fin-w-4" />
           </span>
           <div>
-            <p className="text-[9px] font-medium text-muted">All notifications</p>
-            <p className="text-lg font-extrabold leading-none text-ink">{notifications.length}</p>
+            <p className="fin-text-9px fin-font-medium fin-text-muted">All notifications</p>
+            <p className="fin-text-lg fin-font-extrabold fin-leading-none fin-text-ink">{notifications.length}</p>
           </div>
         </Card>
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="fin-mb-3 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-2">
         <Tabs
           items={[
             { value: "all", label: "All", count: notifications.length },
@@ -159,12 +159,12 @@ export function NotificationsPage() {
           onValueChange={setTab}
           size="sm"
         />
-        <p className="text-[10px] font-medium text-muted">{filtered.length} shown</p>
+        <p className="fin-text-10px fin-font-medium fin-text-muted">{filtered.length} shown</p>
       </div>
 
-      <Card className="overflow-hidden">
+      <Card className="fin-overflow-hidden">
         {filtered.length === 0 ? (
-          <div className="p-4">
+          <div className="fin-p-4">
             <EmptyState
               icon={Bell}
               title={tab === "unread" ? "You're all caught up" : "No notifications here"}
@@ -173,7 +173,7 @@ export function NotificationsPage() {
             />
           </div>
         ) : (
-          <div className="divide-y divide-ink/[0.05]">
+          <div className="fin-divide-y fin-divide-ink-0-05">
             {filtered.map((notification) => {
               const meta = TYPE_META[notification.type];
               const Icon = meta.icon;
@@ -181,46 +181,46 @@ export function NotificationsPage() {
                 <div
                   key={notification.id}
                   className={cn(
-                    "group flex items-start gap-3 p-3.5 transition hover:bg-ink/[0.025] sm:p-4",
-                    !notification.read && "bg-accent/[0.04]",
+                    "fin-group fin-flex fin-items-start fin-gap-3 fin-p-3-5 fin-transition fin-hover-bg-ink-0-025 fin-sm-p-4",
+                    !notification.read && "fin-bg-accent-0-04",
                   )}
                 >
                   <span
-                    className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#14201A]"
+                    className="fin-mt-0-5 fin-flex fin-h-9 fin-w-9 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
                     style={{ backgroundColor: meta.color }}
                   >
-                    <Icon className="h-3.5 w-3.5" />
+                    <Icon className="fin-h-3-5 fin-w-3-5" />
                   </span>
                   <button
                     type="button"
                     onClick={() => open(notification)}
-                    className="min-w-0 flex-1 text-left"
+                    className="fin-min-w-0 fin-flex-1 fin-text-left"
                   >
-                    <span className="flex items-center gap-2">
-                      <span className="truncate text-[11px] font-bold text-ink">
+                    <span className="fin-flex fin-items-center fin-gap-2">
+                      <span className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">
                         {notification.title}
                       </span>
                       {!notification.read ? (
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-strong" />
+                        <span className="fin-h-1-5 fin-w-1-5 fin-shrink-0 fin-rounded-full fin-bg-accent-strong" />
                       ) : null}
                     </span>
-                    <span className="mt-0.5 block text-[10px] leading-5 text-muted">
+                    <span className="fin-mt-0-5 fin-block fin-text-10px fin-leading-5 fin-text-muted">
                       {notification.message}
                     </span>
-                    <span className="mt-1 flex items-center gap-2 text-[8px] font-medium text-muted">
+                    <span className="fin-mt-1 fin-flex fin-items-center fin-gap-2 fin-text-8px fin-font-medium fin-text-muted">
                       {relativeTime(notification.createdAt)}
-                      <span className="h-0.5 w-0.5 rounded-full bg-current" />
+                      <span className="fin-h-0-5 fin-w-0-5 fin-rounded-full fin-bg-current" />
                       {meta.label}
                     </span>
                   </button>
-                  <Badge variant={notification.read ? "neutral" : "accent"} className="mt-1 hidden sm:inline-flex">
+                  <Badge variant={notification.read ? "neutral" : "accent"} className="fin-mt-1 fin-hidden fin-sm-inline-flex">
                     {notification.read ? "read" : "new"}
                   </Badge>
                   <Dropdown
                     label={`Actions for ${notification.title}`}
-                    trigger={<MoreHorizontal className="h-3.5 w-3.5" />}
-                    triggerClassName="h-7 w-7 text-muted hover:bg-ink/5 hover:text-ink"
-                    contentClassName="w-44"
+                    trigger={<MoreHorizontal className="fin-h-3-5 fin-w-3-5" />}
+                    triggerClassName="fin-h-7 fin-w-7 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+                    contentClassName="fin-w-44"
                   >
                     <DropdownItem icon={ArrowUpRight} onSelect={() => open(notification)}>
                       Open
@@ -251,14 +251,14 @@ export function NotificationsPage() {
         )}
       </Card>
 
-      <SectionCard className="mt-4" title="Stay in control" subtitle="Choose what reaches you and how">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="max-w-lg text-[10px] leading-5 text-muted">
+      <SectionCard className="fin-mt-4" title="Stay in control" subtitle="Choose what reaches you and how">
+        <div className="fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-3">
+          <p className="fin-max-w-lg fin-text-10px fin-leading-5 fin-text-muted">
             Notification preferences are stored locally with your workspace. You can fine-tune
             bill reminders, budget alerts and security updates at any time.
           </p>
-          <Button size="sm" onClick={() => router.push("/settings/notifications")} className="gap-1.5">
-            <Settings className="h-3.5 w-3.5" /> Open notification settings
+          <Button size="sm" onClick={() => router.push("/settings/notifications")} className="fin-gap-1-5">
+            <Settings className="fin-h-3-5 fin-w-3-5" /> Open notification settings
           </Button>
         </div>
       </SectionCard>

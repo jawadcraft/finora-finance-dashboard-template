@@ -169,7 +169,7 @@ export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => 
       <div className="profile-sheet-hero">
         <div className="profile-sheet-identity">
           <Avatar name={profile.name} color={profile.avatarColor} size="lg" />
-          <div className="min-w-0">
+          <div className="fin-min-w-0">
             <p className="profile-sheet-name">{profile.name}</p>
             <p className="profile-sheet-email">{profile.email}</p>
             <div className="profile-sheet-badges">

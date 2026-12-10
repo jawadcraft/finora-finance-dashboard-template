@@ -72,15 +72,15 @@ export function TransferForm({ onDone }: { onDone?: () => void }) {
 
   if (accounts.length < 2) {
     return (
-      <div className="rounded-2xl bg-sand/30 p-4 text-xs leading-5 text-muted">
+      <div className="fin-rounded-2xl fin-bg-sand-30 fin-p-4 fin-text-xs fin-leading-5 fin-text-muted">
         You need at least two accounts to transfer money. Add another account first.
       </div>
     );
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
+      <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
         <Field label="From account" error={form.formState.errors.fromAccountId?.message}>
           <Select {...form.register("fromAccountId")}>
             {accounts.map((account) => (
@@ -101,7 +101,7 @@ export function TransferForm({ onDone }: { onDone?: () => void }) {
         </Field>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
         <Field label="Amount" error={form.formState.errors.amount?.message}>
           <Input type="number" min="0" step="0.01" placeholder="0.00" {...form.register("amount")} />
         </Field>
@@ -117,8 +117,8 @@ export function TransferForm({ onDone }: { onDone?: () => void }) {
         <Textarea rows={2} placeholder="Anything to remember?" {...form.register("notes")} />
       </Field>
 
-      <Button type="submit" size="sm" className="w-full gap-1.5">
-        <ArrowLeftRight className="h-3.5 w-3.5" /> Transfer money
+      <Button type="submit" size="sm" className="fin-w-full fin-gap-1-5">
+        <ArrowLeftRight className="fin-h-3-5 fin-w-3-5" /> Transfer money
       </Button>
     </form>
   );

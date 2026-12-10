@@ -149,7 +149,7 @@ export function TransactionForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
       <Tabs
         items={[
           { value: "expense", label: "Expense", icon: ArrowUpRight },
@@ -161,7 +161,7 @@ export function TransactionForm({
         fullWidth
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label="Amount" error={form.formState.errors.amount?.message} htmlFor="tx-amount">
           <Input
             id="tx-amount"
@@ -186,7 +186,7 @@ export function TransactionForm({
         />
       </Field>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label="Category" error={form.formState.errors.category?.message}>
           <Select
             value={category}
@@ -217,7 +217,7 @@ export function TransactionForm({
         </Field>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label={type === "transfer" ? "From account" : "Account"} error={form.formState.errors.accountId?.message}>
           <Select {...form.register("accountId")}>
             {accounts.map((account) => (
@@ -265,7 +265,7 @@ export function TransactionForm({
         <Textarea rows={3} placeholder="Anything worth remembering?" {...form.register("notes")} />
       </Field>
 
-      <div className="rounded-2xl bg-ink/[0.03] p-3">
+      <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
         <Switch
           checked={Boolean(form.watch("recurring"))}
           onCheckedChange={(checked) => form.setValue("recurring", checked)}
@@ -274,12 +274,12 @@ export function TransactionForm({
         />
       </div>
 
-      <div className="flex items-center justify-end gap-2 border-t border-ink/[0.06] pt-4">
+      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm" loading={form.formState.isSubmitting}>
-          <Save className="h-3.5 w-3.5" />
+          <Save className="fin-h-3-5 fin-w-3-5" />
           {transaction ? "Save changes" : "Add transaction"}
         </Button>
       </div>

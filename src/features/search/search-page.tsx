@@ -172,30 +172,30 @@ export function SearchPage() {
         breadcrumbs={[{ label: "Search" }]}
       />
 
-      <Card className="p-3 sm:p-4">
+      <Card className="fin-p-3 fin-sm-p-4">
         <form onSubmit={submit}>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <div className="fin-relative">
+            <Search className="fin-pointer-events-none fin-absolute fin-left-4 fin-top-1-2 fin-h-4 fin-w-4 fin-neg-translate-y-1-2 fin-text-muted" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               autoFocus
               placeholder="Search everything in Finora…"
               aria-label="Search everything"
-              className="h-12 w-full rounded-full border border-ink/10 bg-surface-2/60 pl-11 pr-24 text-sm font-medium text-ink outline-none transition placeholder:text-muted focus:border-accent-strong focus:ring-4 focus:ring-accent/20"
+              className="fin-h-12 fin-w-full fin-rounded-full fin-border fin-border-ink-10 fin-bg-surface-2-60 fin-pl-11 fin-pr-24 fin-text-sm fin-font-medium fin-text-ink fin-outline-none fin-transition fin-placeholder-text-muted fin-focus-border-accent-strong fin-focus-ring-4 fin-focus-ring-accent-20"
             />
-            <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
+            <div className="fin-absolute fin-right-2 fin-top-1-2 fin-flex fin-neg-translate-y-1-2 fin-items-center fin-gap-1">
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="rounded-full p-1.5 text-muted transition hover:bg-ink/5 hover:text-ink"
+                  className="fin-rounded-full fin-p-1-5 fin-text-muted fin-transition fin-hover-bg-ink-5 fin-hover-text-ink"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="fin-h-3-5 fin-w-3-5" />
                 </button>
               ) : null}
-              <Button type="submit" size="sm" className="hidden sm:inline-flex">
+              <Button type="submit" size="sm" className="fin-hidden fin-sm-inline-flex">
                 Search
               </Button>
             </div>
@@ -204,48 +204,48 @@ export function SearchPage() {
       </Card>
 
       {!query.trim() ? (
-        <div className="mt-4 grid gap-4 xl:grid-cols-12">
-          <SectionCard className="xl:col-span-5" title="Try searching for" subtitle="A few ideas from your workspace">
-            <div className="flex flex-wrap gap-1.5">
+        <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
+          <SectionCard className="fin-xl-col-span-5" title="Try searching for" subtitle="A few ideas from your workspace">
+            <div className="fin-flex fin-flex-wrap fin-gap-1-5">
               {SUGGESTIONS.map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
                   onClick={() => setQuery(suggestion)}
-                  className="rounded-full bg-ink/[0.04] px-3 py-1.5 text-[10px] font-bold text-muted transition hover:bg-accent/20 hover:text-ink"
+                  className="fin-rounded-full fin-bg-ink-0-04 fin-px-3 fin-py-1-5 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-bg-accent-20 fin-hover-text-ink"
                 >
                   {suggestion}
                 </button>
               ))}
             </div>
-            <div className="mt-5 rounded-2xl bg-accent/10 p-3 text-[10px] leading-5 text-muted">
-              Tip: press <kbd className="rounded border border-ink/10 bg-surface px-1 py-0.5 text-[9px] font-bold">⌘K</kbd>{" "}
+            <div className="fin-mt-5 fin-rounded-2xl fin-bg-accent-10 fin-p-3 fin-text-10px fin-leading-5 fin-text-muted">
+              Tip: press <kbd className="fin-rounded fin-border fin-border-ink-10 fin-bg-surface fin-px-1 fin-py-0-5 fin-text-9px fin-font-bold">⌘K</kbd>{" "}
               anywhere for the quick command palette.
             </div>
           </SectionCard>
 
-          <SectionCard className="xl:col-span-7" title="Recent transactions" subtitle="Jump back into your latest activity">
+          <SectionCard className="fin-xl-col-span-7" title="Recent transactions" subtitle="Jump back into your latest activity">
             {recent.length === 0 ? (
-              <p className="py-8 text-center text-xs text-muted">No transactions yet.</p>
+              <p className="fin-py-8 fin-text-center fin-text-xs fin-text-muted">No transactions yet.</p>
             ) : (
-              <div className="divide-y divide-ink/[0.05]">
+              <div className="fin-divide-y fin-divide-ink-0-05">
                 {recent.map((transaction) => (
                   <Link
                     key={transaction.id}
                     href={`/transactions?q=${encodeURIComponent(transaction.description)}`}
-                    className="flex items-center gap-3 py-2.5 transition hover:opacity-70"
+                    className="fin-flex fin-items-center fin-gap-3 fin-py-2-5 fin-transition fin-hover-opacity-70"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink/[0.04] text-muted">
-                      <ReceiptText className="h-3.5 w-3.5" />
+                    <span className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-xl fin-bg-ink-0-04 fin-text-muted">
+                      <ReceiptText className="fin-h-3-5 fin-w-3-5" />
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] font-bold text-ink">{transaction.description}</p>
-                      <p className="text-[9px] text-muted">{transaction.category}</p>
+                    <div className="fin-min-w-0 fin-flex-1">
+                      <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{transaction.description}</p>
+                      <p className="fin-text-9px fin-text-muted">{transaction.category}</p>
                     </div>
                     <Money
                       value={transaction.type === "income" ? transaction.amount : -transaction.amount}
                       signed={transaction.type === "income"}
-                      className="text-[10px] font-extrabold text-ink"
+                      className="fin-text-10px fin-font-extrabold fin-text-ink"
                     />
                   </Link>
                 ))}
@@ -254,22 +254,22 @@ export function SearchPage() {
           </SectionCard>
         </div>
       ) : results.length === 0 ? (
-        <div className="mt-4 rounded-card border border-ink/[0.07] bg-surface p-6 shadow-card">
-          <div className="flex flex-col items-center py-12 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/20 text-accent-strong dark:text-accent">
-              <SearchX className="h-5 w-5" />
+        <div className="fin-mt-4 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-6 fin-shadow-card">
+          <div className="fin-flex fin-flex-col fin-items-center fin-py-12 fin-text-center">
+            <span className="fin-flex fin-h-12 fin-w-12 fin-items-center fin-justify-center fin-rounded-2xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
+              <SearchX className="fin-h-5 fin-w-5" />
             </span>
-            <p className="mt-4 text-sm font-extrabold text-ink">No results for “{query}”</p>
-            <p className="mt-1 max-w-sm text-xs leading-5 text-muted">
+            <p className="fin-mt-4 fin-text-sm fin-font-extrabold fin-text-ink">No results for “{query}”</p>
+            <p className="fin-mt-1 fin-max-w-sm fin-text-xs fin-leading-5 fin-text-muted">
               Try a shorter term, a merchant name, an account, or one of the suggested searches.
             </p>
-            <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+            <div className="fin-mt-4 fin-flex fin-flex-wrap fin-justify-center fin-gap-1-5">
               {SUGGESTIONS.map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
                   onClick={() => setQuery(suggestion)}
-                  className="rounded-full bg-ink/[0.04] px-3 py-1.5 text-[10px] font-bold text-muted transition hover:text-ink"
+                  className="fin-rounded-full fin-bg-ink-0-04 fin-px-3 fin-py-1-5 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
                 >
                   {suggestion}
                 </button>
@@ -278,10 +278,10 @@ export function SearchPage() {
           </div>
         </div>
       ) : (
-        <div className="mt-4 space-y-4">
-          <div className="flex items-center justify-between">
-            <p className="text-[11px] font-semibold text-muted">
-              {results.length} results for <span className="font-extrabold text-ink">“{query}”</span>
+        <div className="fin-mt-4 fin-space-y-4">
+          <div className="fin-flex fin-items-center fin-justify-between">
+            <p className="fin-text-11px fin-font-semibold fin-text-muted">
+              {results.length} results for <span className="fin-font-extrabold fin-text-ink">“{query}”</span>
             </p>
             <Button variant="ghost" size="sm" onClick={() => setQuery("")}>
               Clear
@@ -289,29 +289,29 @@ export function SearchPage() {
           </div>
           {grouped.map(([group, items]) => (
             <SectionCard key={group} title={group} subtitle={`${items.length} matching ${items.length === 1 ? "item" : "items"}`}>
-              <div className="divide-y divide-ink/[0.05]">
+              <div className="fin-divide-y fin-divide-ink-0-05">
                 {items.slice(0, 8).map((item) => (
                   <Link
                     key={item.id}
                     href={item.href}
-                    className="group flex items-center gap-3 py-2.5 transition hover:opacity-75"
+                    className="fin-group fin-flex fin-items-center fin-gap-3 fin-py-2-5 fin-transition fin-hover-opacity-75"
                   >
                     <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#14201A]"
+                      className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
                       style={{ backgroundColor: item.color }}
                     >
-                      <item.icon className="h-3.5 w-3.5" />
+                      <item.icon className="fin-h-3-5 fin-w-3-5" />
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] font-bold text-ink">{item.title}</p>
-                      <p className="truncate text-[9px] text-muted">{item.subtitle}</p>
+                    <div className="fin-min-w-0 fin-flex-1">
+                      <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{item.title}</p>
+                      <p className="fin-truncate fin-text-9px fin-text-muted">{item.subtitle}</p>
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted/40 transition group-hover:text-muted" />
+                    <ArrowUpRight className="fin-h-3-5 fin-w-3-5 fin-shrink-0 fin-text-muted-40 fin-transition fin-group-hover-text-muted" />
                   </Link>
                 ))}
               </div>
               {items.length > 8 ? (
-                <p className="mt-2 text-center text-[9px] text-muted">
+                <p className="fin-mt-2 fin-text-center fin-text-9px fin-text-muted">
                   +{items.length - 8} more · refine your search
                 </p>
               ) : null}

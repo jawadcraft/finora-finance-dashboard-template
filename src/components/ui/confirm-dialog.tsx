@@ -50,7 +50,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="rounded-2xl bg-ink/[0.03] p-4 text-xs leading-5 text-muted">
+      <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-4 fin-text-xs fin-leading-5 fin-text-muted">
         This action is applied to your locally stored demo data. You can reset the demo workspace
         from Preferences if you need to start over.
       </div>

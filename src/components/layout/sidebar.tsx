@@ -38,21 +38,21 @@ function NavLink({
       onClick={onNavigate}
       title={collapsed ? item.label : undefined}
       className={cn(
-        "group relative flex items-center gap-3 rounded-xl py-2.5 text-[12px] font-semibold transition-all duration-200",
-        collapsed ? "justify-center px-0" : "px-3",
+        "fin-group fin-relative fin-flex fin-items-center fin-gap-3 fin-rounded-xl fin-py-2-5 fin-text-12px fin-font-semibold fin-transition-all fin-duration-200",
+        collapsed ? "fin-justify-center fin-px-0" : "fin-px-3",
         active
-          ? "bg-ink text-surface shadow-sm"
-          : "text-ink/75 hover:bg-ink/[0.045] hover:text-ink",
+          ? "fin-bg-ink fin-text-surface fin-shadow-sm"
+          : "fin-text-ink-75 fin-hover-bg-ink-0-045 fin-hover-text-ink",
       )}
       aria-current={active ? "page" : undefined}
     >
-      <Icon className="h-4 w-4 shrink-0" strokeWidth={active ? 2.3 : 1.9} />
-      {!collapsed ? <span className="truncate">{item.label}</span> : null}
+      <Icon className="fin-h-4 fin-w-4 fin-shrink-0" strokeWidth={active ? 2.3 : 1.9} />
+      {!collapsed ? <span className="fin-truncate">{item.label}</span> : null}
       {active ? (
         <span
           className={cn(
-            "ml-auto h-1.5 w-1.5 rounded-full bg-accent",
-            collapsed && "absolute right-2 top-2 ml-0",
+            "fin-ml-auto fin-h-1-5 fin-w-1-5 fin-rounded-full fin-bg-accent",
+            collapsed && "fin-absolute fin-right-2 fin-top-2 fin-ml-0",
           )}
         />
       ) : null}
@@ -61,9 +61,9 @@ function NavLink({
 }
 
 function SectionLabel({ children, collapsed }: { children: React.ReactNode; collapsed: boolean }) {
-  if (collapsed) return <div className="mx-auto my-3 h-px w-6 bg-ink/10" />;
+  if (collapsed) return <div className="fin-mx-auto fin-my-3 fin-h-px fin-w-6 fin-bg-ink-10" />;
   return (
-    <p className="mb-1.5 mt-5 px-3 text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+    <p className="fin-mb-1-5 fin-mt-5 fin-px-3 fin-text-9px fin-font-bold fin-uppercase fin-tracking-0-18em fin-text-muted">
       {children}
     </p>
   );
@@ -84,16 +84,16 @@ function SidebarInner({
   const isDark = useIsDark();
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className={cn("flex items-center gap-2.5 px-2 pb-5 pt-1", collapsed && "justify-center px-0")}>
-        <Link href="/" onClick={onNavigate} className="flex min-w-0 items-center gap-2.5">
+    <div className="fin-flex fin-h-full fin-min-h-0 fin-flex-col">
+      <div className={cn("fin-flex fin-items-center fin-gap-2-5 fin-px-2 fin-pb-5 fin-pt-1", collapsed && "fin-justify-center fin-px-0")}>
+        <Link href="/" onClick={onNavigate} className="fin-flex fin-min-w-0 fin-items-center fin-gap-2-5">
           <Logo tone="dark" />
           {!collapsed ? (
-            <span className="min-w-0">
-              <span className="block text-[8px] font-bold uppercase tracking-[0.24em] text-muted">
+            <span className="fin-min-w-0">
+              <span className="fin-block fin-text-8px fin-font-bold fin-uppercase fin-tracking-0-24em fin-text-muted">
                 Finance workspace
               </span>
-              <span className="block font-display text-[21px] font-semibold leading-tight tracking-[-0.03em] text-ink">
+              <span className="fin-block fin-font-display fin-text-21px fin-font-semibold fin-leading-tight fin-tracking-0-03em fin-text-ink">
                 Finora
               </span>
             </span>
@@ -102,10 +102,10 @@ function SidebarInner({
       </div>
 
       <nav
-        className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1 pb-2 no-scrollbar"
+        className="fin-min-h-0 fin-flex-1 fin-overflow-y-auto fin-overflow-x-hidden fin-px-1 fin-pb-2 fin-no-scrollbar"
         aria-label="Main navigation"
       >
-        <div className="space-y-0.5">
+        <div className="fin-space-y-0-5">
           {PRIMARY_NAV.map((item) => (
             <NavLink
               key={item.href}
@@ -117,7 +117,7 @@ function SidebarInner({
           ))}
         </div>
         <SectionLabel collapsed={collapsed}>Workspace</SectionLabel>
-        <div className="space-y-0.5">
+        <div className="fin-space-y-0-5">
           {WORKSPACE_NAV.map((item) => (
             <NavLink
               key={item.href}
@@ -129,7 +129,7 @@ function SidebarInner({
           ))}
         </div>
         <SectionLabel collapsed={collapsed}>Account</SectionLabel>
-        <div className="space-y-0.5">
+        <div className="fin-space-y-0-5">
           {ACCOUNT_NAV.map((item) => (
             <NavLink
               key={item.href}
@@ -142,45 +142,45 @@ function SidebarInner({
         </div>
       </nav>
 
-      <div className={cn("mt-2 border-t border-ink/[0.07] px-1 pt-3", collapsed && "px-1")}>
+      <div className={cn("fin-mt-2 fin-border-t fin-border-ink-0-07 fin-px-1 fin-pt-3", collapsed && "fin-px-1")}>
         {!collapsed ? (
-          <div className="mb-2 flex items-center gap-2 rounded-xl bg-ink/[0.035] p-2">
+          <div className="fin-mb-2 fin-flex fin-items-center fin-gap-2 fin-rounded-xl fin-bg-ink-0-035 fin-p-2">
             <Avatar name={profile.name} color={profile.avatarColor} size="sm" />
-            <Link href="/profile" onClick={onNavigate} className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-bold text-ink">{profile.name}</p>
-              <p className="truncate text-[9px] text-muted">{profile.email}</p>
+            <Link href="/profile" onClick={onNavigate} className="fin-min-w-0 fin-flex-1">
+              <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{profile.name}</p>
+              <p className="fin-truncate fin-text-9px fin-text-muted">{profile.email}</p>
             </Link>
             <Link
               href="/login"
               onClick={onNavigate}
               aria-label="Sign out"
-              className="rounded-full p-1.5 text-muted transition hover:bg-ink/[0.06] hover:text-ink"
+              className="fin-rounded-full fin-p-1-5 fin-text-muted fin-transition fin-hover-bg-ink-0-06 fin-hover-text-ink"
             >
-              <LogOut className="h-3.5 w-3.5" />
+              <LogOut className="fin-h-3-5 fin-w-3-5" />
             </Link>
           </div>
         ) : null}
-        <div className={cn("flex items-center gap-1", collapsed ? "flex-col" : "justify-between")}>
+        <div className={cn("fin-flex fin-items-center fin-gap-1", collapsed ? "fin-flex-col" : "fin-justify-between")}>
           <button
             type="button"
             onClick={() => setPreferences({ theme: isDark ? "light" : "dark" })}
             title={isDark ? "Switch to light theme" : "Switch to dark theme"}
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition hover:bg-ink/[0.06] hover:text-ink"
+            className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-0-06 fin-hover-text-ink"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? <Sun className="fin-h-4 fin-w-4" /> : <Moon className="fin-h-4 fin-w-4" />}
           </button>
           {mobile ? (
-            <span className="text-[8px] font-medium text-muted">Demo data · local only</span>
+            <span className="fin-text-8px fin-font-medium fin-text-muted">Demo data · local only</span>
           ) : (
             <button
               type="button"
               onClick={() => setPreferences({ sidebarCollapsed: !collapsed })}
               title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition hover:bg-ink/[0.06] hover:text-ink"
+              className="fin-flex fin-h-8 fin-w-8 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-ink-0-06 fin-hover-text-ink"
             >
-              {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+              {collapsed ? <PanelLeftOpen className="fin-h-4 fin-w-4" /> : <PanelLeftClose className="fin-h-4 fin-w-4" />}
             </button>
           )}
         </div>
@@ -194,8 +194,8 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "no-print sticky top-0 hidden h-dvh shrink-0 border-r border-ink/[0.08] bg-surface px-2.5 py-4 transition-[width] duration-300 ease-out lg:flex lg:flex-col",
-        collapsed ? "w-[78px]" : "w-[252px]",
+        "fin-no-print fin-sticky fin-top-0 fin-hidden fin-h-dvh fin-shrink-0 fin-border-r fin-border-ink-0-08 fin-bg-surface fin-px-2-5 fin-py-4 fin-transition-width fin-duration-300 fin-ease-out fin-lg-flex fin-lg-flex-col",
+        collapsed ? "fin-w-78px" : "fin-w-252px",
       )}
       aria-label="Sidebar"
     >
@@ -212,14 +212,14 @@ export function MobileSidebar() {
   return (
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-[90] lg:hidden">
+        <div className="fin-fixed fin-inset-0 fin-z-90 fin-lg-hidden">
           <motion.div
             aria-hidden
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/35 backdrop-blur-[3px]"
+            className="fin-absolute fin-inset-0 fin-bg-ink-35 fin-backdrop-blur-3px"
           />
           <motion.aside
             ref={trapRef}
@@ -227,16 +227,16 @@ export function MobileSidebar() {
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-y-0 left-0 flex w-[290px] flex-col overflow-hidden rounded-r-card border-r border-ink/10 bg-surface p-2 text-ink shadow-float"
+            className="fin-absolute fin-inset-y-0 fin-left-0 fin-flex fin-w-290px fin-flex-col fin-overflow-hidden fin-rounded-r-card fin-border-r fin-border-ink-10 fin-bg-surface fin-p-2 fin-text-ink fin-shadow-float"
             aria-label="Mobile navigation"
           >
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close navigation"
-              className="absolute right-3 top-3 z-10 rounded-full p-2 text-muted transition hover:bg-ink/[0.06] hover:text-ink"
+              className="fin-absolute fin-right-3 fin-top-3 fin-z-10 fin-rounded-full fin-p-2 fin-text-muted fin-transition fin-hover-bg-ink-0-06 fin-hover-text-ink"
             >
-              <X className="h-4 w-4" />
+              <X className="fin-h-4 fin-w-4" />
             </button>
             <SidebarInner collapsed={false} mobile onNavigate={() => setOpen(false)} />
           </motion.aside>

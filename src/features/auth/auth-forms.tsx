@@ -32,11 +32,11 @@ function AuthHeading({
 }) {
   return (
     <div>
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="mt-2 font-display text-[32px] font-semibold leading-tight tracking-[-0.025em] text-ink">
-        {title} <span className="text-accent-strong dark:text-accent">{accent}</span>
+      <p className="fin-eyebrow">{eyebrow}</p>
+      <h1 className="fin-mt-2 fin-font-display fin-text-32px fin-font-semibold fin-leading-tight fin-tracking-0-025em fin-text-ink">
+        {title} <span className="fin-text-accent-strong fin-dark-text-accent">{accent}</span>
       </h1>
-      <p className="mt-1.5 text-xs leading-5 text-muted">{description}</p>
+      <p className="fin-mt-1-5 fin-text-xs fin-leading-5 fin-text-muted">{description}</p>
     </div>
   );
 }
@@ -64,7 +64,7 @@ export function LoginForm() {
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="mt-5 space-y-3.5 rounded-card border border-ink/[0.07] bg-surface p-5 shadow-card"
+        className="fin-mt-5 fin-space-y-3-5 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-5 fin-shadow-card"
       >
         <Field label="Email" htmlFor="login-email" error={form.formState.errors.email?.message}>
           <Input id="login-email" type="email" placeholder="you@example.com" autoComplete="email" {...form.register("email")} />
@@ -72,31 +72,31 @@ export function LoginForm() {
         <Field label="Password" htmlFor="login-password" error={form.formState.errors.password?.message}>
           <Input id="login-password" type="password" placeholder="••••••••" autoComplete="current-password" {...form.register("password")} />
         </Field>
-        <div className="flex items-center justify-between gap-2">
-          <label className="flex cursor-pointer items-center gap-1.5 text-[10px] font-medium text-muted">
+        <div className="fin-flex fin-items-center fin-justify-between fin-gap-2">
+          <label className="fin-flex fin-cursor-pointer fin-items-center fin-gap-1-5 fin-text-10px fin-font-medium fin-text-muted">
             <input
               type="checkbox"
-              className="h-3.5 w-3.5 rounded border-ink/20 accent-accent-strong"
+              className="fin-h-3-5 fin-w-3-5 fin-rounded fin-border-ink-20 fin-accent-accent-strong"
               {...form.register("remember")}
             />
             Remember me
           </label>
-          <Link href="/forgot-password" className="text-[10px] font-bold text-accent-strong hover:underline dark:text-accent">
+          <Link href="/forgot-password" className="fin-text-10px fin-font-bold fin-text-accent-strong fin-hover-underline fin-dark-text-accent">
             Forgot password?
           </Link>
         </div>
-        <Button type="submit" className="w-full gap-1.5">
-          Sign in <ArrowRight className="h-4 w-4" />
+        <Button type="submit" className="fin-w-full fin-gap-1-5">
+          Sign in <ArrowRight className="fin-h-4 fin-w-4" />
         </Button>
       </form>
 
-      <div className="mt-3 rounded-2xl border border-dashed border-ink/15 bg-surface-2/60 p-3">
-        <div className="flex items-center justify-between gap-2">
+      <div className="fin-mt-3 fin-rounded-2xl fin-border fin-border-dashed fin-border-ink-15 fin-bg-surface-2-60 fin-p-3">
+        <div className="fin-flex fin-items-center fin-justify-between fin-gap-2">
           <div>
-            <p className="flex items-center gap-1.5 text-[9px] font-bold text-ink">
-              <Sparkles className="h-3 w-3 text-accent-strong dark:text-accent" /> Demo credentials
+            <p className="fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-font-bold fin-text-ink">
+              <Sparkles className="fin-h-3 fin-w-3 fin-text-accent-strong fin-dark-text-accent" /> Demo credentials
             </p>
-            <p className="mt-0.5 text-[8px] text-muted">maya@finora.demo · finora-demo</p>
+            <p className="fin-mt-0-5 fin-text-8px fin-text-muted">maya@finora.demo · finora-demo</p>
           </div>
           <button
             type="button"
@@ -104,16 +104,16 @@ export function LoginForm() {
               form.setValue("email", "maya@finora.demo");
               form.setValue("password", "finora-demo");
             }}
-            className="rounded-full bg-ink px-2.5 py-1.5 text-[8px] font-bold text-bg transition hover:opacity-90"
+            className="fin-rounded-full fin-bg-ink fin-px-2-5 fin-py-1-5 fin-text-8px fin-font-bold fin-text-bg fin-transition fin-hover-opacity-90"
           >
             Fill
           </button>
         </div>
       </div>
 
-      <p className="mt-4 text-center text-[10px] text-muted">
+      <p className="fin-mt-4 fin-text-center fin-text-10px fin-text-muted">
         New to Finora?{" "}
-        <Link href="/signup" className="font-bold text-ink hover:underline">
+        <Link href="/signup" className="fin-font-bold fin-text-ink fin-hover-underline">
           Create an account
         </Link>
       </p>
@@ -158,7 +158,7 @@ export function SignupForm() {
       />
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="mt-5 space-y-3.5 rounded-card border border-ink/[0.07] bg-surface p-5 shadow-card"
+        className="fin-mt-5 fin-space-y-3-5 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-5 fin-shadow-card"
       >
         <Field label="Full name" htmlFor="signup-name" error={form.formState.errors.name?.message}>
           <Input id="signup-name" placeholder="Maya Ellison" autoComplete="name" {...form.register("name")} />
@@ -166,7 +166,7 @@ export function SignupForm() {
         <Field label="Email" htmlFor="signup-email" error={form.formState.errors.email?.message}>
           <Input id="signup-email" type="email" placeholder="you@example.com" autoComplete="email" {...form.register("email")} />
         </Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
           <Field label="Password" htmlFor="signup-password" error={form.formState.errors.password?.message}>
             <Input id="signup-password" type="password" placeholder="••••••••" autoComplete="new-password" {...form.register("password")} />
           </Field>
@@ -175,10 +175,10 @@ export function SignupForm() {
           </Field>
         </div>
         <div>
-          <label className="flex cursor-pointer items-start gap-2 text-[9px] leading-4 text-muted">
+          <label className="fin-flex fin-cursor-pointer fin-items-start fin-gap-2 fin-text-9px fin-leading-4 fin-text-muted">
             <input
               type="checkbox"
-              className="mt-0.5 h-3.5 w-3.5 rounded border-ink/20 accent-accent-strong"
+              className="fin-mt-0-5 fin-h-3-5 fin-w-3-5 fin-rounded fin-border-ink-20 fin-accent-accent-strong"
               {...form.register("terms")}
             />
             <span>
@@ -187,17 +187,17 @@ export function SignupForm() {
             </span>
           </label>
           {form.formState.errors.terms ? (
-            <p className="field-error">{form.formState.errors.terms.message}</p>
+            <p className="fin-field-error">{form.formState.errors.terms.message}</p>
           ) : null}
         </div>
-        <Button type="submit" className="w-full gap-1.5">
-          Create account <ArrowRight className="h-4 w-4" />
+        <Button type="submit" className="fin-w-full fin-gap-1-5">
+          Create account <ArrowRight className="fin-h-4 fin-w-4" />
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-[10px] text-muted">
+      <p className="fin-mt-4 fin-text-center fin-text-10px fin-text-muted">
         Already have an account?{" "}
-        <Link href="/login" className="font-bold text-ink hover:underline">
+        <Link href="/login" className="fin-font-bold fin-text-ink fin-hover-underline">
           Sign in
         </Link>
       </p>
@@ -228,22 +228,22 @@ export function ForgotPasswordForm() {
           accent="sent"
           description="If this were a real deployment, a password reset email would arrive shortly."
         />
-        <div className="mt-5 rounded-card border border-ink/[0.07] bg-surface p-6 text-center shadow-card">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-positive/15 text-positive">
-            <CheckCircle2 className="h-6 w-6" />
+        <div className="fin-mt-5 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-6 fin-text-center fin-shadow-card">
+          <span className="fin-mx-auto fin-flex fin-h-12 fin-w-12 fin-items-center fin-justify-center fin-rounded-full fin-bg-positive-15 fin-text-positive">
+            <CheckCircle2 className="fin-h-6 fin-w-6" />
           </span>
-          <p className="mt-4 text-sm font-extrabold text-ink">We sent a link to</p>
-          <p className="mt-1 break-all text-xs font-semibold text-muted">{sent}</p>
-          <p className="mt-2 text-[9px] leading-4 text-muted">
+          <p className="fin-mt-4 fin-text-sm fin-font-extrabold fin-text-ink">We sent a link to</p>
+          <p className="fin-mt-1 fin-break-all fin-text-xs fin-font-semibold fin-text-muted">{sent}</p>
+          <p className="fin-mt-2 fin-text-9px fin-leading-4 fin-text-muted">
             Demo only: no email is actually sent and no password is changed.
           </p>
-          <Button className="mt-4 w-full" size="sm" onClick={() => router.push("/login")}>
+          <Button className="fin-mt-4 fin-w-full" size="sm" onClick={() => router.push("/login")}>
             Back to sign in
           </Button>
           <button
             type="button"
             onClick={() => setSent("")}
-            className="mt-3 text-[9px] font-bold text-muted hover:text-ink"
+            className="fin-mt-3 fin-text-9px fin-font-bold fin-text-muted fin-hover-text-ink"
           >
             Use a different email
           </button>
@@ -262,21 +262,21 @@ export function ForgotPasswordForm() {
       />
       <form
         onSubmit={form.handleSubmit((values) => setSent(values.email))}
-        className="mt-5 space-y-3.5 rounded-card border border-ink/[0.07] bg-surface p-5 shadow-card"
+        className="fin-mt-5 fin-space-y-3-5 fin-rounded-card fin-border fin-border-ink-0-07 fin-bg-surface fin-p-5 fin-shadow-card"
       >
         <Field label="Email" htmlFor="forgot-email" error={form.formState.errors.email?.message}>
           <Input id="forgot-email" type="email" placeholder="you@example.com" autoComplete="email" {...form.register("email")} />
         </Field>
-        <Button type="submit" className="w-full gap-1.5">
-          Send reset link <ArrowRight className="h-4 w-4" />
+        <Button type="submit" className="fin-w-full fin-gap-1-5">
+          Send reset link <ArrowRight className="fin-h-4 fin-w-4" />
         </Button>
-        <p className="text-center text-[8px] leading-4 text-muted">
+        <p className="fin-text-center fin-text-8px fin-leading-4 fin-text-muted">
           Demo form · no email is sent and no credentials leave this browser.
         </p>
       </form>
-      <p className="mt-4 text-center text-[10px] text-muted">
+      <p className="fin-mt-4 fin-text-center fin-text-10px fin-text-muted">
         Remembered it?{" "}
-        <Link href="/login" className="font-bold text-ink hover:underline">
+        <Link href="/login" className="fin-font-bold fin-text-ink fin-hover-underline">
           Back to sign in
         </Link>
       </p>

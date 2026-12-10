@@ -90,11 +90,11 @@ export function IncomeSourceForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
       <Field label="Source name" error={form.formState.errors.name?.message}>
         <Input placeholder="e.g. TechNova salary" {...form.register("name")} />
       </Field>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label="Type">
           <Select {...form.register("type")}>
             <option value="salary">Salary</option>
@@ -113,7 +113,7 @@ export function IncomeSourceForm({
           </Select>
         </Field>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label="Amount" error={form.formState.errors.amount?.message}>
           <Input type="number" min="0" step="0.01" placeholder="0.00" {...form.register("amount")} />
         </Field>
@@ -131,7 +131,7 @@ export function IncomeSourceForm({
         </Select>
       </Field>
       <Field label="Color">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
           {COLORS.map((swatch) => (
             <button
               key={swatch}
@@ -139,13 +139,13 @@ export function IncomeSourceForm({
               onClick={() => form.setValue("color", swatch)}
               aria-label={`Use color ${swatch}`}
               aria-pressed={color === swatch}
-              className={`h-8 w-8 rounded-full border-2 transition ${color === swatch ? "border-ink" : "border-transparent hover:scale-110"}`}
+              className={`fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition ${color === swatch ? "border-ink" : "border-transparent hover:scale-110"}`}
               style={{ backgroundColor: swatch }}
             />
           ))}
         </div>
       </Field>
-      <div className="rounded-2xl bg-ink/[0.03] p-3">
+      <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
         <Switch
           checked={form.watch("active")}
           onCheckedChange={(checked) => form.setValue("active", checked)}
@@ -154,12 +154,12 @@ export function IncomeSourceForm({
         />
       </div>
 
-      <div className="flex items-center justify-end gap-2 border-t border-ink/[0.06] pt-4">
+      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="h-3.5 w-3.5" /> {source ? "Save changes" : "Add source"}
+          <Save className="fin-h-3-5 fin-w-3-5" /> {source ? "Save changes" : "Add source"}
         </Button>
       </div>
     </form>

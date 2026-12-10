@@ -112,38 +112,38 @@ export function CalendarPage() {
               setMonth(startOfMonth(new Date()));
               setSelectedDay(new Date());
             }}
-            className="gap-1.5"
+            className="fin-gap-1-5"
           >
-            <CalendarDays className="h-4 w-4" /> Today
+            <CalendarDays className="fin-h-4 fin-w-4" /> Today
           </Button>
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-8">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+        <SectionCard className="fin-xl-col-span-8">
+          <div className="fin-mb-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-2">
             <div>
-              <h2 className="text-[15px] font-extrabold tracking-tight text-ink">
+              <h2 className="fin-text-15px fin-font-extrabold fin-tracking-tight fin-text-ink">
                 {format(month, "MMMM yyyy")}
               </h2>
-              <p className="mt-0.5 text-[10px] text-muted">
+              <p className="fin-mt-0-5 fin-text-10px fin-text-muted">
                 {events.filter((event) => isSameMonth(event.date, month)).length} money events this
                 month
               </p>
             </div>
-            <div className="flex items-center gap-1 rounded-full bg-ink/[0.04] p-1">
+            <div className="fin-flex fin-items-center fin-gap-1 fin-rounded-full fin-bg-ink-0-04 fin-p-1">
               <button
                 type="button"
                 onClick={() => setMonth((current) => subMonths(current, 1))}
                 aria-label="Previous month"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-muted transition hover:bg-surface hover:text-ink"
+                className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-surface fin-hover-text-ink"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <ChevronLeft className="fin-h-3-5 fin-w-3-5" />
               </button>
               <button
                 type="button"
                 onClick={() => setMonth(startOfMonth(new Date()))}
-                className="rounded-full px-2 text-[9px] font-bold text-muted transition hover:text-ink"
+                className="fin-rounded-full fin-px-2 fin-text-9px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
               >
                 Today
               </button>
@@ -151,16 +151,16 @@ export function CalendarPage() {
                 type="button"
                 onClick={() => setMonth((current) => addMonths(current, 1))}
                 aria-label="Next month"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-muted transition hover:bg-surface hover:text-ink"
+                className="fin-flex fin-h-7 fin-w-7 fin-items-center fin-justify-center fin-rounded-full fin-text-muted fin-transition fin-hover-bg-surface fin-hover-text-ink"
               >
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRight className="fin-h-3-5 fin-w-3-5" />
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-7 gap-1">
+          <div className="fin-grid fin-grid-cols-7 fin-gap-1">
             {Array.from({ length: 7 }, (_, index) => (
-              <div key={index} className="pb-1.5 text-center text-[8px] font-bold uppercase tracking-[0.08em] text-muted">
+              <div key={index} className="fin-pb-1-5 fin-text-center fin-text-8px fin-font-bold fin-uppercase fin-tracking-0-08em fin-text-muted">
                 {format(days[index], "EEE")}
               </div>
             ))}
@@ -175,42 +175,42 @@ export function CalendarPage() {
                   type="button"
                   onClick={() => setSelectedDay(day)}
                   className={cn(
-                    "relative flex min-h-[64px] flex-col items-stretch rounded-xl p-1.5 text-left transition sm:min-h-[86px]",
-                    inMonth ? "bg-ink/[0.02] hover:bg-ink/[0.05]" : "opacity-40 hover:opacity-70",
-                    selected && "bg-accent/20 ring-1 ring-inset ring-accent-strong/50",
+                    "fin-relative fin-flex fin-min-h-64px fin-flex-col fin-items-stretch fin-rounded-xl fin-p-1-5 fin-text-left fin-transition fin-sm-min-h-86px",
+                    inMonth ? "fin-bg-ink-0-02 fin-hover-bg-ink-0-05" : "fin-opacity-40 fin-hover-opacity-70",
+                    selected && "fin-bg-accent-20 fin-ring-1 fin-ring-inset fin-ring-accent-strong-50",
                   )}
                   aria-label={format(day, "MMMM d, yyyy")}
                   aria-pressed={selected}
                 >
                   <span
                     className={cn(
-                      "flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold",
-                      today ? "bg-ink text-bg" : "text-ink/70",
+                      "fin-flex fin-h-5 fin-w-5 fin-items-center fin-justify-center fin-rounded-full fin-text-9px fin-font-bold",
+                      today ? "fin-bg-ink fin-text-bg" : "fin-text-ink-70",
                     )}
                   >
                     {format(day, "d")}
                   </span>
-                  <span className="mt-1 hidden flex-1 flex-col gap-0.5 overflow-hidden sm:flex">
+                  <span className="fin-mt-1 fin-hidden fin-flex-1 fin-flex-col fin-gap-0-5 fin-overflow-hidden fin-sm-flex">
                     {dayEvents.slice(0, 2).map((event) => (
                       <span
                         key={event.id}
-                        className="truncate rounded-md px-1 py-0.5 text-[7px] font-bold text-[#14201A]"
+                        className="fin-truncate fin-rounded-md fin-px-1 fin-py-0-5 fin-text-7px fin-font-bold fin-text-14201a"
                         style={{ backgroundColor: TYPE_META[event.type].color }}
                       >
                         {event.title}
                       </span>
                     ))}
                     {dayEvents.length > 2 ? (
-                      <span className="pl-1 text-[7px] font-semibold text-muted">
+                      <span className="fin-pl-1 fin-text-7px fin-font-semibold fin-text-muted">
                         +{dayEvents.length - 2} more
                       </span>
                     ) : null}
                   </span>
-                  <span className="mt-auto flex gap-0.5 pt-1 sm:hidden">
+                  <span className="fin-mt-auto fin-flex fin-gap-0-5 fin-pt-1 fin-sm-hidden">
                     {dayEvents.slice(0, 3).map((event) => (
                       <span
                         key={event.id}
-                        className="h-1 w-1 rounded-full"
+                        className="fin-h-1 fin-w-1 fin-rounded-full"
                         style={{ backgroundColor: TYPE_META[event.type].color }}
                       />
                     ))}
@@ -220,11 +220,11 @@ export function CalendarPage() {
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink/[0.06] pt-3">
+          <div className="fin-mt-4 fin-flex fin-flex-wrap fin-items-center fin-gap-3 fin-border-t fin-border-ink-0-06 fin-pt-3">
             {(Object.entries(TYPE_META) as [EventType, (typeof TYPE_META)[EventType]][]).map(
               ([type, meta]) => (
-                <span key={type} className="flex items-center gap-1.5 text-[8px] font-semibold text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: meta.color }} />
+                <span key={type} className="fin-flex fin-items-center fin-gap-1-5 fin-text-8px fin-font-semibold fin-text-muted">
+                  <span className="fin-h-1-5 fin-w-1-5 fin-rounded-full" style={{ backgroundColor: meta.color }} />
                   {meta.label}
                 </span>
               ),
@@ -232,16 +232,16 @@ export function CalendarPage() {
           </div>
         </SectionCard>
 
-        <div className="space-y-4 xl:col-span-4">
+        <div className="fin-space-y-4 fin-xl-col-span-4">
           <SectionCard title={format(selectedDay, "EEEE, MMM d")} subtitle="Money events on this day">
             {selectedEvents.length === 0 ? (
-              <div className="rounded-2xl bg-ink/[0.03] px-4 py-8 text-center">
-                <CalendarDays className="mx-auto h-5 w-5 text-muted" />
-                <p className="mt-2 text-[11px] font-bold text-ink">Nothing scheduled</p>
-                <p className="mt-1 text-[9px] text-muted">A quiet day for your money.</p>
+              <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-px-4 fin-py-8 fin-text-center">
+                <CalendarDays className="fin-mx-auto fin-h-5 fin-w-5 fin-text-muted" />
+                <p className="fin-mt-2 fin-text-11px fin-font-bold fin-text-ink">Nothing scheduled</p>
+                <p className="fin-mt-1 fin-text-9px fin-text-muted">A quiet day for your money.</p>
               </div>
             ) : (
-              <div className="space-y-1">
+              <div className="fin-space-y-1">
                 {selectedEvents.map((event) => {
                   const meta = TYPE_META[event.type];
                   const Icon = meta.icon;
@@ -249,22 +249,22 @@ export function CalendarPage() {
                     <Link
                       key={event.id}
                       href={event.href}
-                      className="group flex items-center gap-2.5 rounded-2xl px-1.5 py-2 transition hover:bg-ink/[0.03]"
+                      className="fin-group fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2 fin-transition fin-hover-bg-ink-0-03"
                     >
                       <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#14201A]"
+                        className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-text-14201a"
                         style={{ backgroundColor: meta.color }}
                       >
-                        <Icon className="h-3.5 w-3.5" />
+                        <Icon className="fin-h-3-5 fin-w-3-5" />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[10px] font-bold text-ink">{event.title}</p>
-                        <p className="text-[8px] text-muted">{event.detail}</p>
+                      <div className="fin-min-w-0 fin-flex-1">
+                        <p className="fin-truncate fin-text-10px fin-font-bold fin-text-ink">{event.title}</p>
+                        <p className="fin-text-8px fin-text-muted">{event.detail}</p>
                       </div>
                       {event.amount ? (
-                        <Money value={event.amount} className="text-[9px] font-bold text-muted" />
+                        <Money value={event.amount} className="fin-text-9px fin-font-bold fin-text-muted" />
                       ) : null}
-                      <ChevronRightIcon className="h-3 w-3 text-muted/40 transition group-hover:text-muted" />
+                      <ChevronRightIcon className="fin-h-3 fin-w-3 fin-text-muted-40 fin-transition fin-group-hover-text-muted" />
                     </Link>
                   );
                 })}
@@ -274,31 +274,31 @@ export function CalendarPage() {
 
           <SectionCard title="Coming up" subtitle="Next scheduled money events">
             {upcoming.length === 0 ? (
-              <p className="py-6 text-center text-[10px] text-muted">No upcoming events.</p>
+              <p className="fin-py-6 fin-text-center fin-text-10px fin-text-muted">No upcoming events.</p>
             ) : (
-              <div className="space-y-1">
+              <div className="fin-space-y-1">
                 {upcoming.map((event) => {
                   const meta = TYPE_META[event.type];
                   return (
                     <Link
                       key={event.id}
                       href={event.href}
-                      className="flex items-center gap-2.5 rounded-2xl px-1.5 py-2 transition hover:bg-ink/[0.03]"
+                      className="fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2 fin-transition fin-hover-bg-ink-0-03"
                     >
-                      <span className="flex w-8 shrink-0 flex-col items-center rounded-lg bg-ink/[0.04] py-0.5">
-                        <span className="text-[7px] font-bold uppercase text-muted">
+                      <span className="fin-flex fin-w-8 fin-shrink-0 fin-flex-col fin-items-center fin-rounded-lg fin-bg-ink-0-04 fin-py-0-5">
+                        <span className="fin-text-7px fin-font-bold fin-uppercase fin-text-muted">
                           {format(event.date, "MMM")}
                         </span>
-                        <span className="text-[11px] font-extrabold leading-none text-ink">
+                        <span className="fin-text-11px fin-font-extrabold fin-leading-none fin-text-ink">
                           {format(event.date, "d")}
                         </span>
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[10px] font-bold text-ink">{event.title}</p>
-                        <p className="text-[8px] text-muted">{meta.label}</p>
+                      <div className="fin-min-w-0 fin-flex-1">
+                        <p className="fin-truncate fin-text-10px fin-font-bold fin-text-ink">{event.title}</p>
+                        <p className="fin-text-8px fin-text-muted">{meta.label}</p>
                       </div>
                       {event.amount ? (
-                        <Money value={event.amount} className="text-[9px] font-bold text-muted" />
+                        <Money value={event.amount} className="fin-text-9px fin-font-bold fin-text-muted" />
                       ) : null}
                     </Link>
                   );

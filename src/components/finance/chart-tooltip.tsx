@@ -26,26 +26,26 @@ export function ChartTooltip({
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="min-w-32 rounded-2xl border border-ink/10 bg-surface px-3.5 py-2.5 shadow-pop">
+    <div className="fin-min-w-32 fin-rounded-2xl fin-border fin-border-ink-10 fin-bg-surface fin-px-3-5 fin-py-2-5 fin-shadow-pop">
       {!hideLabel && label !== undefined ? (
-        <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+        <p className="fin-mb-1-5 fin-text-10px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-muted">
           {label}
         </p>
       ) : null}
-      <div className="space-y-1">
+      <div className="fin-space-y-1">
         {payload.map((entry, index) => {
           const numeric = typeof entry.value === "number" ? entry.value : Number(entry.value ?? 0);
           const name = String(entry.name ?? entry.dataKey ?? "");
           return (
-            <div key={`${name}-${index}`} className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-1.5 text-[11px] font-medium capitalize text-muted">
+            <div key={`${name}-${index}`} className="fin-flex fin-items-center fin-justify-between fin-gap-4">
+              <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-11px fin-font-medium fin-capitalize fin-text-muted">
                 <span
-                  className="h-1.5 w-1.5 rounded-full"
+                  className="fin-h-1-5 fin-w-1-5 fin-rounded-full"
                   style={{ backgroundColor: entry.color ?? "var(--accent)" }}
                 />
                 {name}
               </span>
-              <span className="money text-[11px] font-extrabold text-ink">
+              <span className="fin-money fin-text-11px fin-font-extrabold fin-text-ink">
                 {valueFormatter ? valueFormatter(numeric, name) : money(numeric)}
               </span>
             </div>

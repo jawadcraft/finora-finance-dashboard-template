@@ -8,25 +8,25 @@ import { AUTHOR, COPYRIGHT_YEAR, REPO_URL } from "@/lib/site";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh">
+    <div className="fin-min-h-dvh">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-surface"
+        className="fin-sr-only fin-focus-not-sr-only fin-focus-fixed fin-focus-left-4 fin-focus-top-4 fin-focus-z-200 fin-focus-rounded-full fin-focus-bg-ink fin-focus-px-4 fin-focus-py-2 fin-focus-text-xs fin-focus-font-bold fin-focus-text-surface"
       >
         Skip to content
       </a>
-      <div className="flex min-h-dvh">
+      <div className="fin-flex fin-min-h-dvh">
         <Sidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="fin-flex fin-min-w-0 fin-flex-1 fin-flex-col">
           <Header />
           <main
             id="main-content"
             tabIndex={-1}
-            className="mx-auto w-full max-w-[1480px] flex-1 px-4 pb-10 pt-5 outline-none sm:px-6 lg:px-8 lg:pt-6"
+            className="fin-mx-auto fin-w-full fin-max-w-1480px fin-flex-1 fin-px-4 fin-pb-10 fin-pt-5 fin-outline-none fin-sm-px-6 fin-lg-px-8 fin-lg-pt-6"
           >
             {children}
           </main>
-          <footer className="app-footer no-print">
+          <footer className="app-footer fin-no-print">
             <div className="app-footer-credit">
               <span className="app-footer-mark">
                 <span className="app-footer-mark-dot" /> Finora

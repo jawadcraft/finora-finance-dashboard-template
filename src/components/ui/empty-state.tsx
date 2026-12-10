@@ -18,21 +18,21 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-3xl border border-dashed border-ink/10 bg-surface-2/50 px-6 text-center",
-        compact ? "py-8" : "py-14",
+        "fin-flex fin-flex-col fin-items-center fin-justify-center fin-rounded-3xl fin-border fin-border-dashed fin-border-ink-10 fin-bg-surface-2-50 fin-px-6 fin-text-center",
+        compact ? "fin-py-8" : "fin-py-14",
         className,
       )}
     >
       {Icon ? (
-        <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/20 text-accent-strong dark:text-accent">
-          <Icon className="h-5 w-5" />
+        <span className="fin-mb-4 fin-flex fin-h-12 fin-w-12 fin-items-center fin-justify-center fin-rounded-2xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
+          <Icon className="fin-h-5 fin-w-5" />
         </span>
       ) : null}
-      <p className="text-sm font-extrabold text-ink">{title}</p>
+      <p className="fin-text-sm fin-font-extrabold fin-text-ink">{title}</p>
       {description ? (
-        <p className="mt-1.5 max-w-sm text-xs leading-5 text-muted">{description}</p>
+        <p className="fin-mt-1-5 fin-max-w-sm fin-text-xs fin-leading-5 fin-text-muted">{description}</p>
       ) : null}
-      {action ? <div className="mt-4">{action}</div> : null}
+      {action ? <div className="fin-mt-4">{action}</div> : null}
     </div>
   );
 }

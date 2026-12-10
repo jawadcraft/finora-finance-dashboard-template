@@ -77,7 +77,7 @@ export function BudgetForm({
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-4">
       <Field label="Budget name" error={form.formState.errors.name?.message}>
         <Input placeholder="e.g. Dining out" {...form.register("name")} />
       </Field>
@@ -90,7 +90,7 @@ export function BudgetForm({
           ))}
         </Select>
       </Field>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="fin-grid fin-grid-cols-2 fin-gap-3">
         <Field label="Limit" error={form.formState.errors.limit?.message}>
           <Input type="number" min="0" step="0.01" placeholder="0.00" {...form.register("limit")} />
         </Field>
@@ -102,7 +102,7 @@ export function BudgetForm({
         </Field>
       </div>
       <Field label="Color">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="fin-flex fin-flex-wrap fin-items-center fin-gap-2">
           {COLORS.map((swatch) => (
             <button
               key={swatch}
@@ -111,8 +111,8 @@ export function BudgetForm({
               aria-label={`Use color ${swatch}`}
               aria-pressed={color === swatch}
               className={cn(
-                "h-8 w-8 rounded-full border-2 transition",
-                color === swatch ? "border-ink" : "border-transparent hover:scale-110",
+                "fin-h-8 fin-w-8 fin-rounded-full fin-border-2 fin-transition",
+                color === swatch ? "fin-border-ink" : "fin-border-transparent fin-hover-scale-110",
               )}
               style={{ backgroundColor: swatch }}
             />
@@ -120,12 +120,12 @@ export function BudgetForm({
         </div>
       </Field>
 
-      <div className="flex items-center justify-end gap-2 border-t border-ink/[0.06] pt-4">
+      <div className="fin-flex fin-items-center fin-justify-end fin-gap-2 fin-border-t fin-border-ink-0-06 fin-pt-4">
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" size="sm">
-          <Save className="h-3.5 w-3.5" /> {budget ? "Save changes" : "Create budget"}
+          <Save className="fin-h-3-5 fin-w-3-5" /> {budget ? "Save changes" : "Create budget"}
         </Button>
       </div>
     </form>

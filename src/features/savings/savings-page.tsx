@@ -126,7 +126,7 @@ export function SavingsPage() {
     <div>
       <PageHeader
         title="Savings & goals"
-        description="Earmark money, watch progress grow and keep your safety net in view."
+        description="Earmark money, watch progress fin-grow and keep your safety net in view."
         breadcrumbs={[{ label: "Savings & goals" }]}
         actions={
           <Button
@@ -134,52 +134,52 @@ export function SavingsPage() {
               setEditingGoal(null);
               setGoalFormOpen(true);
             }}
-            className="gap-1.5"
+            className="fin-gap-1-5"
           >
-            <Plus className="h-4 w-4" /> Add goal
+            <Plus className="fin-h-4 fin-w-4" /> Add goal
           </Button>
         }
       />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="fin-mb-4 fin-grid fin-grid-cols-1 fin-gap-3 fin-sm-grid-cols-2 fin-xl-grid-cols-4">
         <StatCard label="Total saved" value={<Money value={totalSaved} />} hint={`${goals.length} goals`} icon={PiggyBank} />
         <StatCard label="Overall progress" value={`${overall.toFixed(0)}%`} hint={`of ${money(totalTarget, { compact: true })} target`} icon={TrendingUp} accent="rgb(var(--positive) / 0.2)" />
         <StatCard label="Goals completed" value={completed} hint={`${goals.length - completed} still in progress`} icon={Target} />
         <StatCard label="Savings accounts" value={<Balance value={savingsTotal} />} hint={`${savingsAccounts.length} accounts`} icon={Wallet} accent="rgb(var(--sand))" />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
         <SectionCard
-          className="xl:col-span-7"
+          className="fin-xl-col-span-7"
           title="Emergency fund"
           subtitle="Your safety net and how long it could cover you"
           action={<Badge variant="accent">Priority</Badge>}
         >
           {emergency && emergencyProgress ? (
-            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+            <div className="fin-flex fin-flex-col fin-items-start fin-gap-5 fin-sm-flex-row fin-sm-items-center">
               <ProgressRing
                 value={emergencyProgress.percent}
                 size={124}
                 strokeWidth={9}
                 color={emergency.color}
-                label={<span className="text-sm font-extrabold">{emergencyProgress.percent.toFixed(0)}%</span>}
+                label={<span className="fin-text-sm fin-font-extrabold">{emergencyProgress.percent.toFixed(0)}%</span>}
               />
-              <div className="min-w-0 flex-1">
-                <p className="text-[26px] font-extrabold leading-none tracking-tightest text-ink">
+              <div className="fin-min-w-0 fin-flex-1">
+                <p className="fin-text-26px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
                   <Money value={emergencyProgress.saved} />
                 </p>
-                <p className="mt-1.5 text-[10px] text-muted">
+                <p className="fin-mt-1-5 fin-text-10px fin-text-muted">
                   of <Money value={emergency.target} /> target · <Money value={emergencyProgress.remaining} /> to go
                 </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="fin-mt-3 fin-flex fin-flex-wrap fin-gap-1-5">
                   <Badge variant="positive">
-                    <ShieldCheck className="h-3 w-3" /> {runway.toFixed(1)} months runway
+                    <ShieldCheck className="fin-h-3 fin-w-3" /> {runway.toFixed(1)} months runway
                   </Badge>
                   <Badge variant="neutral">{emergency.contributions.length} contributions</Badge>
                 </div>
-                <div className="mt-3 flex items-center gap-2">
+                <div className="fin-mt-3 fin-flex fin-items-center fin-gap-2">
                   <Button size="sm" onClick={() => openContribution(emergency)}>
-                    <Plus className="h-3.5 w-3.5" /> Contribute
+                    <Plus className="fin-h-3-5 fin-w-3-5" /> Contribute
                   </Button>
                   <Button
                     size="sm"
@@ -189,7 +189,7 @@ export function SavingsPage() {
                       setGoalFormOpen(true);
                     }}
                   >
-                    <Pencil className="h-3.5 w-3.5" /> Edit
+                    <Pencil className="fin-h-3-5 fin-w-3-5" /> Edit
                   </Button>
                 </div>
               </div>
@@ -209,8 +209,8 @@ export function SavingsPage() {
           )}
         </SectionCard>
 
-        <SectionCard className="xl:col-span-5" title="Savings growth" subtitle="Cumulative goal contributions">
-          <div className="h-[190px]">
+        <SectionCard className="fin-xl-col-span-5" title="Savings growth" subtitle="Cumulative goal contributions">
+          <div className="fin-h-190px">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart accessibilityLayer data={growth} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
@@ -227,26 +227,26 @@ export function SavingsPage() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-3 flex items-center justify-between rounded-2xl bg-ink/[0.03] px-3 py-2.5">
-            <span className="flex items-center gap-1.5 text-[9px] font-semibold text-muted">
-              <CalendarClock className="h-3 w-3" /> Average monthly expenses
+          <div className="fin-mt-3 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
+            <span className="fin-flex fin-items-center fin-gap-1-5 fin-text-9px fin-font-semibold fin-text-muted">
+              <CalendarClock className="fin-h-3 fin-w-3" /> Average monthly expenses
             </span>
-            <Money value={averageExpenses} className="text-[10px] font-extrabold text-ink" />
+            <Money value={averageExpenses} className="fin-text-10px fin-font-extrabold fin-text-ink" />
           </div>
         </SectionCard>
       </div>
 
-      <div className="mb-3 mt-6 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-extrabold text-ink">Your goals</h2>
+      <div className="fin-mb-3 fin-mt-6 fin-flex fin-items-center fin-justify-between fin-gap-2">
+        <h2 className="fin-text-sm fin-font-extrabold fin-text-ink">Your goals</h2>
         <button
           type="button"
           onClick={() => {
             setEditingGoal(null);
             setGoalFormOpen(true);
           }}
-          className="flex items-center gap-1 text-[10px] font-bold text-muted transition hover:text-ink"
+          className="fin-flex fin-items-center fin-gap-1 fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink"
         >
-          <Plus className="h-3 w-3" /> New goal
+          <Plus className="fin-h-3 fin-w-3" /> New goal
         </button>
       </div>
 
@@ -260,29 +260,29 @@ export function SavingsPage() {
               Create a goal
             </Button>
           }
-          className="bg-surface"
+          className="fin-bg-surface"
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="fin-grid fin-grid-cols-1 fin-gap-3 fin-md-grid-cols-2">
           {goals.map((goal) => {
             const progress = goalProgress(goal);
             return (
-              <Card key={goal.id} className="p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2.5">
+              <Card key={goal.id} className="fin-p-5">
+                <div className="fin-flex fin-items-start fin-justify-between fin-gap-2">
+                  <div className="fin-flex fin-min-w-0 fin-items-center fin-gap-2-5">
                     <IconBubble icon={goal.icon} color={goal.color} size="md" />
-                    <div className="min-w-0">
-                      <p className="truncate text-[12px] font-extrabold text-ink">{goal.name}</p>
-                      <p className="mt-0.5 text-[9px] text-muted">
+                    <div className="fin-min-w-0">
+                      <p className="fin-truncate fin-text-12px fin-font-extrabold fin-text-ink">{goal.name}</p>
+                      <p className="fin-mt-0-5 fin-text-9px fin-text-muted">
                         Due {format(parseISO(goal.deadline), "MMM d, yyyy")}
                       </p>
                     </div>
                   </div>
                   <Dropdown
                     label={`Actions for ${goal.name}`}
-                    trigger={<MoreHorizontal className="h-4 w-4" />}
-                    triggerClassName="h-8 w-8 text-muted hover:bg-ink/5 hover:text-ink"
-                    contentClassName="w-44"
+                    trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
+                    triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+                    contentClassName="fin-w-44"
                   >
                     <DropdownItem icon={Pencil} onSelect={() => { setEditingGoal(goal); setGoalFormOpen(true); }}>
                       Edit goal
@@ -297,22 +297,22 @@ export function SavingsPage() {
                   </Dropdown>
                 </div>
 
-                <div className="mt-4 flex items-center gap-4">
+                <div className="fin-mt-4 fin-flex fin-items-center fin-gap-4">
                   <ProgressRing
                     value={progress.percent}
                     size={60}
                     strokeWidth={6}
                     color={goal.color}
-                    label={<span className="text-[10px] font-extrabold">{progress.percent.toFixed(0)}%</span>}
+                    label={<span className="fin-text-10px fin-font-extrabold">{progress.percent.toFixed(0)}%</span>}
                   />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-end justify-between gap-2">
-                      <Money value={progress.saved} className="text-base font-extrabold text-ink" />
-                      <span className="text-[8px] text-muted">of <Money value={goal.target} compact /></span>
+                  <div className="fin-min-w-0 fin-flex-1">
+                    <div className="fin-flex fin-items-end fin-justify-between fin-gap-2">
+                      <Money value={progress.saved} className="fin-text-base fin-font-extrabold fin-text-ink" />
+                      <span className="fin-text-8px fin-text-muted">of <Money value={goal.target} compact /></span>
                     </div>
-                    <Progress value={progress.percent} color={goal.color} thickness="sm" className="mt-2" label={`${goal.name} funding progress`} />
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-[8px] text-muted"><Money value={progress.remaining} compact /> to go</span>
+                    <Progress value={progress.percent} color={goal.color} thickness="sm" className="fin-mt-2" label={`${goal.name} funding progress`} />
+                    <div className="fin-mt-2 fin-flex fin-items-center fin-justify-between fin-gap-2">
+                      <span className="fin-text-8px fin-text-muted"><Money value={progress.remaining} compact /> to go</span>
                       <Badge variant={progress.complete ? "positive" : progress.percent >= 75 ? "warning" : "neutral"}>
                         {progress.complete ? "Complete" : progress.percent >= 75 ? "Almost" : "In progress"}
                       </Badge>
@@ -320,8 +320,8 @@ export function SavingsPage() {
                   </div>
                 </div>
 
-                <Button variant="soft" size="sm" className="mt-4 w-full gap-1.5" onClick={() => openContribution(goal)}>
-                  <Plus className="h-3.5 w-3.5" /> Contribute
+                <Button variant="soft" size="sm" className="fin-mt-4 fin-w-full fin-gap-1-5" onClick={() => openContribution(goal)}>
+                  <Plus className="fin-h-3-5 fin-w-3-5" /> Contribute
                 </Button>
               </Card>
             );
@@ -329,30 +329,30 @@ export function SavingsPage() {
         </div>
       )}
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-7" title="Recent contributions" subtitle="Latest progress across all goals">
+      <div className="fin-mt-4 fin-grid fin-gap-4 fin-xl-grid-cols-12">
+        <SectionCard className="fin-xl-col-span-7" title="Recent contributions" subtitle="Latest progress across all goals">
           {recentContributions.length === 0 ? (
             <EmptyState icon={PiggyBank} title="No contributions yet" description="Add money to a goal to start." compact />
           ) : (
-            <div className="divide-y divide-ink/[0.05]">
+            <div className="fin-divide-y fin-divide-ink-0-05">
               {recentContributions.map((contribution) => (
-                <div key={contribution.id} className="flex items-center gap-2.5 py-2.5">
+                <div key={contribution.id} className="fin-flex fin-items-center fin-gap-2-5 fin-py-2-5">
                   <IconBubble icon={contribution.goalIcon} color={contribution.goalColor} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11px] font-bold text-ink">{contribution.goalName}</p>
-                    <p className="truncate text-[9px] text-muted">
+                  <div className="fin-min-w-0 fin-flex-1">
+                    <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{contribution.goalName}</p>
+                    <p className="fin-truncate fin-text-9px fin-text-muted">
                       {format(parseISO(contribution.date), "MMM d, yyyy")}
                       {contribution.note ? ` · ${contribution.note}` : ""}
                     </p>
                   </div>
-                  <Money value={contribution.amount} className="text-[11px] font-extrabold text-positive" />
+                  <Money value={contribution.amount} className="fin-text-11px fin-font-extrabold fin-text-positive" />
                   <button
                     type="button"
                     onClick={() => setContributionTarget({ goalId: contribution.goalId, contribution })}
                     aria-label="Remove contribution"
-                    className="rounded-full p-1 text-muted transition hover:bg-negative/10 hover:text-negative"
+                    className="fin-rounded-full fin-p-1 fin-text-muted fin-transition fin-hover-bg-negative-10 fin-hover-text-negative"
                   >
-                    <Trash2 className="h-3 w-3" />
+                    <Trash2 className="fin-h-3 fin-w-3" />
                   </button>
                 </div>
               ))}
@@ -361,11 +361,11 @@ export function SavingsPage() {
         </SectionCard>
 
         <SectionCard
-          className="xl:col-span-5"
+          className="fin-xl-col-span-5"
           title="Savings accounts"
           subtitle="Cash set aside outside your goals"
           action={
-            <Link href="/accounts" className="text-[10px] font-bold text-muted transition hover:text-ink">
+            <Link href="/accounts" className="fin-text-10px fin-font-bold fin-text-muted fin-transition fin-hover-text-ink">
               Manage
             </Link>
           }
@@ -373,20 +373,20 @@ export function SavingsPage() {
           {savingsAccounts.length === 0 ? (
             <EmptyState icon={Wallet} title="No savings accounts" description="Add one from Accounts." compact />
           ) : (
-            <div className="space-y-1">
+            <div className="fin-space-y-1">
               {savingsAccounts.map((account) => (
-                <Link key={account.id} href={`/accounts/detail?id=${account.id}`} className="flex items-center gap-2.5 rounded-2xl px-1.5 py-2.5 transition hover:bg-ink/[0.03]">
+                <Link key={account.id} href={`/accounts/detail?id=${account.id}`} className="fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-px-1-5 fin-py-2-5 fin-transition fin-hover-bg-ink-0-03">
                   <AccountIcon type={account.type} color={account.color} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11px] font-bold text-ink">{account.name}</p>
-                    <p className="text-[9px] text-muted">{account.institution} · ••{account.last4}</p>
+                  <div className="fin-min-w-0 fin-flex-1">
+                    <p className="fin-truncate fin-text-11px fin-font-bold fin-text-ink">{account.name}</p>
+                    <p className="fin-text-9px fin-text-muted">{account.institution} · ••{account.last4}</p>
                   </div>
-                  <Balance value={accountBalance(account, transactions)} className="text-[10px] font-extrabold text-ink" />
+                  <Balance value={accountBalance(account, transactions)} className="fin-text-10px fin-font-extrabold fin-text-ink" />
                 </Link>
               ))}
-              <div className="mt-2 flex items-center justify-between rounded-2xl bg-ink/[0.03] px-3 py-2.5">
-                <span className="text-[9px] font-semibold text-muted">Total set aside</span>
-                <Balance value={savingsTotal} className="text-[11px] font-extrabold text-ink" />
+              <div className="fin-mt-2 fin-flex fin-items-center fin-justify-between fin-rounded-2xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
+                <span className="fin-text-9px fin-font-semibold fin-text-muted">Total set aside</span>
+                <Balance value={savingsTotal} className="fin-text-11px fin-font-extrabold fin-text-ink" />
               </div>
             </div>
           )}

@@ -28,14 +28,14 @@ export function Switch({
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-accent-strong" : "bg-ink/15",
+        "fin-relative fin-h-6 fin-w-11 fin-shrink-0 fin-rounded-full fin-transition-colors fin-duration-200 fin-disabled-cursor-not-allowed fin-disabled-opacity-50",
+        checked ? "fin-bg-accent-strong" : "fin-bg-ink-15",
       )}
     >
       <span
         className={cn(
-          "absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-all duration-200",
-          checked ? "left-6" : "left-1",
+          "fin-absolute fin-top-1 fin-h-4 fin-w-4 fin-rounded-full fin-bg-white fin-shadow-sm fin-transition-all fin-duration-200",
+          checked ? "fin-left-6" : "fin-left-1",
         )}
       />
     </button>
@@ -44,10 +44,10 @@ export function Switch({
   if (!label || hideLabel) return <span className={className}>{control}</span>;
 
   return (
-    <div className={cn("flex items-start justify-between gap-4", className)}>
-      <div className="min-w-0">
-        <p className="text-sm font-bold text-ink">{label}</p>
-        {description ? <p className="mt-0.5 text-xs leading-5 text-muted">{description}</p> : null}
+    <div className={cn("fin-flex fin-items-start fin-justify-between fin-gap-4", className)}>
+      <div className="fin-min-w-0">
+        <p className="fin-text-sm fin-font-bold fin-text-ink">{label}</p>
+        {description ? <p className="fin-mt-0-5 fin-text-xs fin-leading-5 fin-text-muted">{description}</p> : null}
       </div>
       {control}
     </div>

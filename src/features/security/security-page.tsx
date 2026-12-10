@@ -106,14 +106,14 @@ export function SecurityPage() {
         actions={<Badge variant="positive" dot>Demo secured</Badge>}
       />
 
-      <div className="grid gap-4 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-7">
+      <div className="fin-grid fin-gap-4 fin-xl-grid-cols-12">
+        <div className="fin-space-y-4 fin-xl-col-span-7">
           <SectionCard title="Change password" subtitle="Use a long, unique password">
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="fin-space-y-3">
               <Field label="Current password" error={form.formState.errors.current?.message}>
                 <Input type="password" placeholder="Enter your current password" autoComplete="current-password" {...form.register("current")} />
               </Field>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="fin-grid fin-gap-3 fin-sm-grid-cols-2">
                 <Field label="New password" error={form.formState.errors.next?.message}>
                   <Input type="password" placeholder="At least 8 characters" autoComplete="new-password" {...form.register("next")} />
                 </Field>
@@ -121,34 +121,34 @@ export function SecurityPage() {
                   <Input type="password" placeholder="Repeat the new password" autoComplete="new-password" {...form.register("confirm")} />
                 </Field>
               </div>
-              <div className="rounded-2xl bg-ink/[0.03] p-3 text-[9px] leading-4 text-muted">
+              <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3 fin-text-9px fin-leading-4 fin-text-muted">
                 This demo runs entirely in your browser. Password changes are not sent anywhere and
                 do not alter a real account.
               </div>
-              <div className="flex justify-end">
+              <div className="fin-flex fin-justify-end">
                 <Button type="submit" size="sm">
-                  <KeyRound className="h-3.5 w-3.5" /> Update password
+                  <KeyRound className="fin-h-3-5 fin-w-3-5" /> Update password
                 </Button>
               </div>
             </form>
           </SectionCard>
 
           <SectionCard title="Two-factor authentication" subtitle="An extra layer for sign-in">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/20 text-accent-strong dark:text-accent">
-                  <ShieldCheck className="h-4 w-4" />
+            <div className="fin-flex fin-items-start fin-justify-between fin-gap-4">
+              <div className="fin-flex fin-items-start fin-gap-3">
+                <span className="fin-flex fin-h-10 fin-w-10 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-2xl fin-bg-accent-20 fin-text-accent-strong fin-dark-text-accent">
+                  <ShieldCheck className="fin-h-4 fin-w-4" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold text-ink">
+                  <p className="fin-text-11px fin-font-bold fin-text-ink">
                     {twoFactor ? "2FA is enabled" : "2FA is off"}
                   </p>
-                  <p className="mt-0.5 max-w-sm text-[9px] leading-4 text-muted">
+                  <p className="fin-mt-0-5 fin-max-w-sm fin-text-9px fin-leading-4 fin-text-muted">
                     {twoFactor
                       ? "Your demo account requires a one-time code. In a real deployment this would be verified by your authenticator app."
                       : "Add a one-time code from an authenticator app when signing in."}
                   </p>
-                  <div className="mt-2 flex items-center gap-1.5">
+                  <div className="fin-mt-2 fin-flex fin-items-center fin-gap-1-5">
                     <Badge variant={twoFactor ? "positive" : "warning"}>
                       {twoFactor ? "Protected" : "Recommended"}
                     </Badge>
@@ -172,20 +172,20 @@ export function SecurityPage() {
           </SectionCard>
 
           <SectionCard title="Sign-in methods" subtitle="How you access this workspace">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-3 rounded-2xl bg-ink/[0.03] p-3">
-                <Lock className="h-4 w-4 text-muted" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold text-ink">Email & password</p>
-                  <p className="text-[8px] text-muted">{profile.email}</p>
+            <div className="fin-space-y-1-5">
+              <div className="fin-flex fin-items-center fin-gap-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
+                <Lock className="fin-h-4 fin-w-4 fin-text-muted" />
+                <div className="fin-min-w-0 fin-flex-1">
+                  <p className="fin-text-10px fin-font-bold fin-text-ink">Email & password</p>
+                  <p className="fin-text-8px fin-text-muted">{profile.email}</p>
                 </div>
                 <Badge variant="positive">Primary</Badge>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl bg-ink/[0.03] p-3">
-                <ShieldCheck className="h-4 w-4 text-muted" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold text-ink">Two-factor authentication</p>
-                  <p className="text-[8px] text-muted">Authenticator app (demo)</p>
+              <div className="fin-flex fin-items-center fin-gap-3 fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
+                <ShieldCheck className="fin-h-4 fin-w-4 fin-text-muted" />
+                <div className="fin-min-w-0 fin-flex-1">
+                  <p className="fin-text-10px fin-font-bold fin-text-ink">Two-factor authentication</p>
+                  <p className="fin-text-8px fin-text-muted">Authenticator app (demo)</p>
                 </div>
                 <Badge variant={twoFactor ? "positive" : "neutral"}>
                   {twoFactor ? "On" : "Off"}
@@ -195,7 +195,7 @@ export function SecurityPage() {
           </SectionCard>
         </div>
 
-        <div className="space-y-4 xl:col-span-5">
+        <div className="fin-space-y-4 fin-xl-col-span-5">
           <SectionCard
             title="Active sessions"
             subtitle={`${sessions.length} devices signed in`}
@@ -207,25 +207,25 @@ export function SecurityPage() {
                     setSessions((current) => current.filter((session) => session.current));
                     toast.success("Other sessions signed out");
                   }}
-                  className="text-[9px] font-bold text-negative hover:underline"
+                  className="fin-text-9px fin-font-bold fin-text-negative fin-hover-underline"
                 >
                   Sign out others
                 </button>
               ) : undefined
             }
           >
-            <div className="space-y-1.5">
+            <div className="fin-space-y-1-5">
               {sessions.map((session) => (
-                <div key={session.id} className="flex items-center gap-2.5 rounded-2xl bg-ink/[0.03] p-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface text-muted shadow-sm">
-                    <session.icon className="h-3.5 w-3.5" />
+                <div key={session.id} className="fin-flex fin-items-center fin-gap-2-5 fin-rounded-2xl fin-bg-ink-0-03 fin-p-2-5">
+                  <span className="fin-flex fin-h-8 fin-w-8 fin-shrink-0 fin-items-center fin-justify-center fin-rounded-xl fin-bg-surface fin-text-muted fin-shadow-sm">
+                    <session.icon className="fin-h-3-5 fin-w-3-5" />
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1.5 truncate text-[10px] font-bold text-ink">
+                  <div className="fin-min-w-0 fin-flex-1">
+                    <p className="fin-flex fin-items-center fin-gap-1-5 fin-truncate fin-text-10px fin-font-bold fin-text-ink">
                       {session.device}
                       {session.current ? <Badge variant="positive">This device</Badge> : null}
                     </p>
-                    <p className="truncate text-[8px] text-muted">
+                    <p className="fin-truncate fin-text-8px fin-text-muted">
                       {session.location} · {session.current ? "Active now" : relativeTime(session.lastActive)}
                     </p>
                   </div>
@@ -237,12 +237,12 @@ export function SecurityPage() {
                         toast.success("Session revoked");
                       }}
                       aria-label={`Revoke ${session.device}`}
-                      className="rounded-full p-1.5 text-muted transition hover:bg-negative/10 hover:text-negative"
+                      className="fin-rounded-full fin-p-1-5 fin-text-muted fin-transition fin-hover-bg-negative-10 fin-hover-text-negative"
                     >
-                      <LogOut className="h-3 w-3" />
+                      <LogOut className="fin-h-3 fin-w-3" />
                     </button>
                   ) : (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-positive" />
+                    <CheckCircle2 className="fin-h-3-5 fin-w-3-5 fin-text-positive" />
                   )}
                 </div>
               ))}
@@ -256,22 +256,22 @@ export function SecurityPage() {
               { label: "No unknown sessions", done: sessions.length <= 2 },
               { label: "Latest activity reviewed", done: false },
             ].map((item) => (
-              <div key={item.label} className="flex items-center gap-2 border-b border-ink/[0.05] py-2 last:border-0">
+              <div key={item.label} className="fin-flex fin-items-center fin-gap-2 fin-border-b fin-border-ink-0-05 fin-py-2 fin-last-border-0">
                 {item.done ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-positive" />
+                  <CheckCircle2 className="fin-h-3-5 fin-w-3-5 fin-shrink-0 fin-text-positive" />
                 ) : (
-                  <TriangleAlert className="h-3.5 w-3.5 shrink-0 text-[#8A6A1F] dark:text-sand" />
+                  <TriangleAlert className="fin-h-3-5 fin-w-3-5 fin-shrink-0 fin-text-8a6a1f fin-dark-text-sand" />
                 )}
-                <span className="flex-1 text-[10px] font-medium text-ink">{item.label}</span>
-                <span className="text-[8px] font-semibold text-muted">{item.done ? "Done" : "Review"}</span>
+                <span className="fin-flex-1 fin-text-10px fin-font-medium fin-text-ink">{item.label}</span>
+                <span className="fin-text-8px fin-font-semibold fin-text-muted">{item.done ? "Done" : "Review"}</span>
               </div>
             ))}
           </SectionCard>
 
-          <div className="rounded-card bg-dark p-5 text-white shadow-card">
-            <ShieldCheck className="h-5 w-5 text-accent" />
-            <p className="mt-3 text-sm font-extrabold">Your data stays here</p>
-            <p className="mt-1 text-[10px] leading-5 text-white/55">
+          <div className="fin-rounded-card fin-bg-dark fin-p-5 fin-text-white fin-shadow-card">
+            <ShieldCheck className="fin-h-5 fin-w-5 fin-text-accent" />
+            <p className="fin-mt-3 fin-text-sm fin-font-extrabold">Your data stays here</p>
+            <p className="fin-mt-1 fin-text-10px fin-leading-5 fin-text-white-55">
               This demo has no server-side account system. Sessions and security settings are UI
               state in your browser, and finance data lives in localStorage.
             </p>
@@ -307,10 +307,10 @@ export function SecurityPage() {
           </>
         }
       >
-        <div className="space-y-3">
-          <div className="rounded-2xl bg-ink/[0.03] p-3">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">Demo setup key</p>
-            <p className="mt-1 font-mono text-sm font-bold tracking-widest text-ink">FINORA-DEMO-2FA</p>
+        <div className="fin-space-y-3">
+          <div className="fin-rounded-2xl fin-bg-ink-0-03 fin-p-3">
+            <p className="fin-text-9px fin-font-semibold fin-uppercase fin-tracking-0-1em fin-text-muted">Demo setup key</p>
+            <p className="fin-mt-1 fin-font-mono fin-text-sm fin-font-bold fin-tracking-widest fin-text-ink">FINORA-DEMO-2FA</p>
           </div>
           <Field label="6-digit code" hint="Any 6 digits work in this demo.">
             <Input

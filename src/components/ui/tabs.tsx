@@ -31,8 +31,8 @@ export function Tabs({
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[14px] border border-ink/[0.06] bg-ink/[0.035] p-1 no-scrollbar",
-        fullWidth && "flex w-full",
+        "fin-inline-flex fin-max-w-full fin-items-center fin-gap-1 fin-overflow-x-auto fin-rounded-14px fin-border fin-border-ink-0-06 fin-bg-ink-0-035 fin-p-1 fin-no-scrollbar",
+        fullWidth && "fin-flex fin-w-full",
         className,
       )}
     >
@@ -46,21 +46,21 @@ export function Tabs({
             aria-pressed={active}
             onClick={() => onValueChange(item.value)}
             className={cn(
-              "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] font-bold transition-all duration-200",
-              size === "sm" ? "h-8 px-3 text-[11px]" : "h-9 px-4 text-xs",
+              "fin-relative fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-gap-1-5 fin-rounded-10px fin-font-bold fin-transition-all fin-duration-200",
+              size === "sm" ? "fin-h-8 fin-px-3 fin-text-11px" : "fin-h-9 fin-px-4 fin-text-xs",
               active
-                ? "bg-surface text-ink shadow-sm"
-                : "text-muted hover:text-ink",
-              fullWidth && "flex-1",
+                ? "fin-bg-surface fin-text-ink fin-shadow-sm"
+                : "fin-text-muted fin-hover-text-ink",
+              fullWidth && "fin-flex-1",
             )}
           >
-            {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
+            {Icon ? <Icon className="fin-h-3-5 fin-w-3-5" /> : null}
             {item.label}
             {typeof item.count === "number" ? (
               <span
                 className={cn(
-                  "rounded px-1.5 py-0.5 text-[9px] font-extrabold",
-                  active ? "bg-accent/40 text-ink" : "bg-ink/[0.06]",
+                  "fin-rounded fin-px-1-5 fin-py-0-5 fin-text-9px fin-font-extrabold",
+                  active ? "fin-bg-accent-40 fin-text-ink" : "fin-bg-ink-0-06",
                 )}
               >
                 {item.count}

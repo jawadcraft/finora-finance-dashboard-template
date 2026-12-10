@@ -55,15 +55,15 @@ export function BalanceWidget() {
 
   return (
     <SectionCard
-      className="h-full tone-lime"
+      className="fin-h-full tone-lime"
       title="Balance Statistics"
       subtitle="Across all connected accounts"
       action={
         <Dropdown
           label="Balance options"
-          trigger={<MoreHorizontal className="h-4 w-4" />}
-          triggerClassName="h-8 w-8 text-muted hover:bg-ink/5 hover:text-ink"
-          contentClassName="w-44"
+          trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
+          triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+          contentClassName="fin-w-44"
         >
           <DropdownItem icon={TrendingUp} onSelect={() => setMetric("income")}>
             Show income
@@ -81,23 +81,23 @@ export function BalanceWidget() {
         </Dropdown>
       }
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="fin-flex fin-items-start fin-justify-between fin-gap-2">
         <div>
-          <p className="text-[34px] font-extrabold leading-none tracking-tightest text-ink">
+          <p className="fin-text-34px fin-font-extrabold fin-leading-none fin-tracking-tightest fin-text-ink">
             <Balance value={balance} />
           </p>
-          <p className="mt-1.5 text-[10px] font-medium text-muted">Total amount</p>
+          <p className="fin-mt-1-5 fin-text-10px fin-font-medium fin-text-muted">Total amount</p>
         </div>
-        <Badge variant={positive ? "positive" : "negative"} className="mt-1">
-          {positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
+        <Badge variant={positive ? "positive" : "negative"} className="fin-mt-1">
+          {positive ? <TrendingUp className="fin-h-3 fin-w-3" /> : <TrendingDown className="fin-h-3 fin-w-3" />}
           {positive ? "+" : ""}
           {change.toFixed(1)}%
         </Badge>
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[10px] font-medium leading-4 text-muted">
+      <div className="fin-mt-4 fin-flex fin-items-end fin-justify-between fin-gap-3">
+        <div className="fin-min-w-0">
+          <p className="fin-text-10px fin-font-medium fin-leading-4 fin-text-muted">
             Always see
             <br />
             your earning updates
@@ -144,73 +144,73 @@ export function BankCardWidget() {
   if (!account) return null;
 
   return (
-    <div className="relative h-full min-h-[232px]">
+    <div className="fin-relative fin-h-full fin-min-h-232px">
       <Link
         href={`/accounts/detail?id=${account.id}`}
-        className="group relative flex h-full min-h-[232px] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br from-[#1D3B2A] via-[#152A1F] to-[#0D1A13] p-5 text-[#F2F6EA] shadow-card transition-shadow hover:shadow-float"
+        className="fin-group fin-relative fin-flex fin-h-full fin-min-h-232px fin-flex-col fin-justify-between fin-overflow-hidden fin-rounded-card fin-bg-gradient-to-br fin-from-1d3b2a fin-via-152a1f fin-to-0d1a13 fin-p-5 fin-text-f2f6ea fin-shadow-card fin-transition-shadow fin-hover-shadow-float"
         aria-label={`Open ${account.name}`}
       >
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent/15 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 h-52 w-52 rounded-full bg-[#4E7A5D]/30 blur-2xl" />
-        <div className="pointer-events-none absolute inset-0 grain opacity-20" />
+        <div className="fin-pointer-events-none fin-absolute fin-neg-right-12 fin-neg-top-16 fin-h-48 fin-w-48 fin-rounded-full fin-bg-accent-15 fin-blur-2xl" />
+        <div className="fin-pointer-events-none fin-absolute fin-neg-bottom-20 fin-neg-left-10 fin-h-52 fin-w-52 fin-rounded-full fin-bg-4e7a5d-30 fin-blur-2xl" />
+        <div className="fin-pointer-events-none fin-absolute fin-inset-0 fin-grain fin-opacity-20" />
 
-        <div className="relative flex items-start justify-between gap-3">
+        <div className="fin-relative fin-flex fin-items-start fin-justify-between fin-gap-3">
           <div>
-            <p className="text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#F2F6EA]/50">
+            <p className="fin-text-8px fin-font-extrabold fin-uppercase fin-tracking-0-24em fin-text-f2f6ea-50">
               Finora Bank
             </p>
-            <p className="mt-1 text-[13px] font-extrabold">{account.name}</p>
+            <p className="fin-mt-1 fin-text-13px fin-font-extrabold">{account.name}</p>
           </div>
-          <span className="rounded-full bg-white/10 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.12em] text-[#F2F6EA]">
+          <span className="fin-rounded-full fin-bg-white-10 fin-px-2 fin-py-1 fin-text-8px fin-font-bold fin-uppercase fin-tracking-0-12em fin-text-f2f6ea">
             {ACCOUNT_TYPE_LABEL[account.type]}
           </span>
         </div>
 
-        <div className="relative flex items-center gap-3">
-          <span className="flex h-8 w-11 items-center justify-center rounded-md bg-gradient-to-br from-[#ECF3C8] to-[#C8D98A] shadow-inner">
-            <span className="h-4 w-6 rounded-[3px] border border-[#6B7A3A]/60" />
+        <div className="fin-relative fin-flex fin-items-center fin-gap-3">
+          <span className="fin-flex fin-h-8 fin-w-11 fin-items-center fin-justify-center fin-rounded-md fin-bg-gradient-to-br fin-from-ecf3c8 fin-to-c8d98a fin-shadow-inner">
+            <span className="fin-h-4 fin-w-6 fin-rounded-3px fin-border fin-border-6b7a3a-60" />
           </span>
-          <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#F2F6EA] opacity-60" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <svg viewBox="0 0 24 24" className="fin-h-4 fin-w-4 fin-text-f2f6ea fin-opacity-60" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path d="M6 9a9 9 0 0 1 0 6M10 7a13 13 0 0 1 0 10M14 5a17 17 0 0 1 0 14" strokeLinecap="round" />
           </svg>
         </div>
 
-        <div className="relative">
-          <div className="flex items-center gap-1.5">
+        <div className="fin-relative">
+          <div className="fin-flex fin-items-center fin-gap-1-5">
             {[0, 1, 2, 3].map((dot) => (
-              <span key={dot} className="flex gap-1">
+              <span key={dot} className="fin-flex fin-gap-1">
                 {[0, 1, 2, 3].map((inner) => (
-                  <span key={inner} className="h-1 w-1 rounded-full bg-[#F2F6EA]/70" />
+                  <span key={inner} className="fin-h-1 fin-w-1 fin-rounded-full fin-bg-f2f6ea-70" />
                 ))}
               </span>
             ))}
-            <span className="ml-2 text-[11px] font-extrabold tracking-[0.18em]">
+            <span className="fin-ml-2 fin-text-11px fin-font-extrabold fin-tracking-0-18em">
               {account.last4}
             </span>
           </div>
-          <div className="mt-3 flex items-end justify-between gap-3">
+          <div className="fin-mt-3 fin-flex fin-items-end fin-justify-between fin-gap-3">
             <div>
-              <p className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#F2F6EA]/45">
+              <p className="fin-text-7px fin-font-bold fin-uppercase fin-tracking-0-18em fin-text-f2f6ea-45">
                 Card holder
               </p>
-              <p className="text-[11px] font-extrabold uppercase tracking-wide">{profile.name}</p>
+              <p className="fin-text-11px fin-font-extrabold fin-uppercase fin-tracking-wide">{profile.name}</p>
             </div>
-            <div className="text-right">
-              <p className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#F2F6EA]/45">
+            <div className="fin-text-right">
+              <p className="fin-text-7px fin-font-bold fin-uppercase fin-tracking-0-18em fin-text-f2f6ea-45">
                 Expires
               </p>
-              <p className="text-[10px] font-bold">{expiry}</p>
+              <p className="fin-text-10px fin-font-bold">{expiry}</p>
             </div>
-            <div className="relative flex items-center" aria-hidden>
-              <span className="h-6 w-6 rounded-full bg-[#C0523F]/90" />
-              <span className="-ml-2.5 h-6 w-6 rounded-full bg-[#F0B67F]/90" />
+            <div className="fin-relative fin-flex fin-items-center" aria-hidden>
+              <span className="fin-h-6 fin-w-6 fin-rounded-full fin-bg-c0523f-90" />
+              <span className="fin-neg-ml-2-5 fin-h-6 fin-w-6 fin-rounded-full fin-bg-f0b67f-90" />
             </div>
           </div>
         </div>
       </Link>
 
       {accounts.length > 1 ? (
-        <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
+        <div className="fin-absolute fin-bottom-3 fin-left-1-2 fin-z-10 fin-flex fin-neg-translate-x-1-2 fin-items-center fin-gap-1-5">
           {accounts.slice(0, 6).map((item, itemIndex) => (
             <button
               key={item.id}
@@ -218,14 +218,14 @@ export function BankCardWidget() {
               onClick={() => setIndex(itemIndex)}
               aria-label={`Show ${item.name}`}
               aria-pressed={index === itemIndex}
-              className="flex h-6 w-6 items-center justify-center"
+              className="fin-flex fin-h-6 fin-w-6 fin-items-center fin-justify-center"
             >
               <span
                 className={cn(
-                  "block h-1.5 rounded-full transition-all",
+                  "fin-block fin-h-1-5 fin-rounded-full fin-transition-all",
                   index === itemIndex
-                    ? "w-4 bg-[#F2F6EA]/80"
-                    : "w-1.5 bg-[#F2F6EA]/30 hover:bg-[#F2F6EA]/50",
+                    ? "fin-w-4 fin-bg-f2f6ea-80"
+                    : "fin-w-1-5 fin-bg-f2f6ea-30 fin-hover-bg-f2f6ea-50",
                 )}
               />
             </button>
@@ -233,7 +233,7 @@ export function BankCardWidget() {
         </div>
       ) : null}
 
-      <span className="sr-only">
+      <span className="fin-sr-only">
         {account.name} balance <Money value={accountBalance(account, transactions)} />
       </span>
     </div>
@@ -267,15 +267,15 @@ export function GaugeWidget() {
 
   return (
     <SectionCard
-      className="h-full tone-ink"
+      className="fin-h-full tone-ink"
       title="Analytics"
       subtitle={period === "current" ? "This month's budget health" : "Last month's budget health"}
       action={
         <Dropdown
           label="Analytics period"
-          trigger={<MoreHorizontal className="h-4 w-4" />}
-          triggerClassName="h-8 w-8 text-muted hover:bg-ink/5 hover:text-ink"
-          contentClassName="w-40"
+          trigger={<MoreHorizontal className="fin-h-4 fin-w-4" />}
+          triggerClassName="fin-h-8 fin-w-8 fin-text-muted fin-hover-bg-ink-5 fin-hover-text-ink"
+          contentClassName="fin-w-40"
         >
           <DropdownItem onSelect={() => setPeriod("current")}>This month</DropdownItem>
           <DropdownItem onSelect={() => setPeriod("previous")}>Last month</DropdownItem>
@@ -292,12 +292,12 @@ export function GaugeWidget() {
         caption={`${money(totalSpent, { decimals: false })} of ${money(totalLimit, { decimals: false })}`}
         size={196}
       />
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl bg-ink/[0.03] px-3 py-2.5">
+      <div className="fin-mt-4 fin-flex fin-flex-wrap fin-items-center fin-justify-between fin-gap-x-3 fin-gap-y-2 fin-rounded-xl fin-bg-ink-0-03 fin-px-3 fin-py-2-5">
         {legend.map((item) => (
-          <div key={item.label} className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: item.color }} />
-            <span className="text-[9px] font-semibold text-muted">{item.label}</span>
-            <span className="text-[11px] font-extrabold text-ink">{item.value}</span>
+          <div key={item.label} className="fin-flex fin-items-center fin-gap-1-5">
+            <span className="fin-h-1-5 fin-w-1-5 fin-rounded-full" style={{ backgroundColor: item.color }} />
+            <span className="fin-text-9px fin-font-semibold fin-text-muted">{item.label}</span>
+            <span className="fin-text-11px fin-font-extrabold fin-text-ink">{item.value}</span>
           </div>
         ))}
       </div>

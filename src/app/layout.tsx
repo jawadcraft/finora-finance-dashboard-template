@@ -114,7 +114,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${dmSans.variable} ${fraunces.variable} font-sans`}>
+      <body className={`${dmSans.variable} ${fraunces.variable} fin-font-sans`}>
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -65,10 +65,10 @@ const ACCOUNT_ICONS: Record<AccountType, LucideIcon> = {
 };
 
 const SIZES = {
-  sm: "h-8 w-8 rounded-xl [&>svg]:h-3.5 [&>svg]:w-3.5",
-  md: "h-10 w-10 rounded-2xl [&>svg]:h-4 [&>svg]:w-4",
-  lg: "h-12 w-12 rounded-2xl [&>svg]:h-5 [&>svg]:w-5",
-  xl: "h-14 w-14 rounded-[18px] [&>svg]:h-6 [&>svg]:w-6",
+  sm: "fin-h-8 fin-w-8 fin-rounded-xl fin-svg-h-3-5 fin-svg-w-3-5",
+  md: "fin-h-10 fin-w-10 fin-rounded-2xl fin-svg-h-4 fin-svg-w-4",
+  lg: "fin-h-12 fin-w-12 fin-rounded-2xl fin-svg-h-5 fin-svg-w-5",
+  xl: "fin-h-14 fin-w-14 fin-rounded-18px fin-svg-h-6 fin-svg-w-6",
 };
 
 export function IconBubble({
@@ -86,7 +86,7 @@ export function IconBubble({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center text-[#14201A]",
+        "fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-text-14201a",
         SIZES[size],
         className,
       )}
@@ -126,7 +126,7 @@ export function AccountIcon({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center text-[#14201A]",
+        "fin-inline-flex fin-shrink-0 fin-items-center fin-justify-center fin-text-14201a",
         SIZES[size],
         className,
       )}

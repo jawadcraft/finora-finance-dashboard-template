@@ -47,7 +47,7 @@ export function Dropdown({
   const close = () => setOpen(false);
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="fin-relative">
       <button
         type="button"
         aria-expanded={open}
@@ -55,7 +55,7 @@ export function Dropdown({
         disabled={disabled}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "inline-flex items-center justify-center rounded-full transition disabled:pointer-events-none disabled:opacity-50",
+          "fin-inline-flex fin-items-center fin-justify-center fin-rounded-full fin-transition fin-disabled-pointer-events-none fin-disabled-opacity-50",
           triggerClassName,
         )}
       >
@@ -69,8 +69,8 @@ export function Dropdown({
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={cn(
-              "absolute z-50 mt-2 min-w-48 overflow-hidden rounded-2xl border border-ink/[0.08] bg-surface p-1.5 shadow-pop",
-              align === "end" ? "right-0" : "left-0",
+              "fin-absolute fin-z-50 fin-mt-2 fin-min-w-48 fin-overflow-hidden fin-rounded-2xl fin-border fin-border-ink-0-08 fin-bg-surface fin-p-1-5 fin-shadow-pop",
+              align === "end" ? "fin-right-0" : "fin-left-0",
               contentClassName,
             )}
           >
@@ -109,26 +109,26 @@ export function DropdownItem({
         if (closeOnSelect) close();
       }}
       className={cn(
-        "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold transition disabled:opacity-40",
+        "fin-flex fin-w-full fin-items-center fin-gap-2-5 fin-rounded-xl fin-px-3 fin-py-2 fin-text-left fin-text-xs fin-font-semibold fin-transition fin-disabled-opacity-40",
         destructive
-          ? "text-negative hover:bg-negative/10"
-          : "text-ink/80 hover:bg-ink/[0.05] hover:text-ink",
+          ? "fin-text-negative fin-hover-bg-negative-10"
+          : "fin-text-ink-80 fin-hover-bg-ink-0-05 fin-hover-text-ink",
       )}
     >
-      {Icon ? <Icon className="h-3.5 w-3.5 shrink-0" /> : null}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
+      {Icon ? <Icon className="fin-h-3-5 fin-w-3-5 fin-shrink-0" /> : null}
+      <span className="fin-min-w-0 fin-flex-1 fin-truncate">{children}</span>
     </button>
   );
 }
 
 export function DropdownLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+    <p className="fin-px-3 fin-pb-1 fin-pt-2 fin-text-10px fin-font-bold fin-uppercase fin-tracking-0-14em fin-text-muted">
       {children}
     </p>
   );
 }
 
 export function DropdownSeparator() {
-  return <div className="my-1 h-px bg-ink/[0.07]" />;
+  return <div className="fin-my-1 fin-h-px fin-bg-ink-0-07" />;
 }
