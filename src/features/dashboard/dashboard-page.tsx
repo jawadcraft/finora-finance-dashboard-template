@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { format } from "date-fns";
 import {
+  ArrowLeftRight,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -114,7 +114,7 @@ export function DashboardPage() {
     <div>
       <section className="mb-7 flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
         <div className="min-w-0">
-          <p className="eyebrow mb-2">Your money, in focus · {format(new Date(), "MMMM yyyy")}</p>
+          <p className="eyebrow mb-2">Your money, in focus</p>
           <h1 className="font-display text-[36px] font-semibold leading-[1.03] tracking-[-0.03em] text-ink sm:text-[46px]">
             Hello,{" "}
             <span className="text-accent-strong dark:text-accent">{firstName}</span>
@@ -124,31 +124,39 @@ export function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            href="/profile"
-            aria-label="View household profiles"
-            className="flex items-center gap-2 rounded-full bg-surface p-1.5 pr-2.5 shadow-card transition hover:shadow-float"
-          >
-            <span className="flex -space-x-2.5">
+        <div className="dashboard-actions">
+          <Link href="/profile" aria-label="View household profiles" className="household-card">
+            <span className="household-avatars">
               {HOUSEHOLD.map((member) => (
                 <Avatar
                   key={member.name}
                   name={member.name}
                   color={member.color}
                   size="sm"
-                  ring
-                  className="border-2 border-surface"
+                  className="household-avatar"
                 />
               ))}
             </span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink/[0.04] text-muted">
+            <span className="household-copy">
+              <span className="household-title">Household</span>
+              <span className="household-meta">5 profiles · shared workspace</span>
+            </span>
+            <span className="household-chevron">
               <ChevronRight className="h-3 w-3" />
             </span>
           </Link>
-          <Button onClick={() => router.push("/transactions?new=1")} className="gap-1.5">
-            <Plus className="h-4 w-4" /> Add transaction
-          </Button>
+          <div className="dashboard-action-buttons">
+            <Button
+              variant="outline"
+              onClick={() => router.push("/accounts/transfers")}
+              className="dashboard-secondary-action"
+            >
+              <ArrowLeftRight className="h-4 w-4" /> Transfer
+            </Button>
+            <Button onClick={() => router.push("/transactions?new=1")} className="dashboard-primary-action">
+              <Plus className="h-4 w-4" /> Add transaction
+            </Button>
+          </div>
         </div>
       </section>
 

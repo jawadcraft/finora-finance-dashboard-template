@@ -46,45 +46,45 @@ export function Header() {
   return (
     <>
       <header className="app-header no-print">
-        <div className="app-header__inner">
-          <div className="app-header__left">
+        <div className="app-header-inner">
+          <div className="app-header-left">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation"
-              className="icon-button lg:hidden"
+              className="icon-button nav-toggle"
             >
               <Menu size={16} />
             </button>
 
-            <Link href="/" className="app-header__brand lg:hidden" aria-label="Finora home">
+            <Link href="/" className="app-header-brand" aria-label="Finora home">
               <Logo tone="dark" size="sm" />
-              <span className="app-header__brand-name">Finora</span>
+              <span className="app-header-brand-name">Finora</span>
             </Link>
 
-            <div className="app-header__section" aria-label="Current section">
-              <span className="app-header__section-rule" aria-hidden />
-              <span className="app-header__section-label">Workspace</span>
+            <div className="app-header-section" aria-label="Current section">
+              <span className="app-header-section-rule" aria-hidden />
+              <span className="app-header-section-label">Workspace</span>
               <ChevronRight size={12} className="text-muted/50" aria-hidden />
-              <span className="app-header__section-name">{currentSection(pathname)}</span>
+              <span className="app-header-section-name">{currentSection(pathname)}</span>
             </div>
 
-            <span className="app-header__local">
-              <span className="app-header__local-dot" /> Local-first
+            <span className="app-header-local">
+              <span className="app-header-local-dot" /> Local-first
             </span>
           </div>
 
-          <div className="app-header__actions">
-            <button type="button" onClick={() => setCommandOpen(true)} className="app-header__search">
+          <div className="app-header-actions">
+            <button type="button" onClick={() => setCommandOpen(true)} className="app-header-search">
               <Search size={14} aria-hidden />
-              <span className="app-header__search-text">Search anything…</span>
-              <kbd className="app-header__kbd">⌘K</kbd>
+              <span className="app-header-search-text">Search anything…</span>
+              <kbd className="app-header-kbd">⌘K</kbd>
             </button>
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Search"
-              className="icon-button md:hidden"
+              className="icon-button search-toggle"
             >
               <Search size={16} />
             </button>
@@ -92,17 +92,17 @@ export function Header() {
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="app-header__download"
+              className="app-header-download"
               aria-label="Download source from GitHub"
             >
               <Download size={14} />
-              <span className="app-header__download-text">Download</span>
+              <span className="app-header-download-text">Download</span>
             </a>
             <button
               type="button"
               onClick={() => setPreferences({ theme: isDark ? "light" : "dark" })}
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              className="icon-button hidden sm:inline-flex"
+              className="icon-button theme-toggle"
             >
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -113,7 +113,7 @@ export function Header() {
               className="icon-button relative"
             >
               <Bell size={16} />
-              {unread > 0 ? <span className="icon-button__dot" /> : null}
+              {unread > 0 ? <span className="icon-button-dot" /> : null}
             </button>
             <button
               type="button"

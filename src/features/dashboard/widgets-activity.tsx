@@ -29,6 +29,7 @@ import { CategoryIcon } from "@/components/finance/icons";
 import { Money, useMoney } from "@/components/finance/money";
 import { useDateFormatter } from "@/hooks/use-date-formatter";
 import { useFinanceStore } from "@/store/finance-store";
+import { DEMO_NOW } from "@/lib/seed";
 import { toast } from "@/store/ui-store";
 import {
   expensesIn,
@@ -246,7 +247,7 @@ export function TransactionsWidget() {
 
 export function SplitWidget() {
   const transactions = useFinanceStore((state) => state.transactions);
-  const range = monthRange(new Date());
+  const range = monthRange(DEMO_NOW);
   const income = incomeIn(transactions, range);
   const expenses = expensesIn(transactions, range);
   const total = income + expenses;
@@ -316,7 +317,7 @@ export function CashflowWidget() {
   const transactions = useFinanceStore((state) => state.transactions);
   const [period, setPeriod] = useState("6");
   const months = Number(period);
-  const flow = monthlyFlow(transactions, months);
+  const flow = monthlyFlow(transactions, months, DEMO_NOW);
   const totalIncome = sum(flow.map((item) => item.income));
   const totalExpenses = sum(flow.map((item) => item.expenses));
   const net = totalIncome - totalExpenses;
@@ -423,7 +424,7 @@ export function CashflowWidget() {
           ))}
         </svg>
         <div
-          className="mini-chart__labels"
+          className="mini-chart-labels"
           style={{ gridTemplateColumns: `repeat(${flow.length}, 1fr)` }}
           aria-hidden
         >
@@ -431,12 +432,12 @@ export function CashflowWidget() {
             <span key={item.key}>{item.label}</span>
           ))}
         </div>
-        <div className="mini-chart__legend">
+        <div className="mini-chart-legend">
           <span>
-            <i className="mini-chart__dot" style={{ background: "#8FB94E" }} /> Income
+            <i className="mini-chart-dot mini-chart-dot--income" /> Income
           </span>
           <span>
-            <i className="mini-chart__dot" style={{ background: "#F0B67F" }} /> Expenses
+            <i className="mini-chart-dot mini-chart-dot--expense" /> Expenses
           </span>
         </div>
       </div>
@@ -463,7 +464,7 @@ export function CashflowWidget() {
 export function PerformanceWidget() {
   const transactions = useFinanceStore((state) => state.transactions);
   const [months, setMonths] = useState(6);
-  const flow = monthlyFlow(transactions, months);
+  const flow = monthlyFlow(transactions, months, DEMO_NOW);
   const income = sum(flow.map((item) => item.income));
   const expenses = sum(flow.map((item) => item.expenses));
   const rate = savingsRate(income, expenses);
@@ -501,36 +502,36 @@ export function PerformanceWidget() {
         role="img"
         aria-label="Income and expenses by month, with the net result under each month"
       >
-        <div className="performance-chart__legend">
+        <div className="performance-chart-legend">
           <span>
-            <i className="performance-chart__dot performance-chart__dot--income" /> Income
+            <i className="performance-chart-dot performance-chart-dot--income" /> Income
           </span>
           <span>
-            <i className="performance-chart__dot performance-chart__dot--expense" /> Expenses
+            <i className="performance-chart-dot performance-chart-dot--expense" /> Expenses
           </span>
         </div>
-        <div className="performance-chart__months">
+        <div className="performance-chart-months">
           {flow.map((item) => (
-            <div key={item.key} className="performance-chart__month">
-              <div className="performance-chart__bars">
+            <div key={item.key} className="performance-chart-month">
+              <div className="performance-chart-bars">
                 <span
-                  className="performance-chart__bar performance-chart__bar--income"
+                  className="performance-chart-bar performance-chart-bar--income"
                   style={{ height: `${Math.max(3, (item.income / maxMonth) * 100)}%` }}
                   title={`${item.label} income: ${money(item.income)}`}
                 />
                 <span
-                  className="performance-chart__bar performance-chart__bar--expense"
+                  className="performance-chart-bar performance-chart-bar--expense"
                   style={{ height: `${Math.max(3, (item.expenses / maxMonth) * 100)}%` }}
                   title={`${item.label} expenses: ${money(item.expenses)}`}
                 />
               </div>
-              <span className="performance-chart__label">{item.label}</span>
+              <span className="performance-chart-label">{item.label}</span>
               <Money
                 value={item.net}
                 compact
                 signed
                 colored
-                className="performance-chart__net"
+                className="performance-chart-net"
               />
             </div>
           ))}

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { format } from "date-fns";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
@@ -80,7 +81,7 @@ export function SearchPage() {
         id: `tx-${transaction.id}`,
         group: "Transactions",
         title: transaction.description,
-        subtitle: `${transaction.category} · ${new Date(transaction.date).toLocaleDateString()}`,
+        subtitle: `${transaction.category} · ${format(new Date(transaction.date), "MMM d, yyyy")}`,
         href: `/transactions?q=${encodeURIComponent(transaction.description)}`,
         icon: ReceiptText,
         color: "#F6E3D3",

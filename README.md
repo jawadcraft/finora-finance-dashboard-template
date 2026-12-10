@@ -11,6 +11,17 @@ vanilla CSS, Zustand, React Hook Form + Zod and Recharts.
 
 Built by **Jawad Iftikhar** · https://www.jawadiftikhar.com
 
+## Free to download & customize
+
+Finora is a free, open-source finance dashboard template. You can download it, fork it, rebrand it and use it as the starting point for your own product.
+
+Need a fully customized dashboard, premium design, or a version with real integrations? I’m available for hire:
+
+- **Contact:** https://www.jawadiftikhar.com#contact
+- **Email:** hello@jawadiftikhar.com
+- **WhatsApp:** +92 307 698 7496 · https://wa.me/923076987496
+- **All projects:** https://www.jawadiftikhar.com/projects
+
 ## Design language
 
 Finora uses a botanical editorial system rather than a generic SaaS dashboard:

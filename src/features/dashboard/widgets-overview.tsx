@@ -22,6 +22,7 @@ import { Gauge } from "@/components/finance/gauge";
 import { Sparkline } from "@/components/finance/sparkline";
 import { Money, Balance, useMoney } from "@/components/finance/money";
 import { useFinanceStore } from "@/store/finance-store";
+import { DEMO_NOW } from "@/lib/seed";
 import {
   accountBalance,
   balanceSeries,
@@ -43,12 +44,12 @@ export function BalanceWidget() {
   const money = useMoney();
 
   const balance = totalBalance(accounts, transactions);
-  const series = balanceSeries(accounts, transactions, 6);
+  const series = balanceSeries(accounts, transactions, 6, DEMO_NOW);
   const change = percentChange(
     series[series.length - 1]?.value ?? 0,
     series[series.length - 2]?.value ?? 0,
   );
-  const flow = monthlyFlow(transactions, 5);
+  const flow = monthlyFlow(transactions, 5, DEMO_NOW);
   const maxFlow = Math.max(...flow.map((item) => item[metric]), 1);
   const positive = change >= 0;
 
@@ -114,14 +115,14 @@ export function BalanceWidget() {
           const value = item[metric];
           return (
             <div key={item.key} className="mini-bar" title={`${item.label}: ${money(value)}`}>
-              <div className="mini-bar__track" aria-hidden>
+              <div className="mini-bar-track" aria-hidden>
                 <span
-                  className="mini-bar__fill"
+                  className="mini-bar-fill"
                   data-metric={metric}
                   style={{ height: `${Math.max(7, (value / maxFlow) * 100)}%` }}
                 />
               </div>
-              <span className="mini-bar__label" aria-hidden>
+              <span className="mini-bar-label" aria-hidden>
                 {item.label}
               </span>
             </div>
@@ -245,7 +246,7 @@ export function GaugeWidget() {
   const transactions = useFinanceStore((state) => state.transactions);
   const [period, setPeriod] = useState<"current" | "previous">("current");
   const money = useMoney();
-  const anchor = period === "current" ? new Date() : subMonths(new Date(), 1);
+  const anchor = period === "current" ? DEMO_NOW : subMonths(DEMO_NOW, 1);
 
   const totalLimit = budgets.reduce((total, budget) => total + budget.limit, 0);
   const totalSpent = budgets.reduce(

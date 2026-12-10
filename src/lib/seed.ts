@@ -25,7 +25,12 @@ import type {
 import { mulberry32 } from "./utils";
 import { DEFAULT_DASHBOARD_WIDGETS } from "./defaults";
 
-const now = new Date();
+/**
+ * A fixed demo anchor keeps server-rendered HTML and client hydration identical.
+ * All seeded dates, bills and budget periods are derived from this one instant.
+ */
+export const DEMO_NOW = new Date("2026-12-10T12:00:00.000Z");
+const now = DEMO_NOW;
 const today = startOfDay(now);
 const anchor = startOfMonth(now);
 const random = mulberry32(20261207);

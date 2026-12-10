@@ -30,6 +30,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { AccountIcon, IconBubble } from "@/components/finance/icons";
 import { Balance, Money, useMoney } from "@/components/finance/money";
 import { useFinanceStore } from "@/store/finance-store";
+import { DEMO_NOW } from "@/lib/seed";
 import { toast } from "@/store/ui-store";
 import {
   accountBalance,
@@ -194,7 +195,7 @@ export function SpendingWidget() {
   const transactions = useFinanceStore((state) => state.transactions);
   const money = useMoney();
   const [previous, setPrevious] = useState(false);
-  const anchor = previous ? subMonths(new Date(), 1) : new Date();
+  const anchor = previous ? subMonths(DEMO_NOW, 1) : DEMO_NOW;
   const range = monthRange(anchor);
   const categories = spendingByCategory(transactions, range);
   const total = sum(categories.map((item) => item.value));
@@ -265,7 +266,7 @@ export function SpendingWidget() {
                     : "rgb(var(--ink) / 0.08)",
               }}
             >
-              <div className="spending-donut__hole">
+              <div className="spending-donut-hole">
                 <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
                   Spent
                 </span>

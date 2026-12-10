@@ -77,36 +77,36 @@ export function Sheet({
             {bottom && expandable ? (
               <button
                 type="button"
-                className="sheet__handle"
+                className="sheet-handle"
                 onClick={() => onExpandedChange?.(!expanded)}
                 aria-label={expanded ? "Collapse search panel" : "Expand search panel"}
                 aria-expanded={expanded}
               >
-                <span className="sheet__handle-bar" />
+                <span className="sheet-handle-bar" />
                 {expanded ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
               </button>
             ) : null}
 
-            <header className="sheet__header">
-              <div className="sheet__header-main">
+            <header className="sheet-header">
+              <div className="sheet-header-main">
                 {headerContent ?? (
                   <>
                     {title ? (
-                      <h2 id={titleId} className="sheet__title">
+                      <h2 id={titleId} className="sheet-title">
                         {title}
                       </h2>
                     ) : null}
-                    {subtitle ? <p className="sheet__subtitle">{subtitle}</p> : null}
+                    {subtitle ? <p className="sheet-subtitle">{subtitle}</p> : null}
                   </>
                 )}
               </div>
-              <button type="button" className="sheet__close" onClick={onClose} aria-label="Close panel">
+              <button type="button" className="sheet-close" onClick={onClose} aria-label="Close panel">
                 <X size={15} />
               </button>
             </header>
 
-            <div className={cn("sheet__body", bodyClassName)}>{children}</div>
-            {footer ? <footer className="sheet__footer">{footer}</footer> : null}
+            <div className={cn("sheet-body", bodyClassName)}>{children}</div>
+            {footer ? <footer className="sheet-footer">{footer}</footer> : null}
           </motion.div>
         </div>
       ) : null}

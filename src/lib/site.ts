@@ -1,4 +1,5 @@
 export const SITE_NAME = "Finora";
+export const COPYRIGHT_YEAR = 2026;
 
 export const AUTHOR = {
   name: "Jawad Iftikhar",

@@ -72,18 +72,18 @@ export function ProfilePage() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Full name" error={form.formState.errors.name?.message}>
-                <Input {...form.register("name")} />
+                <Input placeholder="Maya Ellison" autoComplete="name" {...form.register("name")} />
               </Field>
               <Field label="Email" error={form.formState.errors.email?.message}>
-                <Input type="email" {...form.register("email")} />
+                <Input type="email" placeholder="you@example.com" autoComplete="email" {...form.register("email")} />
               </Field>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Phone" error={form.formState.errors.phone?.message}>
-                <Input {...form.register("phone")} />
+                <Input placeholder="+1 (415) 555-0134" autoComplete="tel" {...form.register("phone")} />
               </Field>
               <Field label="Role / title" error={form.formState.errors.role?.message}>
-                <Input {...form.register("role")} />
+                <Input placeholder="Product Designer" {...form.register("role")} />
               </Field>
             </div>
             <Field label="Timezone">

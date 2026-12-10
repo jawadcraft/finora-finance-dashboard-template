@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   trailingSlash: isGithubPages,
   basePath: isGithubPages ? `/${repositoryName}` : undefined,
   assetPrefix: isGithubPages ? `/${repositoryName}/` : undefined,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubPages ? `/${repositoryName}` : "",
+  },
   images: { unoptimized: true },
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts", "date-fns"],

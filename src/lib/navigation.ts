@@ -66,7 +66,17 @@ export const ALL_NAV = [
   { label: "Wallet & cards", href: "/accounts", icon: Wallet },
 ];
 
+export function normalizePathname(pathname: string) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!basePath) return pathname;
+  const normalized = pathname.startsWith(basePath)
+    ? pathname.slice(basePath.length)
+    : pathname;
+  return normalized === "" ? "/" : normalized;
+}
+
 export function isNavActive(item: NavItem, pathname: string) {
-  if (item.exact || item.href === "/") return pathname === item.href;
-  return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const current = normalizePathname(pathname);
+  if (item.exact || item.href === "/") return current === item.href;
+  return current === item.href || current.startsWith(`${item.href}/`);
 }

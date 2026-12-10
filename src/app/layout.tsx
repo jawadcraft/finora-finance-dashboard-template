@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "../styles/foundation.css";
 import "../styles/components.css";
 import { Providers } from "@/components/providers";
+import { AUTHOR, REPO_URL } from "@/lib/site";
 
 const dmSans = localFont({
   src: [
@@ -30,11 +31,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Finora · Personal Finance Workspace",
+    default: "Finora · Free Open-Source Finance Dashboard",
     template: "%s · Finora",
   },
   description:
-    "Finora is a premium, local-first personal finance workspace for accounts, transactions, budgets, investments, savings goals and bills.",
+    "Download Finora, a free open-source personal finance dashboard built with Next.js, TypeScript and vanilla CSS. Track accounts, transactions, budgets, investments, savings goals and bills.",
   applicationName: "Finora",
   authors: [{ name: "Finora" }],
   creator: "Finora",
@@ -43,6 +44,12 @@ export const metadata: Metadata = {
   keywords: [
     "personal finance",
     "finance dashboard",
+    "free finance dashboard",
+    "open source finance dashboard",
+    "finance dashboard template",
+    "download dashboard template",
+    "Next.js dashboard",
+    "React finance app",
     "budget tracker",
     "net worth tracker",
     "investment portfolio",
@@ -53,15 +60,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Finora",
-    title: "Finora · Personal Finance Workspace",
+    title: "Finora · Free Open-Source Finance Dashboard",
     description:
-      "A calm, premium workspace for accounts, budgets, investments, goals and bills. Local-first and private by default.",
+      "Download a free, open-source finance dashboard built with Next.js and vanilla CSS. Accounts, budgets, investments, goals and bills included.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Finora · Personal Finance Workspace",
+    title: "Finora · Free Open-Source Finance Dashboard",
     description:
-      "Accounts, budgets, investments, goals and bills in one local-first finance workspace.",
+      "A free finance dashboard template with accounts, budgets, investments, goals and bills. Download it and make it yours.",
   },
   robots: {
     index: true,
@@ -91,6 +98,8 @@ const structuredData = {
     "A local-first personal finance workspace for accounts, budgets, investments, goals and bills.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   url: siteUrl,
+  sameAs: [AUTHOR.url, REPO_URL],
+  author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
 };
 
 export default function RootLayout({

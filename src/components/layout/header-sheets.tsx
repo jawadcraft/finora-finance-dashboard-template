@@ -62,17 +62,17 @@ export function NotificationsSheet({
       subtitle={`${unread} unread · ${notifications.length} total`}
       footer={
         <>
-          <Link href="/notifications" onClick={onClose} className="app-footer__link">
+          <Link href="/notifications" onClick={onClose} className="app-footer-link">
             Open notification center <ArrowUpRight size={11} />
           </Link>
-          <Link href="/settings/notifications" onClick={onClose} className="app-footer__link">
+          <Link href="/settings/notifications" onClick={onClose} className="app-footer-link">
             <Settings size={11} /> Settings
           </Link>
         </>
       }
     >
-      <div className="notification-sheet__toolbar">
-        <span className="notification-sheet__count">
+      <div className="notification-sheet-toolbar">
+        <span className="notification-sheet-count">
           {unread > 0 ? `${unread} needing attention` : "You're all caught up"}
         </span>
         <button
@@ -90,16 +90,16 @@ export function NotificationsSheet({
 
       {notifications.length === 0 ? (
         <div className="search-empty">
-          <span className="search-empty__icon">
+          <span className="search-empty-icon">
             <Bell size={20} />
           </span>
-          <p className="search-empty__title">No notifications yet</p>
-          <p className="search-empty__text">
+          <p className="search-empty-title">No notifications yet</p>
+          <p className="search-empty-text">
             Bills, budgets, goals and security updates will appear here.
           </p>
         </div>
       ) : (
-        <div className="notification-sheet__list">
+        <div className="notification-sheet-list">
           {notifications.map((notification) => {
             const Icon = NOTIFICATION_ICONS[notification.type] ?? Bell;
             return (
@@ -112,16 +112,16 @@ export function NotificationsSheet({
                 }}
                 className={cn("notification-item", !notification.read && "is-unread")}
               >
-                <span className="notification-item__icon">
+                <span className="notification-item-icon">
                   <Icon size={14} />
                 </span>
-                <span className="notification-item__content">
-                  <span className="notification-item__title">
+                <span className="notification-item-content">
+                  <span className="notification-item-title">
                     {notification.title}
-                    {!notification.read ? <span className="notification-item__dot" /> : null}
+                    {!notification.read ? <span className="notification-item-dot" /> : null}
                   </span>
-                  <span className="notification-item__message">{notification.message}</span>
-                  <span className="notification-item__time">
+                  <span className="notification-item-message">{notification.message}</span>
+                  <span className="notification-item-time">
                     {relativeTime(notification.createdAt)}
                   </span>
                 </span>
@@ -157,34 +157,34 @@ export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => 
       subtitle="Everything tied to this workspace"
       footer={
         <>
-          <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="app-footer__link">
+          <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="app-footer-link">
             Built by {AUTHOR.name}
           </a>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="app-footer__link">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="app-footer-link">
             <Github size={11} /> Source
           </a>
         </>
       }
     >
-      <div className="profile-sheet__hero">
-        <div className="profile-sheet__identity">
+      <div className="profile-sheet-hero">
+        <div className="profile-sheet-identity">
           <Avatar name={profile.name} color={profile.avatarColor} size="lg" />
           <div className="min-w-0">
-            <p className="profile-sheet__name">{profile.name}</p>
-            <p className="profile-sheet__email">{profile.email}</p>
-            <div className="profile-sheet__badges">
-              <span className="profile-sheet__badge">{profile.role}</span>
-              <span className="profile-sheet__badge">Local-first</span>
+            <p className="profile-sheet-name">{profile.name}</p>
+            <p className="profile-sheet-email">{profile.email}</p>
+            <div className="profile-sheet-badges">
+              <span className="profile-sheet-badge">{profile.role}</span>
+              <span className="profile-sheet-badge">Local-first</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="profile-sheet__nav">
-        <div className="profile-sheet__theme">
+      <div className="profile-sheet-nav">
+        <div className="profile-sheet-theme">
           <div>
-            <p className="profile-sheet__theme-text">Appearance</p>
-            <p className="profile-sheet__theme-hint">
+            <p className="profile-sheet-theme-text">Appearance</p>
+            <p className="profile-sheet-theme-hint">
               {isDark ? "Dark botanical theme" : "Sage paper theme"}
             </p>
           </div>
@@ -196,39 +196,39 @@ export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => 
           />
         </div>
 
-        <div className="profile-sheet__divider" />
-        <p className="profile-sheet__section-label">Workspace</p>
+        <div className="profile-sheet-divider" />
+        <p className="profile-sheet-section-label">Workspace</p>
 
         {PROFILE_LINKS.map((item) => (
-          <Link key={item.href} href={item.href} onClick={onClose} className="profile-sheet__link">
-            <span className="profile-sheet__link-icon">
+          <Link key={item.href} href={item.href} onClick={onClose} className="profile-sheet-link">
+            <span className="profile-sheet-link-icon">
               <item.icon size={14} />
             </span>
-            <span className="profile-sheet__link-text">
-              <span className="profile-sheet__link-title">{item.title}</span>
-              <span className="profile-sheet__link-description">{item.description}</span>
+            <span className="profile-sheet-link-text">
+              <span className="profile-sheet-link-title">{item.title}</span>
+              <span className="profile-sheet-link-description">{item.description}</span>
             </span>
-            <ChevronRight size={13} className="profile-sheet__link-arrow" />
+            <ChevronRight size={13} className="profile-sheet-link-arrow" />
           </Link>
         ))}
 
-        <div className="profile-sheet__divider" />
-        <p className="profile-sheet__section-label">Finora</p>
-        <a href={REPO_URL} target="_blank" rel="noreferrer" className="profile-sheet__link">
-          <span className="profile-sheet__link-icon">
+        <div className="profile-sheet-divider" />
+        <p className="profile-sheet-section-label">Finora</p>
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className="profile-sheet-link">
+          <span className="profile-sheet-link-icon">
             <Download size={14} />
           </span>
-          <span className="profile-sheet__link-text">
-            <span className="profile-sheet__link-title">Download this project</span>
-            <span className="profile-sheet__link-description">Clone or fork it on GitHub</span>
+          <span className="profile-sheet-link-text">
+            <span className="profile-sheet-link-title">Download this project</span>
+            <span className="profile-sheet-link-description">Clone or fork it on GitHub</span>
           </span>
-          <ArrowUpRight size={13} className="profile-sheet__link-arrow" />
+          <ArrowUpRight size={13} className="profile-sheet-link-arrow" />
         </a>
 
-        <div className="profile-sheet__divider" />
+        <div className="profile-sheet-divider" />
         <button
           type="button"
-          className="profile-sheet__signout"
+          className="profile-sheet-signout"
           onClick={() => {
             onClose();
             toast.info("Signed out", "This is a demo workspace. Your local data is untouched.");

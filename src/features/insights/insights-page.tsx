@@ -41,6 +41,7 @@ import {
   upcomingBills,
 } from "@/lib/selectors";
 import { sum, clamp } from "@/lib/utils";
+import { DEMO_NOW } from "@/lib/seed";
 
 export function InsightsPage() {
   const accounts = useFinanceStore((state) => state.accounts);
@@ -281,7 +282,7 @@ export function InsightsPage() {
             </p>
             <Money value={income} className="mt-1 block text-lg font-extrabold" />
             <p className="mt-0.5 text-[9px] text-white/40">
-              {new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+              {DEMO_NOW.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
             </p>
           </div>
         </div>

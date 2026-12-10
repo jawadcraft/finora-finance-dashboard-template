@@ -111,14 +111,14 @@ export function SecurityPage() {
           <SectionCard title="Change password" subtitle="Use a long, unique password">
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
               <Field label="Current password" error={form.formState.errors.current?.message}>
-                <Input type="password" autoComplete="current-password" {...form.register("current")} />
+                <Input type="password" placeholder="Enter your current password" autoComplete="current-password" {...form.register("current")} />
               </Field>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="New password" error={form.formState.errors.next?.message}>
-                  <Input type="password" autoComplete="new-password" {...form.register("next")} />
+                  <Input type="password" placeholder="At least 8 characters" autoComplete="new-password" {...form.register("next")} />
                 </Field>
                 <Field label="Confirm new password" error={form.formState.errors.confirm?.message}>
-                  <Input type="password" autoComplete="new-password" {...form.register("confirm")} />
+                  <Input type="password" placeholder="Repeat the new password" autoComplete="new-password" {...form.register("confirm")} />
                 </Field>
               </div>
               <div className="rounded-2xl bg-ink/[0.03] p-3 text-[9px] leading-4 text-muted">

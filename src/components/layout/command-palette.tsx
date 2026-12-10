@@ -223,10 +223,10 @@ export function CommandPalette() {
       onExpandedChange={setExpanded}
       ariaLabel="Global search"
       initialFocusRef={inputRef}
-      bodyClassName="search-sheet__body"
+      bodyClassName="search-sheet-body"
       headerContent={
         <>
-          <div className="search-sheet__search">
+          <div className="search-sheet-search">
             <Search size={16} aria-hidden />
             <input
               ref={inputRef}
@@ -240,7 +240,7 @@ export function CommandPalette() {
               aria-autocomplete="list"
               aria-controls="command-listbox"
               aria-activedescendant={flat[active] ? `palette-${flat[active].id}` : undefined}
-              className="search-sheet__input"
+              className="search-sheet-input"
             />
             {query ? (
               <button
@@ -249,15 +249,15 @@ export function CommandPalette() {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                className="search-sheet__kbd"
+                className="search-sheet-kbd"
               >
                 Clear
               </button>
             ) : (
-              <span className="search-sheet__kbd">ESC</span>
+              <span className="search-sheet-kbd">ESC</span>
             )}
           </div>
-          <div className="search-sheet__filters" role="group" aria-label="Filter search results">
+          <div className="search-sheet-filters" role="group" aria-label="Filter search results">
             {FILTERS.map((item) => (
               <button
                 key={item.value}
@@ -274,22 +274,22 @@ export function CommandPalette() {
       }
       footer={
         <>
-          <div className="search-sheet__footer-hints">
-            <span className="search-sheet__hint">
+          <div className="search-sheet-footer-hints">
+            <span className="search-sheet-hint">
               <kbd>↑</kbd>
               <kbd>↓</kbd> navigate
             </span>
-            <span className="search-sheet__hint">
+            <span className="search-sheet-hint">
               <kbd>↵</kbd> select
             </span>
-            <span className="search-sheet__hint">
+            <span className="search-sheet-hint">
               <kbd>esc</kbd> close
             </span>
           </div>
           {query ? (
             <button
               type="button"
-              className="search-sheet__all"
+              className="search-sheet-all"
               onClick={() => {
                 setOpen(false);
                 router.push(`/search?q=${encodeURIComponent(query)}`);
@@ -306,11 +306,11 @@ export function CommandPalette() {
       <div id="command-listbox" role="listbox" aria-label="Search results">
         {visibleGroups.length === 0 ? (
           <div className="search-empty">
-            <span className="search-empty__icon">
+            <span className="search-empty-icon">
               <SearchX size={20} />
             </span>
-            <p className="search-empty__title">No matches for “{query}”</p>
-            <p className="search-empty__text">
+            <p className="search-empty-title">No matches for “{query}”</p>
+            <p className="search-empty-text">
               Try a merchant, an account name, a category or a page. You can also press ⌘K from
               anywhere to reopen search.
             </p>
@@ -318,7 +318,7 @@ export function CommandPalette() {
         ) : (
           visibleGroups.map((group) => (
             <div key={group.label} className="search-group">
-              <p className="search-group__label">{group.label}</p>
+              <p className="search-group-label">{group.label}</p>
               {group.items.map((entry) => {
                 runningIndex += 1;
                 const index = runningIndex;
@@ -335,15 +335,15 @@ export function CommandPalette() {
                     onClick={() => go(entry)}
                     className="search-result"
                   >
-                    <span className="search-result__icon">
+                    <span className="search-result-icon">
                       <Icon size={14} />
                     </span>
-                    <span className="search-result__text">
-                      <span className="search-result__title">{entry.label}</span>
-                      {entry.hint ? <span className="search-result__hint">{entry.hint}</span> : null}
+                    <span className="search-result-text">
+                      <span className="search-result-title">{entry.label}</span>
+                      {entry.hint ? <span className="search-result-hint">{entry.hint}</span> : null}
                     </span>
                     {index === active ? (
-                      <CornerDownLeft size={12} className="search-result__enter" />
+                      <CornerDownLeft size={12} className="search-result-enter" />
                     ) : null}
                   </button>
                 );
