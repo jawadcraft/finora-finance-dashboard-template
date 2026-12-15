@@ -39,7 +39,7 @@ jobs:
       - name: Build static site
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_SITE_URL: "https://jawadiftikhar-dev.github.io/finora-finance-dashboard"
+          NEXT_PUBLIC_SITE_URL: "https://finora.jawadiftikhar.com"
         run: npm run build
 
       - name: Upload artifact

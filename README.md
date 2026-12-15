@@ -3,8 +3,8 @@
 A premium, local-first finance dashboard built with Next.js (App Router), TypeScript,
 vanilla CSS, Zustand, React Hook Form + Zod and Recharts.
 
-**Live demo:** https://jawadiftikhar-dev.github.io/finora-finance-dashboard/
-**Source / download:** https://github.com/jawadiftikhar-dev/finora-finance-dashboard
+**Live demo:** https://finora.jawadiftikhar.com/
+**Source / download:** https://github.com/jawadcraft/finora-finance-dashboard-template
 
 > **Demo data only.** Finora is a frontend demo. It does not connect to banks, brokerages,
 > payment providers or live market feeds. All sample values live in your browser.
@@ -115,7 +115,7 @@ The app is fully static-export compatible:
 ```bash
 # Windows PowerShell
 $env:GITHUB_PAGES="true"
-$env:NEXT_PUBLIC_SITE_URL="https://jawadiftikhar-dev.github.io/finora-finance-dashboard"
+$env:NEXT_PUBLIC_SITE_URL="https://finora.jawadiftikhar.com"
 npm run build
 # static output is in ./out
 ```

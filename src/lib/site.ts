@@ -6,7 +6,7 @@ export const AUTHOR = {
   url: "https://www.jawadiftikhar.com",
 };
 
-export const GITHUB_OWNER = "jawadiftikhar-dev";
-export const GITHUB_REPO = "finora-finance-dashboard";
+export const GITHUB_OWNER = "jawadcraft";
+export const GITHUB_REPO = "finora-finance-dashboard-template";
 export const REPO_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
-export const PAGES_URL = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/`;
+export const PAGES_URL = "https://finora.jawadiftikhar.com/";

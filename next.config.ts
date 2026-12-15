@@ -1,17 +1,15 @@
 import type { NextConfig } from "next";
 
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const repositoryName = "finora-finance-dashboard";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: isGithubPages ? "export" : undefined,
   trailingSlash: isGithubPages,
-  basePath: isGithubPages ? `/${repositoryName}` : undefined,
-  assetPrefix: isGithubPages ? `/${repositoryName}/` : undefined,
   env: {
-    NEXT_PUBLIC_BASE_PATH: isGithubPages ? `/${repositoryName}` : "",
+    // GitHub Pages serves the custom domain from the root, so no basePath is used.
+    NEXT_PUBLIC_BASE_PATH: "",
   },
   images: { unoptimized: true },
   experimental: {
