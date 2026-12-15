@@ -1,5 +1,8 @@
 # Finora · Personal Finance Workspace
 
+[![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/finora-finance-dashboard-template/archive/refs/heads/main.zip)
+Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/finora-finance-dashboard-template).
+
 A premium, local-first finance dashboard built with Next.js (App Router), TypeScript,
 vanilla CSS, Zustand, React Hook Form + Zod and Recharts.
 
@@ -135,3 +138,11 @@ not already enabled.
 ## License
 
 MIT © [Jawad Iftikhar](https://www.jawadiftikhar.com)
+
+---
+
+## License and asset ownership
+
+The source code is MIT licensed - see [LICENSE](LICENSE).
+
+All custom resources - imagery, brand marks, editorial content and other original assets - are the property of Finora and are licensed by [Jawad Iftikhar](https://www.jawadiftikhar.com). They are not covered by the MIT license and may not be reused without written permission.

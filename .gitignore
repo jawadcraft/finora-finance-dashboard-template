@@ -9,3 +9,11 @@ npm-debug.log*
 !.env.example
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# --- standard ignores ---
+dist/
+.env
+*.log
+.playwright-mcp/
+.git__nested_bak/
+*.tsbuildinfo
