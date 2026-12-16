@@ -2,6 +2,7 @@
 
 [![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/finora-finance-dashboard-template/archive/refs/heads/main.zip)
 Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/finora-finance-dashboard-template).
+> **Full documentation:** [docs.jawadiftikhar.com/docs/finora.html](https://docs.jawadiftikhar.com/docs/finora.html) - setup, customisation, deployment and connecting real data.
 
 A premium, local-first finance dashboard built with Next.js (App Router), TypeScript,
 vanilla CSS, Zustand, React Hook Form + Zod and Recharts.

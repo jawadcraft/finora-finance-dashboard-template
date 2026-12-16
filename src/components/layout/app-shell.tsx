@@ -26,6 +26,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
               <span>© {COPYRIGHT_YEAR}</span>
               <span aria-hidden>·</span>
+              <a className="app-footer-author" href="https://docs.jawadiftikhar.com/docs/finora.html" target="_blank" rel="noreferrer">Documentation</a>
+              <span aria-hidden>·</span>
               <span>
                 Built by{" "}
                 <a
