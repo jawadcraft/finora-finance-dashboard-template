@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 
 export const metadata: Metadata = {
-  title: "Overview",
-  description: "Your complete financial picture: balances, cash flow, budgets, goals and recent activity.",
+  title: "Free Personal Finance Dashboard Template",
+  description: "Finora is a free, open-source personal finance dashboard template built with Next.js: accounts, budgets, investments, savings goals, bills and analytics.",
 };
 
 export default function HomePage() {
